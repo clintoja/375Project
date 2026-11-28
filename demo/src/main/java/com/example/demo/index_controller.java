@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-
+ 
 
 @Controller 
 public class index_controller {
@@ -18,7 +18,7 @@ public class index_controller {
 
     
 meeting_data_repository mdr = new meeting_data_repository();
-
+public meeting_data_repository getMdr() {return mdr;}
 @GetMapping("/create-meet")
 public String create_meet(Model model) {
     return "create-meet";
@@ -89,10 +89,27 @@ public String edit_meet(@RequestParam String meet_id, Model model) {
 
 @PostMapping("create-meet")
 public String createMeeting( @ModelAttribute   meeting meet) {
-     mdr.CreateMeeting(meet.GetMeetingName(), meet.GetMeetingDescription(),meet.GetAdminUserId()); 
+    mdr.CreateMeeting(meet.GetMeetingName(), meet.GetMeetingDescription(),meet.GetAdminUserId()); 
+     return "index";
     
-    return "index";
+   
 }
 
+
+
+
+@PostMapping(path = "view-meet", params = "userId")
+public String view_meet(@ModelAttribute availability model) {
+
+    mdr.CreateAvailability(model);
+   return "index";
+}
+
+@PostMapping(path = "view-meet", params = "userName")
+public String view_meet(@ModelAttribute user model) {
+System.out.print(model.GetUserName());
+    mdr.CreateUser(model);
+    return "index";
+}
 
 }

@@ -101,6 +101,38 @@ public class site_context {
         }
 
     }
+        public void PurgeDB(){
+
+        try {
+            Connection connection; 
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+
+
+            
+
+
+            Statement create_tables_state = connection.createStatement();
+
+            create_tables_state.execute("delete from booking;" + "\r\n" );
+             create_tables_state.execute(   "delete from meeting; " + "\r\n" );
+             create_tables_state.execute(   "delete from scheduler; " + "\r\n" );
+              create_tables_state.execute(  "delete from user; " + "\r\n" );
+               create_tables_state.execute( "delete from admin_user; " + "\r\n" ); 
+               create_tables_state.execute( "delete from availability; " + "\r\n" );
+
+
+            connection.close();
+                                
+
+            
+
+
+        } catch (SQLException s){
+
+            s.printStackTrace();
+        }
+
+    }
     public  ArrayList<user> GetUsersFromMeetingId(int meeting_id){
 
 
@@ -299,7 +331,25 @@ public class site_context {
             return 0;
         }
     }
+    /**
+     * Checks whether an administrator with the given ID exists.
+     *
+     * @param admin_user_id the administrator ID to look up
+     * @return 1 if the administrator exists, or 0 if the ID is missing or the query fails
+     */
+    public int ValidateAdminUser(admin_user au){
+        String sql = "SELECT 1 FROM admin_user WHERE user_name = '" + au.GetUserName() + "' AND password = '" + au.GetPassWord() +"' ;";
 
+        try (Connection connection = OpenConnection();
+            Statement statement = connection.createStatement();
+            ResultSet rows = statement.executeQuery(sql)) {
+                return rows.next() ? 1 : 0;
+        } catch (SQLException s) {
+
+            s.printStackTrace();
+            return 0;
+        }
+    }
     
     /**
      * Looks up the administrator assigned to a meeting.
@@ -417,14 +467,14 @@ public class site_context {
      */
     public int CreateUser(user u) {
         String sql = """
-                INSERT INTO user (user_id, meeting_id)
+                INSERT INTO user (user_name, meeting_id)
                 VALUES (?, ?)
                 RETURNING user_id
                 """;
 
         try (Connection connection = OpenConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, u.GetUserId());
+            statement.setString(1, u.GetUserName());
             statement.setInt(2, u.GetMeetingId());
 
             try (ResultSet rows = statement.executeQuery()) {

@@ -14,7 +14,7 @@ public class meeting_data_repository {
     }
 
 
-
+    public site_context getSiteContext() {return sc;}
 
 
     ArrayList<user> GetUsersFromMeeting(int meeting_id){
@@ -100,9 +100,14 @@ public class meeting_data_repository {
     int CreateAvailability(availability availability){
         return sc.CreateAvailability(availability);
     }
-    int CreateUser(){
-        return sc.CreateUser(new user());
+    int CreateUser(user u){
+        return sc.CreateUser(u);
 
+    }
+
+    int ValidateAdminUser(admin_user au){
+
+        return sc.ValidateAdminUser(au);
     }
 
 

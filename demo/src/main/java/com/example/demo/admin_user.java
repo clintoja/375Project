@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class admin_user {
     private int admin_user_id; 
     private String user_name;
-
+    private String pass_word;
     admin_user() {}
 
     admin_user(int admin_user_id, String user_name) {
@@ -16,7 +16,7 @@ public class admin_user {
 
     public int GetAdminUserId() { return admin_user_id; }
     public String GetUserName() { return user_name; }
-
+public String GetPassWord() { return pass_word; }
         
     public void setUserName(String user_name) { this.user_name = user_name; }
 }
