@@ -1,1 +1,43 @@
-create the meeting c:
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <!-- data -->
+</html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="info-block">
+        <h1> Create a Meeting </h1>
+        <form action="create-meet" method="POST">
+
+            <div>
+                <label for="meetingName">Meeting Name:</label>
+                <input type="text" name="meetingName" id="meetingName" required>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="meetingDescription">Meeting Description:</label>
+                <input type="text" name="meetingDescription" id="meetingDescription" required>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="adminUserId">Admin/Your User ID:</label>
+                <input type="number" step="1" min="0" name="adminUserId" id="adminUserId" required>
+            </div>
+
+            <br>
+
+            <button type="submit" name="submit">Confirm New Meeting</button>
+
+        </form>
+    </div>
+</body>

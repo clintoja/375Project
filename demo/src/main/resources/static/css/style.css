@@ -2,4 +2,11 @@ body {
   color: rgb(255, 255, 255);
   background-color: rgb(26, 26, 26);
   font-family: 'Times New Roman', Times, serif
+  
+}
+.info-block {
+    background-color: rgb(88, 88, 88);
+    margin: 50px;
+    padding: 15px;
+    font-size: 1.25rem;
 }

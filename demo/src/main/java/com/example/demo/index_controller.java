@@ -66,12 +66,12 @@ public String edit_meet(@RequestParam String meet_id, Model model) {
     ArrayList<user> users = mdr.GetUsersFromMeeting(Integer.parseInt(meet_id));
     admin_user au = mdr.GetAdminUserFromMeetingId(Integer.parseInt(meet_id));
 
-    model.addAttribute(au) ;
-    model.addAttribute(meet);
-    model.addAttribute(users);
+    model.addAttribute("au", au) ;
+    model.addAttribute("meet", meet);
+    model.addAttribute("users", users);
 
 
-    return "edit_meet";
+    return "edit-meet";
 
     
 }
