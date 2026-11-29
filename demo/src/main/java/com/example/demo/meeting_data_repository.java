@@ -73,9 +73,9 @@ public class meeting_data_repository {
     //}
 
     //create functions are limited and will need work depending on how we do front end
-    int CreateBooking(){
+    int CreateBooking(booking book){
 
-        return sc.CreateBooking(new booking());
+        return sc.CreateBooking(book);
 
     }
 

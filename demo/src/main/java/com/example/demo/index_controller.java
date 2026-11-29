@@ -89,7 +89,7 @@ public String edit_meet(@RequestParam String meet_id, Model model) {
 @PostMapping("create-meet")
 public String createMeeting( @ModelAttribute   meeting meet) {
     mdr.CreateMeeting(meet.GetMeetingName(), meet.GetMeetingDescription(),meet.GetAdminUserId()); 
-     return "index";
+     return "redirect:/view-meet";
     
    
 }
@@ -101,14 +101,20 @@ public String createMeeting( @ModelAttribute   meeting meet) {
 public String view_meet(@ModelAttribute availability model) {
 
     mdr.CreateAvailability(model);
-   return "index";
+   return "redirect:/view-meet";
 }
 
-@PostMapping(path = "view-meet", params = "userName")
+@PostMapping(path = "view-meet", params = "action=user")
 public String view_meet(@ModelAttribute user model) {
 System.out.print(model.GetUserName());
     mdr.CreateUser(model);
-    return "index";
+    return "redirect:/view-meet";
+    
 }
 
+@PostMapping(path = "view-meet", params = "action=book")
+public String view_meet(@ModelAttribute booking model) {
+    mdr.CreateBooking(model);
+    return "redirect:/view-meet";
+}
 }

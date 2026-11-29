@@ -10,6 +10,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
@@ -52,7 +53,7 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
     @Test 
     void TestCreateMeetinng() throws Exception{
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
-      .param("adminUserId", "1")).andExpect(status().isOk());
+      .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet"));
         
         
         var meet = sc.GetMeeting(2);
@@ -73,7 +74,7 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
 
 
       mv.perform(post("/view-meet").param("userId", "1").param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
-      .param("repeating", "1")).andExpect(status().isOk());
+      .param("repeating", "1")).andExpect(redirectedUrl("/view-meet"));
         
         
         var user = sc.GetAvailabilityFromUserId(1).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
@@ -83,7 +84,7 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
        @Test 
     void TestCreateUser() throws Exception{
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
-      .param("adminUserId", "1")).andExpect(status().isOk());
+      .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet"));
         
         
         var meet = sc.GetMeeting(2);
@@ -93,8 +94,8 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
                                 assertFalse(meet.GetAdminUserId() != 1);
 
 
-      mv.perform(post("/view-meet").param("userName", "james4").param("meetingId", "2")
-      ).andExpect(status().isOk());
+      mv.perform(post("/view-meet").param("userName", "james4").param("meetingId", "2").param("action", "user")
+      ).andExpect(redirectedUrl("/view-meet"));
         
         
         var user = sc.GetUsersFromMeetingId(2).get(0);
@@ -106,6 +107,19 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
     }
 
 
+@Test 
+void TestCreateBook() throws Exception{
 
+      mv.perform(post("/view-meet").param("meetingId", "1").param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
+      .param("action", "book")).andExpect(redirectedUrl("/view-meet"));
+        
+        
+        var book = sc.GetBookingFromMeeting(1).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
+        assertEquals(book.GetEndTime().toString(), "00:45"  );
+
+
+
+
+    }
 
 }

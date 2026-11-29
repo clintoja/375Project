@@ -33,6 +33,6 @@ public String GetWeekDay() { return weekDay; }
     public void setMeetingId(int meeting_id) { this.meeting_id = meeting_id; }
     public void setStartTime(LocalTime startTime) { this.startTime = startTime; }
     public void setEndTime(LocalTime endTime) { this.endTime =  endTime; }
-        public void setEndTime(String weekDay) { this.weekDay =  weekDay; }
+        public void setWeekDay(String weekDay) { this.weekDay =  weekDay; }
 
 }
