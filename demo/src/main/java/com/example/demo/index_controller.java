@@ -88,9 +88,12 @@ public String edit_meet(@RequestParam String meet_id, Model model) {
 
 @PostMapping("create-meet")
 public String createMeeting( @ModelAttribute   meeting meet) {
-    mdr.CreateMeeting(meet.GetMeetingName(), meet.GetMeetingDescription(),meet.GetAdminUserId()); 
-     return "redirect:/view-meet";
     
+
+
+
+     return "redirect:/view-meet?meet_id="+mdr.CreateMeeting(meet.GetMeetingName(), meet.GetMeetingDescription(),meet.GetAdminUserId()); 
+    //return "redirect:/view-meet";
    
 }
 

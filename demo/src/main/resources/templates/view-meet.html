@@ -57,7 +57,7 @@
             <!-- Loops through the 'users' list passed from the controller -->
             <tr th:each="book : ${books}">
                 <td th:text="${book.GetBookingId()}">Booking Id</td>
-                <td th:text="${book.GetSchedulerId()}">Scheduler Id</td>
+                <td th:text="${book.GetMeetingId()}">Scheduler Id</td>
                 <td th:text="${book.GetStartTime()}">Start Time</td>
                 <td th:text="${book.GetEndTime()}">End Time</td>
             </tr>

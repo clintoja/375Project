@@ -112,6 +112,9 @@ public class meeting_data_repository {
     }
 
 
-    
+    ArrayList<meeting> GetMeetings(){
+
+        return sc.GetMeetings();
+    }
 
 }

@@ -237,7 +237,38 @@ public class site_context {
 
     }
 
+    ArrayList<meeting> GetMeetings(){
 
+ try{
+            Connection connection; 
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+
+            Statement user_model_statement = connection.createStatement();
+            ResultSet meetings;
+            meetings = user_model_statement.executeQuery("select * from meeting;");
+            ArrayList<meeting> tmp = new  ArrayList<>();
+            while (meetings.next()){
+
+
+
+             meeting a = new meeting(meetings.getInt("meeting_id"), meetings.getInt("admin_user_id"), meetings.getString("meeting_name"), meetings.getString("meeting_description"));
+
+                tmp.add(a);
+
+
+            }
+
+            meetings.close();
+            connection.close();
+            return tmp;
+
+
+        }catch (SQLException s){
+            s.printStackTrace();
+            return new ArrayList<>();
+        }
+
+    }
     /* 
     public  ArrayList<scheduler> GetSchedulerFromMeeting(int user_id){
 
