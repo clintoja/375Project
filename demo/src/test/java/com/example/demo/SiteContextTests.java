@@ -11,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;
-
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -26,12 +26,18 @@ public class SiteContextTests {
     void addSampleData() {
     }
 
+site_context sc;
+    @BeforeEach 
+    void Purge(){
+         sc= new site_context();
+        sc.PurgeDB();
+        sc.AddSampleData();
+    }
     @Test
     
     void getUsersFromMeetingId() {
-        site_context sc = new site_context();
+        
 
-        //sc.AddSampleData();
 
         assertEquals(sc.GetUsersFromMeetingId(1).get(0).GetUserName(), "james" );
 
@@ -43,9 +49,7 @@ public class SiteContextTests {
     
     void getAvailabilityFromUserId() {
 
-                site_context sc = new site_context();
 
-        //sc.AddSampleData();
 
         assertEquals(sc.GetAvailabilityFromUserId(1).get(0).GetWeekDay(), "Tuesday" );
 
@@ -54,15 +58,13 @@ public class SiteContextTests {
 
     @Test
     
-    void getBookingFromSchedule() {
-                site_context sc = new site_context();
+    void getBookingFromMeeting() {
 
-        sc.AddSampleData();
 
-        assertEquals(sc.GetBookingFromSchedule(1).get(0).GetStartTime().getDayOfMonth(), 2 );
+        assertEquals(sc.GetBookingFromMeeting(1).get(0).GetStartTime().toString(), "00:00" );
 
     }
-
+/* 
     @Test
    
     void getSchedulerFromMeeting() {
@@ -72,16 +74,13 @@ public class SiteContextTests {
         sc.AddSampleData();
 
         assertEquals(sc.GetSchedulerFromMeeting(1).get(0).GetStartTime().getDayOfMonth(), 1);
-    }
+    }*/
 
     @Test
   
     void getMeeting() {
 
 
-                        site_context sc = new site_context();
-
-        sc.AddSampleData();
 
         assertEquals(sc.GetMeeting(1).GetMeetingName(),"my meeting"  );
 
@@ -99,9 +98,6 @@ public class SiteContextTests {
 
         
 
-                        site_context sc = new site_context();
-
-        sc.AddSampleData();
 
         assertEquals(sc.GetAdminUserFromMeetingId(1).GetUserName(),"admin"  );
     }

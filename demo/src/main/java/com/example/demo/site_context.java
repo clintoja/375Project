@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
@@ -43,12 +44,11 @@ public class site_context {
 
             Statement create_tables_state = connection.createStatement();
 
-            create_tables_state.execute("create table if not exists booking (booking_id INTEGER PRIMARY KEY, scheduler_id INT REFERENCES scheduler(scheduler_id), start_time DATETIME, end_time DATETIME); \r\n");
-                create_tables_state.execute(                "create table if not exists scheduler (scheduler_id INTEGER PRIMARY KEY, start_date DATETIME, end_date DATETIME, minutes INT, meeting_id INT REFERENCES meeting(meeting_id));\r\n");
+            create_tables_state.execute("create table if not exists booking (booking_id INTEGER PRIMARY KEY, meeting_id INT REFERENCES meeting(meeting_id), week_day VARCHAR(32), start_time VARCHAR(5), end_time VARCHAR(5)); \r\n");
               create_tables_state.execute(                     "create table if not exists admin_user (admin_user_id INTEGER PRIMARY KEY, password VARCHAR(60), user_name VARCHAR(60));\r\n");
                      create_tables_state.execute(              "create table if not exists meeting (meeting_id INTEGER PRIMARY KEY, meeting_name VARCHAR(300), meeting_description VARCHAR(1000), admin_user_id INT REFERENCES admin_user(admin_user_id) );\r\n");
                       create_tables_state.execute(             "create table if not exists user (user_id INTEGER PRIMARY KEY,  meeting_id INT REFERENCES meeting(meeting_id), user_name VARCHAR(60));\r\n");
-                      create_tables_state.execute(             "create table if not exists availability ( availability_id INTEGER PRIMARY KEY, begin_time DATETIME, end_time DATETIME , week_day VARCHAR(32), user_id INT REFERENCES user(user_id), repeating BIT ); \r\n");
+                      create_tables_state.execute(             "create table if not exists availability ( availability_id INTEGER PRIMARY KEY, begin_time VARCHAR(5), end_time VARCHAR(5) , week_day VARCHAR(32), user_id INT REFERENCES user(user_id), repeating BIT ); \r\n");
                                 
                                 
             //AddSampleData();
@@ -77,17 +77,16 @@ public class site_context {
 
             create_tables_state.execute("insert into admin_user VALUES(1, 'admin', 'admin' ); " + "\r\n" );
              create_tables_state.execute(   "insert into meeting VALUES(1, 'my meeting', 'wdawdawdawd', 1); " + "\r\n" );
-             create_tables_state.execute(   "insert into scheduler VALUES(1, '2026-09-01 00:00', '2026-09-08 00:00', 60, 1); " + "\r\n" );
               create_tables_state.execute(  "insert into user VALUES(1, 1, 'james'); " + "\r\n" );
                create_tables_state.execute( "insert into user VALUES(2, 1, 'james2'); " + "\r\n" ); 
                create_tables_state.execute( "insert into user VALUES(3, 1, 'james3'); " + "\r\n" );
-              create_tables_state.execute(  "insert into availability VALUES(1, '2026-09-01 00:00', '2026-09-01 02:00', 'Tuesday', 1, 1 ); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(2, '2026-09-02 00:00', '2026-09-02 02:00', 'Wednesday', 1, 1); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(3, '2026-09-01 00:00', '2026-09-01 02:00', 'Tuesday', 2, 1); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(4, '2026-09-02 00:00', '2026-09-02 02:00', 'Wednesday', 2, 1); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(5, '2026-09-01 00:00', '2026-09-01 02:00', 'Tuesday', 3, 1); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(6, '2026-09-02 00:00', '2026-09-02 02:00', 'Wednesday', 3, 1 ); " + "\r\n" );
-                               create_tables_state.execute( "insert into booking VALUES(1, 1, '2026-09-02 00:00', '2026-09-02 02:00'); " + "\r\n" );
+              create_tables_state.execute(  "insert into availability VALUES(1, '00:00', '02:00', 'Tuesday', 1, 1 ); " + "\r\n" );
+               create_tables_state.execute( "insert into availability VALUES(2, '00:00', '02:00', 'Wednesday', 1, 1); " + "\r\n" );
+               create_tables_state.execute( "insert into availability VALUES(3, '00:00', '02:00', 'Tuesday', 2, 1); " + "\r\n" );
+               create_tables_state.execute( "insert into availability VALUES(4, '00:00', '02:00', 'Wednesday', 2, 1); " + "\r\n" );
+               create_tables_state.execute( "insert into availability VALUES(5, '00:00', '02:00', 'Tuesday', 3, 1); " + "\r\n" );
+               create_tables_state.execute( "insert into availability VALUES(6, '00:00', '02:00', 'Wednesday', 3, 1 ); " + "\r\n" );
+                               create_tables_state.execute( "insert into booking VALUES(1, 1, 'Tuesday', '00:00', '02:00'); " + "\r\n" );
 
             connection.close();
                                 
@@ -115,7 +114,6 @@ public class site_context {
 
             create_tables_state.execute("delete from booking;" + "\r\n" );
              create_tables_state.execute(   "delete from meeting; " + "\r\n" );
-             create_tables_state.execute(   "delete from scheduler; " + "\r\n" );
               create_tables_state.execute(  "delete from user; " + "\r\n" );
                create_tables_state.execute( "delete from admin_user; " + "\r\n" ); 
                create_tables_state.execute( "delete from availability; " + "\r\n" );
@@ -176,11 +174,11 @@ public class site_context {
             while (availability_from_userid.next()){
 
 
-                LocalDateTime start,end;
+                LocalTime start,end;
                 DateTimeFormatter dtf;
-                dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-                start = LocalDateTime.parse(availability_from_userid.getString("begin_time"),dtf);
-                end = LocalDateTime.parse(availability_from_userid.getString("end_time"),dtf);
+                dtf = DateTimeFormatter.ofPattern("HH:mm");
+                start = LocalTime.parse(availability_from_userid.getString("begin_time"),dtf);
+                end = LocalTime.parse(availability_from_userid.getString("end_time"),dtf);
                 availability a = new availability(availability_from_userid.getInt("availability_id"), availability_from_userid.getInt("user_id"),start,end, availability_from_userid.getString("week_day"), availability_from_userid.getInt("repeating") );
 
                 tmp.add(a);
@@ -201,7 +199,7 @@ public class site_context {
     }
 
 
-    public  ArrayList<booking> GetBookingFromSchedule(int scheduler_id){
+    public  ArrayList<booking> GetBookingFromMeeting(int meeting_id){
 
 
         try{
@@ -210,17 +208,17 @@ public class site_context {
 
             Statement user_model_statement = connection.createStatement();
             ResultSet booking_from_meeting;
-            booking_from_meeting = user_model_statement.executeQuery("select * from booking where scheduler_id = " + scheduler_id + ";");
+            booking_from_meeting = user_model_statement.executeQuery("select * from booking where meeting_id = " + meeting_id + ";");
             ArrayList<booking> tmp = new  ArrayList<>();
             while (booking_from_meeting.next()){
 
 
-                LocalDateTime start,end;
+                LocalTime start,end;
                 DateTimeFormatter dtf;
-                dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-                start = LocalDateTime.parse(booking_from_meeting.getString("start_time"),dtf);
-                end = LocalDateTime.parse(booking_from_meeting.getString("end_time"),dtf);
-                booking a = new booking(booking_from_meeting.getInt("booking_id"), booking_from_meeting.getInt("scheduler_id"),start,end );
+                dtf = DateTimeFormatter.ofPattern("HH:mm");
+                start = LocalTime.parse(booking_from_meeting.getString("start_time"),dtf);
+                end = LocalTime.parse(booking_from_meeting.getString("end_time"),dtf);
+                booking a = new booking(booking_from_meeting.getInt("booking_id"), booking_from_meeting.getInt("meeting_id"),booking_from_meeting.getString("week_day"),start,end );
 
                 tmp.add(a);
 
@@ -239,6 +237,8 @@ public class site_context {
 
     }
 
+
+    /* 
     public  ArrayList<scheduler> GetSchedulerFromMeeting(int user_id){
 
 
@@ -276,6 +276,7 @@ public class site_context {
         }
 
     }
+        */
     public meeting GetMeeting(int meeting_id){
 
 
@@ -433,20 +434,22 @@ public class site_context {
     /**
      * Saves a booking for a scheduler.
      *
-     * @param book the booking with its ID, scheduler ID, and non-null start and end times
+     * @param book the booking with its ID, meeting ID, and non-null start and end times
      * @return the saved booking ID, or 0 if the insert fails
      */
     public int CreateBooking(booking book) {
         String sql = """
-                INSERT INTO booking (booking_id, scheduler_id, start_time, end_time)
+                INSERT INTO booking ( meeting_id, week_day, start_time, end_time)
                 VALUES (?, ?, ?, ?)
                 RETURNING booking_id
                 """;
 
         try (Connection connection = OpenConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, book.GetBookingId());
-            statement.setInt(2, book.GetSchedulerId());
+       
+            statement.setInt(1, book.GetMeetingId());
+            statement.setString(3, book.GetWeekDay().toString());
+
             statement.setString(3, book.GetStartTime().toString());
             statement.setString(4, book.GetEndTime().toString());
 
@@ -529,7 +532,7 @@ public class site_context {
      *
      * @param meeting_id the meeting ID to associate with the scheduler
      * @return the generated scheduler ID, or 0 if the insert fails
-     */
+     
     public int CreateScheduler(int meeting_id) {
         String sql = """
                 INSERT INTO scheduler (meeting_id)
@@ -551,7 +554,7 @@ public class site_context {
         }
 
         return 0;
-    }
+    }*/
 
     /**
      * Saves a user's availability window and its recurrence information.
@@ -562,19 +565,18 @@ public class site_context {
     public int CreateAvailability(availability av) {
         String sql = """
                 INSERT INTO availability
-                    (availability_id, user_id, begin_time, end_time, week_day, repeating)
-                VALUES (?, ?, ?, ?, ?, ?)
+                    ( user_id, begin_time, end_time, week_day, repeating)
+                VALUES (?, ?, ?, ?, ?)
                 RETURNING availability_id
                 """;
 
         try (Connection connection = OpenConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, av.GetAvailabilityId());
-            statement.setInt(2, av.GetUserId());
-            statement.setString(3, av.GetStartTime().toString());
-            statement.setString(4, av.GetEndTime().toString());
-            statement.setString(5, av.GetWeekDay());
-            statement.setInt(6, av.GetRepeating());
+            statement.setInt(1, av.GetUserId());
+            statement.setString(2, av.GetStartTime().toString());
+            statement.setString(3, av.GetEndTime().toString());
+            statement.setString(4, av.GetWeekDay());
+            statement.setInt(5, av.GetRepeating());
 
             try (ResultSet rows = statement.executeQuery()) {
                 return rows.next() ? rows.getInt("availability_id") : 0;

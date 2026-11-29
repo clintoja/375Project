@@ -67,12 +67,17 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
 
 
        @Test 
-       @Disabled 
+       
     void TestCreateAvailability() throws Exception{
 
 
 
-
+      mv.perform(post("/view-meet").param("userId", "1").param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
+      .param("repeating", "1")).andExpect(status().isOk());
+        
+        
+        var user = sc.GetAvailabilityFromUserId(1).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
+        assertEquals("00:45", user.GetEndTime().toString() );
     }
 
        @Test 

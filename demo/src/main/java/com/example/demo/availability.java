@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.TimeZone;
 
@@ -10,14 +11,14 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class availability {
     private int availability_id;
     private int user_id;
-    private LocalDateTime startTime;
-    private LocalDateTime endTime;
+    private LocalTime startTime;
+    private LocalTime endTime;
     private String weekDay;
     private int repeating; 
     private TimeZone timeZone;
     
-
-    availability(int availability_id, int user_id, LocalDateTime startTime, LocalDateTime endTime, String weekDay, int repeating){
+    availability(){}
+    availability(int availability_id, int user_id, LocalTime startTime, LocalTime endTime, String weekDay, int repeating){
 
         this.availability_id = availability_id;
         this.user_id = user_id;
@@ -31,8 +32,8 @@ public class availability {
 
     public int GetAvailabilityId() { return availability_id; }
     public int GetUserId() { return user_id; }
-    public LocalDateTime GetStartTime() { return startTime; }
-    public LocalDateTime GetEndTime() { return endTime; }
+    public LocalTime GetStartTime() { return startTime; }
+    public LocalTime GetEndTime() { return endTime; }
     public String GetWeekDay() { return weekDay; }
     public int GetRepeating() { return repeating; }
 
@@ -40,8 +41,8 @@ public class availability {
 
 
     public void setUserId(int user_id ) { this.user_id = user_id; }
-    public void setStartTime(LocalDateTime startTime) { this.startTime = startTime; }
-    public void setEndTime(LocalDateTime endTime) { this.endTime = endTime; }
+    public void setStartTime(LocalTime startTime) { this.startTime = startTime; }
+    public void setEndTime(LocalTime endTime) { this.endTime = endTime; }
     public void setWeekDay( String weekDay) { this.weekDay = weekDay; }
     public void setRepeating(int repeating) { this.repeating = repeating; }
 }

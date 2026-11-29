@@ -57,20 +57,20 @@ public class meeting_data_repository {
         return  null;
     }
 
-    ArrayList<booking> GetBookingFromSchedule(int scheduler_id){
+    ArrayList<booking> GetBookingFromMeeting(int meeting_id){
 
         
-        return sc.GetBookingFromSchedule(scheduler_id);
+        return sc.GetBookingFromMeeting(meeting_id);
     }
-
+    /* 
     ArrayList<scheduler> GetSchedulerFromMeeting(int meeting_id){
 
         return  sc.GetSchedulerFromMeeting( meeting_id);
     }
-
-    scheduler GetLatestScheduler(int meeting_id){
-        return  sc.GetSchedulerFromMeeting( meeting_id).stream().max(Comparator.comparing(scheduler::GetStartTime)).orElse(null);
-    }
+*/
+    //scheduler GetLatestScheduler(int meeting_id){
+    //    return  sc.GetSchedulerFromMeeting( meeting_id).stream().max(Comparator.comparing(scheduler::GetStartTime)).orElse(null);
+    //}
 
     //create functions are limited and will need work depending on how we do front end
     int CreateBooking(){
@@ -92,11 +92,12 @@ public class meeting_data_repository {
     }
 
 
-
+/* 
     int CreateScheduler(int meeting_id){
 
         return sc.CreateScheduler( meeting_id);
     }
+        */
     int CreateAvailability(availability availability){
         return sc.CreateAvailability(availability);
     }

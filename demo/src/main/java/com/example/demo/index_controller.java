@@ -48,12 +48,11 @@ public String view_meet(@RequestParam String meet_id, Model model) {
     model.addAttribute("users", users);
 
 
-    ArrayList<booking> books = mdr.GetBookingFromSchedule(mdr.GetLatestScheduler(Integer.parseInt(meet_id)).GetSchedulerId());
+    ArrayList<booking> books = mdr.GetBookingFromMeeting(Integer.parseInt(meet_id));
     if (books.size() > 0){
         model.addAttribute("books", books);
     }
 
-    model.addAttribute(mdr.GetLatestScheduler(Integer.parseInt(meet_id)));
     return "view-meet";
 
     
