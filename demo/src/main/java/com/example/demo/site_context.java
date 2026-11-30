@@ -67,7 +67,7 @@ public class site_context {
 
         try {
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
 
             
@@ -104,7 +104,7 @@ public class site_context {
 
         try {
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
 
             
@@ -136,7 +136,7 @@ public class site_context {
 
         try{
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet users_from_meetingid;
@@ -165,7 +165,7 @@ public class site_context {
 
         try{
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet availability_from_userid;
@@ -204,7 +204,7 @@ public class site_context {
 
         try{
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet booking_from_meeting;
@@ -313,7 +313,7 @@ public class site_context {
 
         try{
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet meeting_from_meeting_id;
@@ -479,7 +479,7 @@ public class site_context {
             PreparedStatement statement = connection.prepareStatement(sql)) {
        
             statement.setInt(1, book.GetMeetingId());
-            statement.setString(3, book.GetWeekDay().toString());
+            statement.setString(2, book.GetWeekDay());
 
             statement.setString(3, book.GetStartTime().toString());
             statement.setString(4, book.GetEndTime().toString());

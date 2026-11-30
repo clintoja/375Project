@@ -103,37 +103,54 @@ site_context sc;
     }
 
     @Test
-    @Disabled("Test pending")
     void createAdminUser() {
+        int adminId = sc.CreateAdminUser("new admin", "test password");
+
+        assertTrue(adminId > 1);
+        assertEquals(1, sc.ValidateAdminUser(adminId));
     }
 
     @Test
-    @Disabled("Test pending")
     void createBooking() {
+        int bookingId = sc.CreateBooking(new booking(0, 1, "Friday",
+                java.time.LocalTime.parse("10:00"), java.time.LocalTime.parse("11:00")));
+
+        assertTrue(bookingId > 1);
+        assertEquals("Friday", sc.GetBookingFromMeeting(1).get(1).GetWeekDay());
     }
 
     @Test
-    @Disabled("Test pending")
     void createUser() {
+        int userId = sc.CreateUser(new user(0, 1, "new participant"));
+
+        assertTrue(userId > 3);
+        assertEquals("new participant", sc.GetUsersFromMeetingId(1).get(3).GetUserName());
     }
 
     @Test
-    @Disabled("Test pending")
     void createMeeting() {
+        int meetingId = sc.CreateMeeting(new meeting(0, 1, "Project review", "Review progress"));
+
+        assertTrue(meetingId > 1);
+        assertEquals("Project review", sc.GetMeeting(meetingId).GetMeetingName());
     }
 
     @Test
-    @Disabled("Test pending")
+    @Disabled("CreateScheduler is commented out")
     void createScheduler() {
     }
 
     @Test
-    @Disabled("Test pending")
     void createAvailability() {
+        int availabilityId = sc.CreateAvailability(new availability(0, 1,
+                java.time.LocalTime.parse("14:00"), java.time.LocalTime.parse("15:00"), "Friday", 0));
+
+        assertTrue(availabilityId > 6);
+        assertEquals("Friday", sc.GetAvailabilityFromUserId(1).get(2).GetWeekDay());
     }
 
     @Test
-    @Disabled("NonUsed Function")
     void getNewMeetingId() {
+        assertEquals(2, sc.GetNewMeetingId());
     }
 }
