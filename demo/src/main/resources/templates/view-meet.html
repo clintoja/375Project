@@ -11,6 +11,56 @@
 </head>
 
 <body>
+            <table>
+
+    <br> 
+    <h3> Create Availability: </h3>
+    <form action="view-meet" method="POST">
+
+        <div>
+            <label for="userId">User ID:</label>
+            <input type="number" name="userId" step="1" min="0" id="userId" required>
+        </div>
+
+        <div>
+            <label for="weekDay">Choose a day:</label>
+            <select id="weekDay" name="weekDay" required>
+                <option value="" disabled selected>-- Select a day --</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="startTime">Start Time:</label>
+            <input type="time" name="startTime" step="900" id="startTime" required>
+        </div>
+
+        <div>
+            <label for="endTime">End Time:</label>
+            <input type="time" name="endTime" step="900" id="endTime" required>
+        </div>
+
+        <div>
+            <input type="hidden" name="repeating" id="repeating" value="1" required>
+        </div>
+
+        <div>
+            <input type="number" name="meetingId" id="meetingId" required>
+            <!-- <input type="hidden" name="meetingId" id="meetingId" value="${param.meet_id}" required> -->
+        </div>
+
+        <button type="submit" name="submit">Confirm New Availability</button>
+    </form>
+
+
+
+
     -View Meet test-
     <p> ----------------------------------------- </p>
     <p> -Meeting Test- </p>
@@ -24,9 +74,9 @@
         <table>
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>meeting id</th>
+                <th>ID |</th>
+                <th>Name |</th>
+                <th>Meeting ID |</th>
             </tr>
         </thead>
         <tbody>
@@ -47,19 +97,45 @@
         <table>
         <thead>
             <tr>
-                <th>Booking ID</th>
-                <th>Scheduler ID</th>
-                <th>Start</th>
+                <th>Booking ID |</th>
+
+                <th>Scheduler ID |</th>
+                <th>Weekday |</th>
+                <th>Start |</th>
                 <th>End</th>
             </tr>
         </thead>
         <tbody>
-            <!-- Loops through the 'users' list passed from the controller -->
+            <!-- Loops through the 'booking' list passed from the controller -->
             <tr th:each="book : ${books}">
                 <td th:text="${book.GetBookingId()}">Booking Id</td>
                 <td th:text="${book.GetMeetingId()}">Scheduler Id</td>
+                <td th:text="${book.GetWeekDay()}">Weekday</td>
                 <td th:text="${book.GetStartTime()}">Start Time</td>
                 <td th:text="${book.GetEndTime()}">End Time</td>
+            </tr>
+        </tbody>
+    </table>
+    <p> ----------------------------------------- </p>
+    <p> -Availability Test- </p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID |</th>
+                <th>User ID |</th>
+                <th>Start Time |</th>
+                <th>End Time |</th>
+                <th>Weekday |</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Loops through the 'users' list passed from the controller -->
+            <tr th:each="availability : ${availabilities}">
+                <td th:text="${availability.GetAvailabilityId()}"></td>
+                <td th:text="${availability.GetUserId()}"></td>
+                <td th:text="${availability.GetStartTime()}"></td>
+                <td th:text="${availability.GetEndTime()}"></td>
+                <td th:text="${availability.GetWeekDay()}"></td>
             </tr>
         </tbody>
     </table>

@@ -35,12 +35,11 @@ public String index(Model model) {
 @GetMapping("view-meet")
 public String view_meet(@RequestParam String meet_id, Model model) {
     meeting meet = mdr.GetMeetingFromMeetId(Integer.parseInt(meet_id));
-    ArrayList<availability> availabilities = new ArrayList<>();
     ArrayList<user> users = mdr.GetUsersFromMeeting(Integer.parseInt(meet_id));
     admin_user au = mdr.GetAdminUserFromMeetingId(Integer.parseInt(meet_id));
     System.out.print(meet.GetMeetingName());
     for (user u: users){
-        model.addAttribute("availability", mdr.GetAvailabilityFromUserId(u.GetUserId()));
+        model.addAttribute("availabilities", mdr.GetAvailabilityFromUserId(u.GetUserId()));
     }
     //model.addAttribute(mdr.GetAvailableTimes(Integer.parseInt(meet_id)));
     model.addAttribute("au", au) ;

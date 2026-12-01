@@ -28,7 +28,7 @@ public class booking {
     public int GetMeetingId() { return meeting_id; }
     public LocalTime GetStartTime() { return startTime; }
     public LocalTime GetEndTime() { return endTime; }
-public String GetWeekDay() { return weekDay; }
+    public String GetWeekDay() { return weekDay; }
 
     public void setMeetingId(int meeting_id) { this.meeting_id = meeting_id; }
     public void setStartTime(LocalTime startTime) { this.startTime = startTime; }
