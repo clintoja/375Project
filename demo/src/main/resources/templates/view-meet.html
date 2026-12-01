@@ -51,17 +51,15 @@
         </div>
 
         <div>
-            <input type="number" name="meetingId" id="meetingId" required>
-            <!-- <input type="hidden" name="meetingId" id="meetingId" value="${param.meet_id}" required> -->
+            <!-- <input type="number" name="meetingId" id="meetingId" required> -->
+            <input type="hidden" name="meetingId" id="meetingId" value="${param.meet_id}" required> 
         </div>
 
         <button type="submit" name="submit">Confirm New Availability</button>
     </form>
 
 
-
-
-    -View Meet test-
+    <p> -View Meet test- </p>
     <p> ----------------------------------------- </p>
     <p> -Meeting Test- </p>
     <p th:text="'ID: ' + ${param.meet_id}">ID: </p> 
@@ -118,11 +116,12 @@
     </table>
     <p> ----------------------------------------- </p>
     <p> -Availability Test- </p>
+    <div class="info-block" th:each="user : ${users}">
+    <h3 th:text="${user.GetUserName()}"></h3>
     <table>
         <thead>
             <tr>
                 <th>ID |</th>
-                <th>User ID |</th>
                 <th>Start Time |</th>
                 <th>End Time |</th>
                 <th>Weekday |</th>
@@ -130,14 +129,15 @@
         </thead>
         <tbody>
             <!-- Loops through the 'users' list passed from the controller -->
-            <tr th:each="availability : ${availabilities}">
+            <tr th:each="availability : ${availabilities}"
+            th:if="${availability.GetUserId() == user.GetUserId()}">
                 <td th:text="${availability.GetAvailabilityId()}"></td>
-                <td th:text="${availability.GetUserId()}"></td>
                 <td th:text="${availability.GetStartTime()}"></td>
                 <td th:text="${availability.GetEndTime()}"></td>
                 <td th:text="${availability.GetWeekDay()}"></td>
             </tr>
         </tbody>
     </table>
+    </div>
 </body>
 </html>
