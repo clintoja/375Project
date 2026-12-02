@@ -164,7 +164,7 @@ public class site_context {
 
         try{
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet users_from_meetingid;
@@ -280,7 +280,7 @@ public  int DeleteAvailability(int availability_id){
 
         try{
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet availability_from_userid;
@@ -358,7 +358,7 @@ public  int DeleteAvailability(int availability_id){
 
         try{
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet booking_from_meeting;
@@ -395,7 +395,7 @@ public  int DeleteAvailability(int availability_id){
 
  try{
             Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+            connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet meetings;
