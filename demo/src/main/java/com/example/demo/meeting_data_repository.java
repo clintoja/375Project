@@ -125,6 +125,19 @@ public class meeting_data_repository {
 
         
     }
+    ArrayList<user> GetUsers(){
+        return sc.GetUsers();
+    }
+    ArrayList<availability> GetAvailability(){
+
+
+        return sc.GetAvailability();
+    }
+        ArrayList<booking> GetBookings(){
+
+
+        return sc.GetBookings();
+    }
     int DeleteAvailability(int user_id){
 
 
