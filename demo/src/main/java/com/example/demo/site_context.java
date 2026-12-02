@@ -159,6 +159,83 @@ public class site_context {
         }
 
     }
+    public  ArrayList<user> GetUsers(){
+
+
+        try{
+            Connection connection; 
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+
+            Statement user_model_statement = connection.createStatement();
+            ResultSet users_from_meetingid;
+            users_from_meetingid = user_model_statement.executeQuery("select * from user;");
+            ArrayList<user> tmp = new  ArrayList<>();
+            while (users_from_meetingid.next()){
+                user u = new user(users_from_meetingid.getInt("user_id"),users_from_meetingid.getInt("meeting_id"), users_from_meetingid.getString("user_name") );
+
+                tmp.add(u);
+
+
+            }
+            users_from_meetingid.close();
+            connection.close();
+            return tmp;
+
+        }catch (SQLException s){
+            s.printStackTrace();
+            return new ArrayList<>();
+        }
+
+    }
+public  int DeleteUser(int user_id){
+
+
+        try{
+            Connection connection; 
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+
+            String delAv = ("delete from availability where user_id = ? ");
+
+            String delU = ("delete from user where user_id = ? ");
+                        PreparedStatement ava_model_statement = connection.prepareStatement(delAv);
+
+            PreparedStatement user_model_statement = connection.prepareStatement(delU);
+            ava_model_statement.setInt(1,user_id);
+            ava_model_statement.executeUpdate();
+            user_model_statement.setInt(1,user_id);
+            user_model_statement.executeUpdate();
+            connection.close();
+            return 1;
+
+        }catch (SQLException s){
+            s.printStackTrace();
+            return 0;
+        }
+
+    }
+public  int DeleteAvailability(int availability_id){
+
+
+        try{
+            Connection connection; 
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+
+            String delAv = ("delete from availability where availability_id = ?;");
+
+                        PreparedStatement ava_model_statement = connection.prepareStatement(delAv);
+
+            ava_model_statement.setInt(1,availability_id);
+            ava_model_statement.executeUpdate();
+         
+            connection.close();
+
+            return 1;
+        }catch (SQLException s){
+            s.printStackTrace();
+            return 0;
+        }
+
+    }
 
     public  ArrayList<availability> GetAvailabilityFromUserId(int user_id){
 
@@ -198,6 +275,44 @@ public class site_context {
 
     }
 
+    public  ArrayList<availability> GetAvailability(){
+
+
+        try{
+            Connection connection; 
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+
+            Statement user_model_statement = connection.createStatement();
+            ResultSet availability_from_userid;
+            availability_from_userid = user_model_statement.executeQuery("select * from availability;");
+            ArrayList<availability> tmp = new  ArrayList<>();
+            while (availability_from_userid.next()){
+
+
+                LocalTime start,end;
+                DateTimeFormatter dtf;
+                dtf = DateTimeFormatter.ofPattern("HH:mm");
+                start = LocalTime.parse(availability_from_userid.getString("begin_time"),dtf);
+                end = LocalTime.parse(availability_from_userid.getString("end_time"),dtf);
+                availability a = new availability(availability_from_userid.getInt("availability_id"), availability_from_userid.getInt("user_id"),start,end, availability_from_userid.getString("week_day"), availability_from_userid.getInt("repeating") );
+
+                tmp.add(a);
+
+
+            }
+
+            availability_from_userid.close();
+            connection.close();
+            return tmp;
+
+
+        }catch (SQLException s){
+            s.printStackTrace();
+            return new ArrayList<>();
+        }
+
+    }
+
 
     public  ArrayList<booking> GetBookingFromMeeting(int meeting_id){
 
@@ -209,6 +324,45 @@ public class site_context {
             Statement user_model_statement = connection.createStatement();
             ResultSet booking_from_meeting;
             booking_from_meeting = user_model_statement.executeQuery("select * from booking where meeting_id = " + meeting_id + ";");
+            ArrayList<booking> tmp = new  ArrayList<>();
+            while (booking_from_meeting.next()){
+
+
+                LocalTime start,end;
+                DateTimeFormatter dtf;
+                dtf = DateTimeFormatter.ofPattern("HH:mm");
+                start = LocalTime.parse(booking_from_meeting.getString("start_time"),dtf);
+                end = LocalTime.parse(booking_from_meeting.getString("end_time"),dtf);
+                booking a = new booking(booking_from_meeting.getInt("booking_id"), booking_from_meeting.getInt("meeting_id"),booking_from_meeting.getString("week_day"),start,end );
+
+                tmp.add(a);
+
+
+            }
+
+            booking_from_meeting.close();
+            connection.close();
+            return tmp;
+
+
+        }catch (SQLException s){
+            s.printStackTrace();
+            return new ArrayList<>();
+        }
+
+    }
+
+
+    public  ArrayList<booking> GetBookings(){
+
+
+        try{
+            Connection connection; 
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+
+            Statement user_model_statement = connection.createStatement();
+            ResultSet booking_from_meeting;
+            booking_from_meeting = user_model_statement.executeQuery("select * from booking;");
             ArrayList<booking> tmp = new  ArrayList<>();
             while (booking_from_meeting.next()){
 

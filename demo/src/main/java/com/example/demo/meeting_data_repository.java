@@ -176,4 +176,33 @@ public class meeting_data_repository {
         return sc.GetMeetings();
     }
 
+    int KickUser(int user_id){
+
+
+
+         return sc.DeleteUser(user_id);
+
+        
+    }
+    ArrayList<user> GetUsers(){
+        return sc.GetUsers();
+    }
+    ArrayList<availability> GetAvailability(){
+
+
+        return sc.GetAvailability();
+    }
+        ArrayList<booking> GetBookings(){
+
+
+        return sc.GetBookings();
+    }
+    int DeleteAvailability(int user_id){
+
+
+
+         return sc.DeleteAvailability(user_id);
+
+        
+    }
 }

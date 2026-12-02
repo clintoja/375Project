@@ -40,9 +40,10 @@ public String view_meet(@RequestParam String meet_id, Model model) {
     admin_user au = mdr.GetAdminUserFromMeetingId(Integer.parseInt(meet_id));
     System.out.print(meet.GetMeetingName());
     for (user u: users){
-        model.addAttribute("availability", mdr.GetAvailabilityFromUserId(u.GetUserId()));
+        availabilities.addAll(mdr.GetAvailabilityFromUserId(u.GetUserId()));
     }
     //model.addAttribute(mdr.GetAvailableTimes(Integer.parseInt(meet_id)));
+    model.addAttribute("availabilities", availabilities);
     model.addAttribute("au", au) ;
     model.addAttribute("meet", meet);
     model.addAttribute("users", users);
@@ -120,4 +121,22 @@ public String view_meet(@ModelAttribute booking model) {
     mdr.CreateBooking(model);
     return "redirect:/view-meet";
 }
+@PostMapping(path = "view-meet", params = "action=kickuser")
+public String view_meet(int user_id) {
+    mdr.KickUser(user_id);
+        System.out.print("kick " + user_id);
+
+    return "redirect:/view-meet";
+    
+}
+
+@PostMapping(path = "view-meet", params = "action=kickavailability")
+public String view_meet(int user_id, int availability_id) {
+    mdr.DeleteAvailability(availability_id);
+
+    return "redirect:/view-meet";
+    
+}
+
+
 }

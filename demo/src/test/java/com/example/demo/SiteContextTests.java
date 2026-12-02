@@ -30,8 +30,8 @@ site_context sc;
     @BeforeEach 
     void Purge(){
          sc= new site_context();
-        sc.PurgeDB();
-        sc.AddSampleData();
+        //sc.PurgeDB();
+        //sc.AddSampleData();
     }
     @Test
     
@@ -39,7 +39,7 @@ site_context sc;
         
 
 
-        assertEquals(sc.GetUsersFromMeetingId(1).get(0).GetUserName(), "james" );
+        assertEquals(sc.GetUsers().stream().filter(m -> m.GetMeetingId() == 1).findFirst().orElse(null).GetUserName(), "james" );
 
 
 
@@ -49,9 +49,7 @@ site_context sc;
     
     void getAvailabilityFromUserId() {
 
-
-
-        assertEquals(sc.GetAvailabilityFromUserId(1).get(0).GetWeekDay(), "Tuesday" );
+     assertEquals(sc.GetAvailability().stream().filter(m -> m.GetUserId() == 1).findFirst().orElse(null).GetWeekDay(), "Tuesday" );
 
 
     }
@@ -60,8 +58,7 @@ site_context sc;
     
     void getBookingFromMeeting() {
 
-
-        assertEquals(sc.GetBookingFromMeeting(1).get(0).GetStartTime().toString(), "00:00" );
+     assertEquals(sc.GetBookings().stream().filter(m -> m.GetMeetingId() ==1).findFirst().orElse(null).GetStartTime().toString(), "00:00" );
 
     }
 /* 
@@ -86,6 +83,50 @@ site_context sc;
 
     }
 
+@Test
+        void getBooking() {
+
+
+
+        assertTrue(sc.GetBookings().size() >=1 );
+        assertTrue(sc.GetBookings().stream().filter(x -> x.GetBookingId() == 1).findFirst().orElse(null).GetMeetingId() ==1);
+
+
+    }
+
+    @Test
+        void GetMeetings() {
+
+
+
+        assertTrue(sc.GetMeetings().size() >=1 );
+        assertTrue(sc.GetMeetings().stream().filter(x -> x.GetMeetingId() == 1).findFirst().orElse(null).GetAdminUserId() ==1);
+
+
+    }
+
+      @Test
+        void GetUsers() {
+
+
+
+        assertTrue(sc.GetUsers().size() >=1 );
+        assertTrue(sc.GetUsers().stream().filter(x -> x.GetUserId() == 1).findFirst().orElse(null).GetMeetingId() ==1);
+
+        assertTrue(sc.GetUsers().stream().filter(x -> x.GetUserId() == 1).findFirst().orElse(null).GetUserName().equals("james"));
+
+    }
+
+         @Test
+        void GetAvailability() {
+
+
+
+        assertTrue(sc.GetAvailability().size() >=1 );
+        assertTrue(sc.GetAvailability().stream().filter(x -> x.GetAvailabilityId() == 1).findFirst().orElse(null).GetUserId() ==1);
+
+
+    }
     @Test
     @Disabled("Test pending")
     void validateAdminUser() {
