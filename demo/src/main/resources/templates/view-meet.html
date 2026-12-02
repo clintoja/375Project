@@ -11,15 +11,20 @@
 </head>
 
 <body>
-            <table>
 
     <br> 
     <h3> Create Availability: </h3>
     <form action="view-meet" method="POST">
 
         <div>
-            <label for="userId">User ID:</label>
-            <input type="number" name="userId" step="1" min="0" id="userId" required>
+            <label for="userId">Username</label>
+            <select id="userId" name="userId" required>
+                <option value="" disabled selected>Username</option>
+                <option th:each="user : ${users}"
+                        th:value="${user.GetUserId()}"
+                        th:text="${user.GetUserName()}">
+                </option>
+            </select>
         </div>
 
         <div>
