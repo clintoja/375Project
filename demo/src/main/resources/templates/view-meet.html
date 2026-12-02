@@ -57,10 +57,17 @@
 
         <div>
             <!-- <input type="number" name="meetingId" id="meetingId" required> -->
-            <input type="hidden" name="meetingId" id="meetingId" value="${param.meet_id}" required> 
+            <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
         </div>
 
         <button type="submit" name="submit">Confirm New Availability</button>
+    </form>
+
+    <form action="view-meet" method="POST">
+        <h3> Not a User? Join the Meet here: </h3>
+        <input type="text" name="userName" id="userName" required>
+        <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
+        <button type="submit" name="action" value="user"> Add to Meeting </button>
     </form>
 
 

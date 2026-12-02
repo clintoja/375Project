@@ -119,8 +119,9 @@ public String view_meet(@ModelAttribute availability model) {
 @PostMapping(path = "view-meet", params = "action=user")
 public String view_meet(@ModelAttribute user model) {
 System.out.print(model.GetUserName());
-    mdr.CreateUser(model);
-    return "redirect:/view-meet";
+    int newUserId = mdr.CreateUser(model);
+    int usersMeetingId = model.GetMeetingId();
+    return "redirect:/view-meet?meet_id="+usersMeetingId;
     
 }
 
