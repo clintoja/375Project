@@ -1,10 +1,15 @@
 package com.example.demo;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.List;
 
 public class meeting_data_repository {
+
+    private static final int SLOT_MINUTES = 30;
+    private static final int DAYS_TO_SEARCH = 7;
 
     site_context sc;
 
@@ -50,11 +55,65 @@ public class meeting_data_repository {
     }
 
 
-    //fill this out
-    ArrayList<LocalDateTime> GetAvailableTimes(int meet_id){
+    /**
+     * Finds upcoming half-hour slots when every participant is available.
+     * Weekday entries are applied once within the seven-day search window.
+     *
+     * @param meet_id the meeting to check
+     * @return available slot start times in chronological order
+     */
+    ArrayList<LocalDateTime> GetAvailableTimes(int meet_id) {
+        ArrayList<LocalDateTime> times = new ArrayList<>();
+        List<user> participants = GetUsersFromMeeting(meet_id);
+        if (participants.isEmpty()) {
+            return times;
+        }
 
+        List<List<availability>> schedules = new ArrayList<>();
+        for (user participant : participants) {
+            List<availability> schedule = GetAvailabilityFromUserId(participant.GetUserId());
+            if (schedule.isEmpty()) {
+                return times;
+            }
+            schedules.add(schedule);
+        }
 
-        return  null;
+        List<booking> bookings = GetBookingFromMeeting(meet_id);
+        LocalDateTime now = LocalDateTime.now();
+        LocalDate today = now.toLocalDate();
+        for (int day = 0; day < DAYS_TO_SEARCH; day++) {
+            LocalDate date = today.plusDays(day);
+            String weekday = date.getDayOfWeek().name();
+            for (int minute = 0; minute < 24 * 60; minute += SLOT_MINUTES) {
+                LocalTime start = LocalTime.MIDNIGHT.plusMinutes(minute);
+                LocalTime end = start.plusMinutes(SLOT_MINUTES);
+                LocalDateTime candidate = date.atTime(start);
+                if (candidate.isBefore(now)) {
+                    continue;
+                }
+
+                // A midnight end belongs to the following day. The stored windows
+                // use same-day start and end times.
+                if (end.equals(LocalTime.MIDNIGHT)) {
+                    continue;
+                }
+
+                boolean everyoneAvailable = schedules.stream().allMatch(schedule ->
+                        schedule.stream().anyMatch(entry ->
+                                weekday.equalsIgnoreCase(entry.GetWeekDay())
+                                && entry.GetStartTime() != null && entry.GetEndTime() != null
+                                && !start.isBefore(entry.GetStartTime())
+                                && !end.isAfter(entry.GetEndTime())));
+                boolean alreadyBooked = bookings.stream().anyMatch(book ->
+                        weekday.equalsIgnoreCase(book.GetWeekDay())
+                        && book.GetStartTime() != null && book.GetEndTime() != null
+                        && start.isBefore(book.GetEndTime()) && end.isAfter(book.GetStartTime()));
+                if (everyoneAvailable && !alreadyBooked) {
+                    times.add(candidate);
+                }
+            }
+        }
+        return times;
     }
 
     ArrayList<booking> GetBookingFromMeeting(int meeting_id){
