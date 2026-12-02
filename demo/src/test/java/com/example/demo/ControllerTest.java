@@ -74,7 +74,7 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
 
 
       mv.perform(post("/view-meet").param("userId", "1").param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
-      .param("repeating", "1")).andExpect(redirectedUrl("/view-meet"));
+      .param("repeating", "1")).andExpect(redirectedUrl("/view-meet?meet_id=1"));
         
         
         var user = sc.GetAvailabilityFromUserId(1).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
@@ -141,8 +141,8 @@ mv.perform(post("/view-meet").param("user_id", "2").param("action", "kickuser")
 @Test 
 void DeleteAvailabilityTest() throws Exception {
 
-mv.perform(post("/view-meet").param("user_id", "2").param("availability_id", "4").param("action", "kickavailability")
-    ).andExpect(redirectedUrl("/view-meet"));
+mv.perform(post("/view-meet").param("userId", "2").param("availabilityId", "4").param("action", "kickavailability")
+    ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
 
 
 

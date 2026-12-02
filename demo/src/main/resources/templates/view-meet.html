@@ -100,7 +100,7 @@
                 <th>Scheduler ID |</th>
                 <th>Weekday |</th>
                 <th>Start |</th>
-                <th>End</th>
+                <th>End |</th>
             </tr>
         </thead>
         <tbody>
@@ -111,6 +111,7 @@
                 <td th:text="${book.GetWeekDay()}">Weekday</td>
                 <td th:text="${book.GetStartTime()}">Start Time</td>
                 <td th:text="${book.GetEndTime()}">End Time</td>
+
             </tr>
         </tbody>
     </table>
@@ -131,10 +132,16 @@
             <!-- Loops through the 'users' list passed from the controller -->
             <tr th:each="availability : ${availabilities}"
             th:if="${availability.GetUserId() == user.GetUserId()}">
+                <form th:action="view-meet" method="POST">
+                <input type="hidden" name="availabilityId" th:value="${availability.GetAvailabilityId()}" required>
+                <input type="hidden" name="userId" th:value="${availability.GetUserId()}" required>
                 <td th:text="${availability.GetAvailabilityId()}"></td>
                 <td th:text="${availability.GetStartTime()}"></td>
                 <td th:text="${availability.GetEndTime()}"></td>
                 <td th:text="${availability.GetWeekDay()}"></td>
+                <td> <button class="red-btn" type="submit" name="action" value="kickavailability">X</button> </td>
+                
+                </form>
             </tr>
         </tbody>
     </table>

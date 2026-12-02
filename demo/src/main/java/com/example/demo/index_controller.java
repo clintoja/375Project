@@ -103,9 +103,17 @@ public String createMeeting( @ModelAttribute   meeting meet) {
 
 @PostMapping(path = "view-meet", params = "userId")
 public String view_meet(@ModelAttribute availability model) {
-
-    mdr.CreateAvailability(model);
-   return "redirect:/view-meet";
+    ArrayList<user> users = mdr.GetUsers();
+    int usersMeetingId = 0;
+    for (user u: users){
+        if (u.GetUserId() == model.GetUserId()) {
+            usersMeetingId = u.GetMeetingId();
+        }
+    }
+    if (usersMeetingId != 0) {
+        mdr.CreateAvailability(model);
+    }
+   return "redirect:/view-meet?meet_id="+usersMeetingId;
 }
 
 @PostMapping(path = "view-meet", params = "action=user")
@@ -131,11 +139,17 @@ public String view_meet(int user_id) {
 }
 
 @PostMapping(path = "view-meet", params = "action=kickavailability")
-public String view_meet(int user_id, int availability_id) {
-    mdr.DeleteAvailability(availability_id);
+public String view_meet_del_av(@RequestParam String availabilityId, String userId) {
 
-    return "redirect:/view-meet";
-    
+    ArrayList<user> users = mdr.GetUsers();
+    int usersMeetingId = 0;
+    for (user u: users){
+        if (u.GetUserId() == Integer.parseInt(userId)) {
+            usersMeetingId = u.GetMeetingId();
+        }
+    }
+    mdr.DeleteAvailability(Integer.parseInt(availabilityId));
+   return "redirect:/view-meet?meet_id="+usersMeetingId;   
 }
 
 

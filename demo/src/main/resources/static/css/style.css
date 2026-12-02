@@ -10,3 +10,9 @@ body {
     padding: 15px;
     font-size: 1.25rem;
 }
+
+.red-btn {
+  font-weight: bold;
+  background-color: red;
+  color: black;
+}
