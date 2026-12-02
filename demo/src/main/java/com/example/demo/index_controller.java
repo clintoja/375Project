@@ -121,4 +121,22 @@ public String view_meet(@ModelAttribute booking model) {
     mdr.CreateBooking(model);
     return "redirect:/view-meet";
 }
+@PostMapping(path = "view-meet", params = "action=kickuser")
+public String view_meet(int user_id) {
+    mdr.KickUser(user_id);
+        System.out.print("kick " + user_id);
+
+    return "redirect:/view-meet";
+    
+}
+
+@PostMapping(path = "view-meet", params = "action=kickavailability")
+public String view_meet(int user_id, int availability_id) {
+    mdr.DeleteAvailability(availability_id);
+
+    return "redirect:/view-meet";
+    
+}
+
+
 }
