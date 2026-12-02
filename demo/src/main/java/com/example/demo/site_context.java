@@ -1,11 +1,11 @@
 package com.example.demo;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -17,7 +17,7 @@ public class site_context {
     private final String databaseUrl;
 
     // The app uses schedule.db in its working directory.
-    site_context(){
+    site_context() {
         this("jdbc:sqlite:schedule.db");
     }
 
@@ -37,229 +37,204 @@ public class site_context {
         return DriverManager.getConnection(databaseUrl);
     }
 
-    private void CreateDB(){
+    private void CreateDB() {
         try {
-            Connection connection; 
+            Connection connection;
             connection = OpenConnection();
 
             Statement create_tables_state = connection.createStatement();
 
             create_tables_state.execute("create table if not exists booking (booking_id INTEGER PRIMARY KEY, meeting_id INT REFERENCES meeting(meeting_id), week_day VARCHAR(32), start_time VARCHAR(5), end_time VARCHAR(5)); \r\n");
-              create_tables_state.execute(                     "create table if not exists admin_user (admin_user_id INTEGER PRIMARY KEY, password VARCHAR(60), user_name VARCHAR(60));\r\n");
-                     create_tables_state.execute(              "create table if not exists meeting (meeting_id INTEGER PRIMARY KEY, meeting_name VARCHAR(300), meeting_description VARCHAR(1000), admin_user_id INT REFERENCES admin_user(admin_user_id) );\r\n");
-                      create_tables_state.execute(             "create table if not exists user (user_id INTEGER PRIMARY KEY,  meeting_id INT REFERENCES meeting(meeting_id), user_name VARCHAR(60));\r\n");
-                      create_tables_state.execute(             "create table if not exists availability ( availability_id INTEGER PRIMARY KEY, begin_time VARCHAR(5), end_time VARCHAR(5) , week_day VARCHAR(32), user_id INT REFERENCES user(user_id), repeating BIT ); \r\n");
-                                
-                                
+            create_tables_state.execute("create table if not exists admin_user (admin_user_id INTEGER PRIMARY KEY, password VARCHAR(60), user_name VARCHAR(60));\r\n");
+            create_tables_state.execute("create table if not exists meeting (meeting_id INTEGER PRIMARY KEY, meeting_name VARCHAR(300), meeting_description VARCHAR(1000), admin_user_id INT REFERENCES admin_user(admin_user_id) );\r\n");
+            create_tables_state.execute("create table if not exists user (user_id INTEGER PRIMARY KEY,  meeting_id INT REFERENCES meeting(meeting_id), user_name VARCHAR(60));\r\n");
+            create_tables_state.execute("create table if not exists availability ( availability_id INTEGER PRIMARY KEY, begin_time VARCHAR(5), end_time VARCHAR(5) , week_day VARCHAR(32), user_id INT REFERENCES user(user_id), repeating BIT ); \r\n");
+
             //AddSampleData();
             connection.close();
-        } catch (SQLException s){
+        } catch (SQLException s) {
 
             s.printStackTrace();
         }
-        
-
-
 
     }
 
-    public void AddSampleData(){
+    public void AddSampleData() {
 
         try {
-            Connection connection; 
+            Connection connection;
             connection = OpenConnection();
-
-
-            
-
 
             Statement create_tables_state = connection.createStatement();
 
-            create_tables_state.execute("insert into admin_user VALUES(1, 'admin', 'admin' ); " + "\r\n" );
-             create_tables_state.execute(   "insert into meeting VALUES(1, 'my meeting', 'wdawdawdawd', 1); " + "\r\n" );
-              create_tables_state.execute(  "insert into user VALUES(1, 1, 'james'); " + "\r\n" );
-               create_tables_state.execute( "insert into user VALUES(2, 1, 'james2'); " + "\r\n" ); 
-               create_tables_state.execute( "insert into user VALUES(3, 1, 'james3'); " + "\r\n" );
-              create_tables_state.execute(  "insert into availability VALUES(1, '00:00', '02:00', 'Tuesday', 1, 1 ); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(2, '00:00', '02:00', 'Wednesday', 1, 1); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(3, '00:00', '02:00', 'Tuesday', 2, 1); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(4, '00:00', '02:00', 'Wednesday', 2, 1); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(5, '00:00', '02:00', 'Tuesday', 3, 1); " + "\r\n" );
-               create_tables_state.execute( "insert into availability VALUES(6, '00:00', '02:00', 'Wednesday', 3, 1 ); " + "\r\n" );
-                               create_tables_state.execute( "insert into booking VALUES(1, 1, 'Tuesday', '00:00', '02:00'); " + "\r\n" );
+            create_tables_state.execute("insert into admin_user VALUES(1, 'admin', 'admin' ); " + "\r\n");
+            create_tables_state.execute("insert into meeting VALUES(1, 'my meeting', 'wdawdawdawd', 1); " + "\r\n");
+            create_tables_state.execute("insert into user VALUES(1, 1, 'james'); " + "\r\n");
+            create_tables_state.execute("insert into user VALUES(2, 1, 'james2'); " + "\r\n");
+            create_tables_state.execute("insert into user VALUES(3, 1, 'james3'); " + "\r\n");
+            create_tables_state.execute("insert into availability VALUES(1, '00:00', '02:00', 'Tuesday', 1, 1 ); " + "\r\n");
+            create_tables_state.execute("insert into availability VALUES(2, '00:00', '02:00', 'Wednesday', 1, 1); " + "\r\n");
+            create_tables_state.execute("insert into availability VALUES(3, '00:00', '02:00', 'Tuesday', 2, 1); " + "\r\n");
+            create_tables_state.execute("insert into availability VALUES(4, '00:00', '02:00', 'Wednesday', 2, 1); " + "\r\n");
+            create_tables_state.execute("insert into availability VALUES(5, '00:00', '02:00', 'Tuesday', 3, 1); " + "\r\n");
+            create_tables_state.execute("insert into availability VALUES(6, '00:00', '02:00', 'Wednesday', 3, 1 ); " + "\r\n");
+            create_tables_state.execute("insert into booking VALUES(1, 1, 'Tuesday', '00:00', '02:00'); " + "\r\n");
 
             connection.close();
-                                
 
-            
-
-
-        } catch (SQLException s){
+        } catch (SQLException s) {
 
             s.printStackTrace();
         }
 
     }
-        public void PurgeDB(){
+
+    public void PurgeDB() {
 
         try {
-            Connection connection; 
+            Connection connection;
             connection = OpenConnection();
-
-
-            
-
 
             Statement create_tables_state = connection.createStatement();
 
-            create_tables_state.execute("delete from booking;" + "\r\n" );
-             create_tables_state.execute(   "delete from meeting; " + "\r\n" );
-              create_tables_state.execute(  "delete from user; " + "\r\n" );
-               create_tables_state.execute( "delete from admin_user; " + "\r\n" ); 
-               create_tables_state.execute( "delete from availability; " + "\r\n" );
-
+            create_tables_state.execute("delete from booking;" + "\r\n");
+            create_tables_state.execute("delete from meeting; " + "\r\n");
+            create_tables_state.execute("delete from user; " + "\r\n");
+            create_tables_state.execute("delete from admin_user; " + "\r\n");
+            create_tables_state.execute("delete from availability; " + "\r\n");
 
             connection.close();
-                                
 
-            
-
-
-        } catch (SQLException s){
+        } catch (SQLException s) {
 
             s.printStackTrace();
         }
 
     }
-    public  ArrayList<user> GetUsersFromMeetingId(int meeting_id){
 
+    public ArrayList<user> GetUsersFromMeetingId(int meeting_id) {
 
-        try{
-            Connection connection; 
+        try {
+            Connection connection;
             connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet users_from_meetingid;
             users_from_meetingid = user_model_statement.executeQuery("select * from user where meeting_id = " + meeting_id + ";");
-            ArrayList<user> tmp = new  ArrayList<>();
-            while (users_from_meetingid.next()){
-                user u = new user(users_from_meetingid.getInt("user_id"),users_from_meetingid.getInt("meeting_id"), users_from_meetingid.getString("user_name") );
+            ArrayList<user> tmp = new ArrayList<>();
+            while (users_from_meetingid.next()) {
+                user u = new user(users_from_meetingid.getInt("user_id"), users_from_meetingid.getInt("meeting_id"), users_from_meetingid.getString("user_name"));
 
                 tmp.add(u);
-
 
             }
             users_from_meetingid.close();
             connection.close();
             return tmp;
 
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return new ArrayList<>();
         }
 
     }
-    public  ArrayList<user> GetUsers(){
 
+    public ArrayList<user> GetUsers() {
 
-        try{
-            Connection connection; 
+        try {
+            Connection connection;
             connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet users_from_meetingid;
             users_from_meetingid = user_model_statement.executeQuery("select * from user;");
-            ArrayList<user> tmp = new  ArrayList<>();
-            while (users_from_meetingid.next()){
-                user u = new user(users_from_meetingid.getInt("user_id"),users_from_meetingid.getInt("meeting_id"), users_from_meetingid.getString("user_name") );
+            ArrayList<user> tmp = new ArrayList<>();
+            while (users_from_meetingid.next()) {
+                user u = new user(users_from_meetingid.getInt("user_id"), users_from_meetingid.getInt("meeting_id"), users_from_meetingid.getString("user_name"));
 
                 tmp.add(u);
-
 
             }
             users_from_meetingid.close();
             connection.close();
             return tmp;
 
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return new ArrayList<>();
         }
 
     }
-public  int DeleteUser(int user_id){
 
+    public int DeleteUser(int user_id) {
 
-        try{
-            Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+        try {
+            Connection connection;
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db");
 
             String delAv = ("delete from availability where user_id = ? ");
 
             String delU = ("delete from user where user_id = ? ");
-                        PreparedStatement ava_model_statement = connection.prepareStatement(delAv);
+            PreparedStatement ava_model_statement = connection.prepareStatement(delAv);
 
             PreparedStatement user_model_statement = connection.prepareStatement(delU);
-            ava_model_statement.setInt(1,user_id);
+            ava_model_statement.setInt(1, user_id);
             ava_model_statement.executeUpdate();
-            user_model_statement.setInt(1,user_id);
+            user_model_statement.setInt(1, user_id);
             user_model_statement.executeUpdate();
             connection.close();
             return 1;
 
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return 0;
         }
 
     }
-public  int DeleteAvailability(int availability_id){
 
+    public int DeleteAvailability(int availability_id) {
 
-        try{
-            Connection connection; 
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db" );
+        try {
+            Connection connection;
+            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db");
 
             String delAv = ("delete from availability where availability_id = ?;");
 
-                        PreparedStatement ava_model_statement = connection.prepareStatement(delAv);
+            PreparedStatement ava_model_statement = connection.prepareStatement(delAv);
 
-            ava_model_statement.setInt(1,availability_id);
+            ava_model_statement.setInt(1, availability_id);
             ava_model_statement.executeUpdate();
-         
+
             connection.close();
 
             return 1;
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return 0;
         }
 
     }
 
-    public  ArrayList<availability> GetAvailabilityFromUserId(int user_id){
+    public ArrayList<availability> GetAvailabilityFromUserId(int user_id) {
 
-
-        try{
-            Connection connection; 
+        try {
+            Connection connection;
             connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet availability_from_userid;
             availability_from_userid = user_model_statement.executeQuery("select * from availability where user_id = " + user_id + ";");
-            ArrayList<availability> tmp = new  ArrayList<>();
-            while (availability_from_userid.next()){
+            ArrayList<availability> tmp = new ArrayList<>();
+            while (availability_from_userid.next()) {
 
-
-                LocalTime start,end;
+                LocalTime start, end;
                 DateTimeFormatter dtf;
                 dtf = DateTimeFormatter.ofPattern("HH:mm");
-                start = LocalTime.parse(availability_from_userid.getString("begin_time"),dtf);
-                end = LocalTime.parse(availability_from_userid.getString("end_time"),dtf);
-                availability a = new availability(availability_from_userid.getInt("availability_id"), availability_from_userid.getInt("user_id"),start,end, availability_from_userid.getString("week_day"), availability_from_userid.getInt("repeating") );
+                start = LocalTime.parse(availability_from_userid.getString("begin_time"), dtf);
+                end = LocalTime.parse(availability_from_userid.getString("end_time"), dtf);
+                availability a = new availability(availability_from_userid.getInt("availability_id"), availability_from_userid.getInt("user_id"), start, end, availability_from_userid.getString("week_day"), availability_from_userid.getInt("repeating"));
 
                 tmp.add(a);
-
 
             }
 
@@ -267,37 +242,33 @@ public  int DeleteAvailability(int availability_id){
             connection.close();
             return tmp;
 
-
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return new ArrayList<>();
         }
 
     }
 
-    public  ArrayList<availability> GetAvailability(){
+    public ArrayList<availability> GetAvailability() {
 
-
-        try{
-            Connection connection; 
+        try {
+            Connection connection;
             connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet availability_from_userid;
             availability_from_userid = user_model_statement.executeQuery("select * from availability;");
-            ArrayList<availability> tmp = new  ArrayList<>();
-            while (availability_from_userid.next()){
+            ArrayList<availability> tmp = new ArrayList<>();
+            while (availability_from_userid.next()) {
 
-
-                LocalTime start,end;
+                LocalTime start, end;
                 DateTimeFormatter dtf;
                 dtf = DateTimeFormatter.ofPattern("HH:mm");
-                start = LocalTime.parse(availability_from_userid.getString("begin_time"),dtf);
-                end = LocalTime.parse(availability_from_userid.getString("end_time"),dtf);
-                availability a = new availability(availability_from_userid.getInt("availability_id"), availability_from_userid.getInt("user_id"),start,end, availability_from_userid.getString("week_day"), availability_from_userid.getInt("repeating") );
+                start = LocalTime.parse(availability_from_userid.getString("begin_time"), dtf);
+                end = LocalTime.parse(availability_from_userid.getString("end_time"), dtf);
+                availability a = new availability(availability_from_userid.getInt("availability_id"), availability_from_userid.getInt("user_id"), start, end, availability_from_userid.getString("week_day"), availability_from_userid.getInt("repeating"));
 
                 tmp.add(a);
-
 
             }
 
@@ -305,38 +276,33 @@ public  int DeleteAvailability(int availability_id){
             connection.close();
             return tmp;
 
-
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return new ArrayList<>();
         }
 
     }
 
+    public ArrayList<booking> GetBookingFromMeeting(int meeting_id) {
 
-    public  ArrayList<booking> GetBookingFromMeeting(int meeting_id){
-
-
-        try{
-            Connection connection; 
+        try {
+            Connection connection;
             connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet booking_from_meeting;
             booking_from_meeting = user_model_statement.executeQuery("select * from booking where meeting_id = " + meeting_id + ";");
-            ArrayList<booking> tmp = new  ArrayList<>();
-            while (booking_from_meeting.next()){
+            ArrayList<booking> tmp = new ArrayList<>();
+            while (booking_from_meeting.next()) {
 
-
-                LocalTime start,end;
+                LocalTime start, end;
                 DateTimeFormatter dtf;
                 dtf = DateTimeFormatter.ofPattern("HH:mm");
-                start = LocalTime.parse(booking_from_meeting.getString("start_time"),dtf);
-                end = LocalTime.parse(booking_from_meeting.getString("end_time"),dtf);
-                booking a = new booking(booking_from_meeting.getInt("booking_id"), booking_from_meeting.getInt("meeting_id"),booking_from_meeting.getString("week_day"),start,end );
+                start = LocalTime.parse(booking_from_meeting.getString("start_time"), dtf);
+                end = LocalTime.parse(booking_from_meeting.getString("end_time"), dtf);
+                booking a = new booking(booking_from_meeting.getInt("booking_id"), booking_from_meeting.getInt("meeting_id"), booking_from_meeting.getString("week_day"), start, end);
 
                 tmp.add(a);
-
 
             }
 
@@ -344,38 +310,33 @@ public  int DeleteAvailability(int availability_id){
             connection.close();
             return tmp;
 
-
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return new ArrayList<>();
         }
 
     }
 
+    public ArrayList<booking> GetBookings() {
 
-    public  ArrayList<booking> GetBookings(){
-
-
-        try{
-            Connection connection; 
+        try {
+            Connection connection;
             connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet booking_from_meeting;
             booking_from_meeting = user_model_statement.executeQuery("select * from booking;");
-            ArrayList<booking> tmp = new  ArrayList<>();
-            while (booking_from_meeting.next()){
+            ArrayList<booking> tmp = new ArrayList<>();
+            while (booking_from_meeting.next()) {
 
-
-                LocalTime start,end;
+                LocalTime start, end;
                 DateTimeFormatter dtf;
                 dtf = DateTimeFormatter.ofPattern("HH:mm");
-                start = LocalTime.parse(booking_from_meeting.getString("start_time"),dtf);
-                end = LocalTime.parse(booking_from_meeting.getString("end_time"),dtf);
-                booking a = new booking(booking_from_meeting.getInt("booking_id"), booking_from_meeting.getInt("meeting_id"),booking_from_meeting.getString("week_day"),start,end );
+                start = LocalTime.parse(booking_from_meeting.getString("start_time"), dtf);
+                end = LocalTime.parse(booking_from_meeting.getString("end_time"), dtf);
+                booking a = new booking(booking_from_meeting.getInt("booking_id"), booking_from_meeting.getInt("meeting_id"), booking_from_meeting.getString("week_day"), start, end);
 
                 tmp.add(a);
-
 
             }
 
@@ -383,32 +344,28 @@ public  int DeleteAvailability(int availability_id){
             connection.close();
             return tmp;
 
-
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return new ArrayList<>();
         }
 
     }
 
-    ArrayList<meeting> GetMeetings(){
+    ArrayList<meeting> GetMeetings() {
 
- try{
-            Connection connection; 
+        try {
+            Connection connection;
             connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet meetings;
             meetings = user_model_statement.executeQuery("select * from meeting;");
-            ArrayList<meeting> tmp = new  ArrayList<>();
-            while (meetings.next()){
+            ArrayList<meeting> tmp = new ArrayList<>();
+            while (meetings.next()) {
 
-
-
-             meeting a = new meeting(meetings.getInt("meeting_id"), meetings.getInt("admin_user_id"), meetings.getString("meeting_name"), meetings.getString("meeting_description"));
+                meeting a = new meeting(meetings.getInt("meeting_id"), meetings.getInt("admin_user_id"), meetings.getString("meeting_name"), meetings.getString("meeting_description"));
 
                 tmp.add(a);
-
 
             }
 
@@ -416,13 +373,13 @@ public  int DeleteAvailability(int availability_id){
             connection.close();
             return tmp;
 
-
-        }catch (SQLException s){
+        } catch (SQLException s) {
             s.printStackTrace();
             return new ArrayList<>();
         }
 
     }
+
     /* 
     public  ArrayList<scheduler> GetSchedulerFromMeeting(int user_id){
 
@@ -461,89 +418,86 @@ public  int DeleteAvailability(int availability_id){
         }
 
     }
-        */
-    public meeting GetMeeting(int meeting_id){
+     */
 
+    public meeting GetMeeting(int meeting_id) {
 
-        try{
-            Connection connection; 
+        try {
+            Connection connection;
             connection = OpenConnection();
 
             Statement user_model_statement = connection.createStatement();
             ResultSet meeting_from_meeting_id;
             meeting_from_meeting_id = user_model_statement.executeQuery("select * from meeting where meeting_id = " + meeting_id + ";");
 
-
-            if (meeting_from_meeting_id.next()){
-             meeting tmp = new meeting(meeting_from_meeting_id.getInt("meeting_id"), meeting_from_meeting_id.getInt("admin_user_id"), meeting_from_meeting_id.getString("meeting_name"), meeting_from_meeting_id.getString("meeting_description"));
-             connection.close();
-             meeting_from_meeting_id.close();
-                return  tmp;
+            if (meeting_from_meeting_id.next()) {
+                meeting tmp = new meeting(meeting_from_meeting_id.getInt("meeting_id"), meeting_from_meeting_id.getInt("admin_user_id"), meeting_from_meeting_id.getString("meeting_name"), meeting_from_meeting_id.getString("meeting_description"));
+                connection.close();
+                meeting_from_meeting_id.close();
+                return tmp;
             }
 
-             meeting_from_meeting_id.close();
+            meeting_from_meeting_id.close();
             connection.close();
-           
 
             return null;
 
-        }catch (SQLException s){
-            
+        } catch (SQLException s) {
+
             s.printStackTrace();
             return null;
         }
 
     }
-
 
     //fill this in (Jaydon)
-
+    
     /**
      * Checks whether an administrator with the given ID exists.
      *
      * @param admin_user_id the administrator ID to look up
-     * @return 1 if the administrator exists, or 0 if the ID is missing or the query fails
+     * @return 1 if the administrator exists, or 0 if the ID is missing or the
+     * query fails
      */
-    public int ValidateAdminUser(int admin_user_id){
+    public int ValidateAdminUser(int admin_user_id) {
         String sql = "SELECT 1 FROM admin_user WHERE admin_user_id = " + admin_user_id + ";";
 
-        try (Connection connection = OpenConnection();
-            Statement statement = connection.createStatement();
-            ResultSet rows = statement.executeQuery(sql)) {
-                return rows.next() ? 1 : 0;
+        try (Connection connection = OpenConnection(); Statement statement = connection.createStatement(); ResultSet rows = statement.executeQuery(sql)) {
+            return rows.next() ? 1 : 0;
         } catch (SQLException s) {
 
             s.printStackTrace();
             return 0;
         }
     }
+
     /**
      * Checks whether an administrator with the given ID exists.
      *
      * @param admin_user_id the administrator ID to look up
-     * @return 1 if the administrator exists, or 0 if the ID is missing or the query fails
+     * @return 1 if the administrator exists, or 0 if the ID is missing or the
+     * query fails
      */
-    public int ValidateAdminUser(admin_user au){
-        String sql = "SELECT 1 FROM admin_user WHERE user_name = '" + au.GetUserName() + "' AND password = '" + au.GetPassWord() +"' ;";
+    public int ValidateAdminUser(admin_user au) {
+        String sql = "SELECT 1 FROM admin_user WHERE user_name = '" + au.GetUserName() + "' AND password = '" + au.GetPassWord() + "' ;";
 
-        try (Connection connection = OpenConnection();
-            Statement statement = connection.createStatement();
-            ResultSet rows = statement.executeQuery(sql)) {
-                return rows.next() ? 1 : 0;
+        try (Connection connection = OpenConnection(); Statement statement = connection.createStatement(); ResultSet rows = statement.executeQuery(sql)) {
+            return rows.next() ? 1 : 0;
         } catch (SQLException s) {
 
             s.printStackTrace();
             return 0;
         }
     }
-    
+
     /**
      * Looks up the administrator assigned to a meeting.
      *
      * @param meet_id the meeting ID
-     * @return the administrator's ID and username as an object, or {@code null} if the lookup finds no match or fails
+     * @return the administrator's ID and username as an object, or {@code null}
+     * if the lookup finds no match or fails
      */
-    public admin_user GetAdminUserFromMeetingId(int meet_id){
+    public admin_user GetAdminUserFromMeetingId(int meet_id) {
         String sql = """
             SELECT a.admin_user_id, a.user_name
             FROM meeting AS m
@@ -551,8 +505,7 @@ public  int DeleteAvailability(int availability_id){
             WHERE m.meeting_id = ?
             """;
 
-        try (Connection connection = OpenConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = OpenConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, meet_id);
 
             try (ResultSet rows = statement.executeQuery()) {
@@ -570,9 +523,8 @@ public  int DeleteAvailability(int availability_id){
         return null;
     }
 
-    private static final Pbkdf2PasswordEncoder PASSWORD_ENCODER =
-        Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8();
-
+    private static final Pbkdf2PasswordEncoder PASSWORD_ENCODER
+            = Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8();
 
     /**
      * Encodes a password with PBKDF2 and a random salt.
@@ -582,7 +534,7 @@ public  int DeleteAvailability(int availability_id){
      */
     private String HashPassword(String password) {
         return PASSWORD_ENCODER.encode(password);
-    } 
+    }
 
     /**
      * Creates an administrator and stores the encoded password.
@@ -591,7 +543,7 @@ public  int DeleteAvailability(int availability_id){
      * @param pass_word the raw password to encode
      * @return the generated administrator ID, or 0 if the insert fails
      */
-    public int CreateAdminUser(String user_name, String pass_word){
+    public int CreateAdminUser(String user_name, String pass_word) {
         String sql = """
                 INSERT INTO admin_user (user_name, password)
                 VALUES (?, ?)
@@ -600,11 +552,10 @@ public  int DeleteAvailability(int availability_id){
 
         String passwordHash = HashPassword(pass_word);
 
-        try (Connection connection = OpenConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = OpenConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, user_name);
             statement.setString(2, passwordHash);
-            
+
             try (ResultSet rows = statement.executeQuery()) {
                 return rows.next() ? rows.getInt("admin_user_id") : 0;
             }
@@ -614,12 +565,11 @@ public  int DeleteAvailability(int availability_id){
         }
     }
 
- 
-
     /**
      * Saves a booking for a scheduler.
      *
-     * @param book the booking with its ID, meeting ID, and non-null start and end times
+     * @param book the booking with its ID, meeting ID, and non-null start and
+     * end times
      * @return the saved booking ID, or 0 if the insert fails
      */
     public int CreateBooking(booking book) {
@@ -629,9 +579,8 @@ public  int DeleteAvailability(int availability_id){
                 RETURNING booking_id
                 """;
 
-        try (Connection connection = OpenConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
-       
+        try (Connection connection = OpenConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
+
             statement.setInt(1, book.GetMeetingId());
             statement.setString(2, book.GetWeekDay());
 
@@ -660,8 +609,7 @@ public  int DeleteAvailability(int availability_id){
                 RETURNING user_id
                 """;
 
-        try (Connection connection = OpenConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = OpenConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, u.GetUserName());
             statement.setInt(2, u.GetMeetingId());
 
@@ -674,19 +622,11 @@ public  int DeleteAvailability(int availability_id){
         }
     }
 
-
-
-
-
-
-
-
-
-
     /**
      * Saves a meeting linked to an administrator.
      *
-     * @param meet the meeting with its ID, name, description, and administrator ID
+     * @param meet the meeting with its ID, name, description, and administrator
+     * ID
      * @return the saved meeting ID, or 0 if the insert fails
      */
     public int CreateMeeting(meeting meet) {
@@ -696,8 +636,7 @@ public  int DeleteAvailability(int availability_id){
                 RETURNING meeting_id
                 """;
 
-        try (Connection connection = OpenConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = OpenConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             //statement.setInt(1, meet.GetMeetingId());
             statement.setString(1, meet.GetMeetingName());
             statement.setString(2, meet.GetMeetingDescription());
@@ -717,34 +656,25 @@ public  int DeleteAvailability(int availability_id){
      *
      * @param meeting_id the meeting ID to associate with the scheduler
      * @return the generated scheduler ID, or 0 if the insert fails
-     
-    public int CreateScheduler(int meeting_id) {
-        String sql = """
-                INSERT INTO scheduler (meeting_id)
-                VALUES (?)
-                RETURNING scheduler_id
-                """;
-
-        try (Connection connection = OpenConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, meeting_id);
-
-            try (ResultSet rows = statement.executeQuery()) {
-                if (rows.next()) {
-                    return rows.getInt("scheduler_id");
-                }
-            }
-        } catch (SQLException error) {
-            error.printStackTrace();
-        }
-
-        return 0;
-    }*/
-
+     *
+     * public int CreateScheduler(int meeting_id) { String sql = """ INSERT INTO
+     * scheduler (meeting_id) VALUES (?) RETURNING scheduler_id """;
+     *
+     *      *try (Connection connection = OpenConnection(); PreparedStatement
+     * statement = connection.prepareStatement(sql)) { statement.setInt(1,
+     * meeting_id);
+     *
+     *      *try (ResultSet rows = statement.executeQuery()) { if (rows.next()) {
+     * return rows.getInt("scheduler_id"); } } } catch (SQLException error) {
+     * error.printStackTrace(); }
+     *
+     *      *return 0; }
+     */
     /**
      * Saves a user's availability window and its recurrence information.
      *
-     * @param av the entry with its ID, user ID, non-null start and end times, weekday, and repeat flag
+     * @param av the entry with its ID, user ID, non-null start and end times,
+     * weekday, and repeat flag
      * @return the saved availability ID, or 0 if the insert fails
      */
     public int CreateAvailability(availability av) {
@@ -755,8 +685,7 @@ public  int DeleteAvailability(int availability_id){
                 RETURNING availability_id
                 """;
 
-        try (Connection connection = OpenConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = OpenConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, av.GetUserId());
             statement.setString(2, av.GetStartTime().toString());
             statement.setString(3, av.GetEndTime().toString());
@@ -772,14 +701,12 @@ public  int DeleteAvailability(int availability_id){
         }
     }
 
-
     /**
      * Calculates the highest meeting ID plus one, or 1 if the table is empty.
      * The returned ID is a candidate and remains available to other callers.
      *
      * @return the candidate meeting ID, or 0 if the query fails
      */
-
     public int GetNewMeetingId() {
         // TODO: Migrate meeting_id to INTEGER PRIMARY KEY, then let SQLite
         // assign the ID in CreateMeeting() and remove this method.
@@ -788,9 +715,7 @@ public  int DeleteAvailability(int availability_id){
                 FROM meeting
                 """;
 
-        try (Connection connection = OpenConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
-            ResultSet row = statement.executeQuery()) {
+        try (Connection connection = OpenConnection(); PreparedStatement statement = connection.prepareStatement(sql); ResultSet row = statement.executeQuery()) {
             return row.next() ? row.getInt("next_id") : 0;
         } catch (SQLException error) {
             error.printStackTrace();
