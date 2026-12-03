@@ -166,4 +166,15 @@ public class SiteContextTests {
     void getNewMeetingId() {
         assertEquals(2, sc.GetNewMeetingId());
     }
+
+    @Test 
+    void DeleteAvailabilityTest(){
+        sc.DeleteAvailability(1);
+        assertEquals(null, sc.GetAvailability().stream().filter(x -> x.GetAvailabilityId() == 1).findFirst().orElse(null));
+    }
+        @Test 
+    void DeleteUserTest(){
+        sc.DeleteUser(1);
+        assertEquals(null, sc.GetUsers().stream().filter(x -> x.GetUserId() == 1).findFirst().orElse(null));
+    }
 }

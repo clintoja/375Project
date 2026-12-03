@@ -420,23 +420,25 @@ int i =2;
 
         TimeShouldFail.add(new TimeHelper(null, null)); // Test Case 29,expected: fail, null time
         TimeShouldFail.add(new TimeHelper(null, "01:00")); // Test Case 30,expected: fail, null startTime
-        TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // Test Case 31,expected: fail, startTime After endTime
-        TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // Test Case 32,expected: fail, startTime = endTime
-        TimeShouldFail.add(new TimeHelper("10:01", "10:15")); // Test Case 33,Test Case 21: expected: fail
-        TimeShouldFail.add(new TimeHelper("10:00", "10:16")); // Test Case 34,Test Case 21: expected: fail
+                TimeShouldFail.add(new TimeHelper("00:30", null)); // Test Case 31,expected: fail, null startTime
+
+        TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // Test Case 32,expected: fail, startTime After endTime
+        TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // Test Case 33,expected: fail, startTime = endTime
+        TimeShouldFail.add(new TimeHelper("10:01", "10:15")); // Test Case 34, expected: fail, startTime not in 15 minute interval
+        TimeShouldFail.add(new TimeHelper("10:00", "10:16")); // Test Case 35, expected: fail,endTime not in 15 minute interval
 
 
         ArrayList<Integer> UserIdsShouldPass = new ArrayList<>();
         ArrayList<Integer> UserIdsShouldFail = new ArrayList<>();
 
 
-        UserIdsShouldPass.add(1);// expected: pass
+        UserIdsShouldPass.add(1);// Test Case 36, expected: pass
 
 
 
-        UserIdsShouldFail.add(0);// expected: fail, invalid
-        UserIdsShouldFail.add(-1);// expected: fail, invalid
-        UserIdsShouldFail.add(5);// expected: fail, over maximum
+        UserIdsShouldFail.add(0);// Test Case 37,expected: fail, invalid user_id
+        UserIdsShouldFail.add(-1);// Test Case 38,expected: fail, negative user_id
+        UserIdsShouldFail.add(5);// Test Case 39,expected: fail, does not refer to user_id
 
 
 
@@ -531,13 +533,13 @@ int i =3;
         ArrayList<Integer> AvailibilityIdsShouldFail = new ArrayList<>();
 
 
-        AvailibilityIdsShouldPass.add(4);// expected: pass
+        AvailibilityIdsShouldPass.add(4);// TestCase 40: expected: pass, valid availability_id
 
 
 
-        AvailibilityIdsShouldFail.add(0);// expected: fail, invalid
-        AvailibilityIdsShouldFail.add(-1);// expected: fail, invalid
-        AvailibilityIdsShouldFail.add(100);// expected: fail, over maximum
+        AvailibilityIdsShouldFail.add(0);//TestCase 41:  expected: fail, invalid availability_id
+        AvailibilityIdsShouldFail.add(-1);// TestCase 42: expected: fail, negative availability_id
+        AvailibilityIdsShouldFail.add(100);// TestCase 43: expected: fail, availability_id does not refer to availabilkity
 
 
 
@@ -590,26 +592,26 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
                 ArrayList<String> MeetingDescriptionShouldPass= new ArrayList<>();
                 ArrayList<String> MeetingDescriptionShouldFail= new ArrayList<>();
 
-        MeetingNameShouldFail.add("    "); // Test ID 1: expected: fail, whitespace 
-        MeetingNameShouldFail.add("");// Test ID 2: expected: fail, empty string
-        MeetingNameShouldFail.add(null);// Test ID 3: expected: fail, nothing
+        MeetingNameShouldFail.add("    "); // Test ID 44: expected: fail, whitespace 
+        MeetingNameShouldFail.add("");// Test ID 45: expected: fail, empty string
+        MeetingNameShouldFail.add(null);// Test ID 46: expected: fail, nothing
 
 
-        MeetingNameShouldPass.add("'''''''");// Test ID 4: expected: pass, strange character
-        MeetingNameShouldPass.add(" test1");// Test ID 5: expected: pass, mixed 
-        MeetingNameShouldPass.add("test");//  Test ID 6:expected: pass, nominal
-        MeetingNameShouldPass.add("1");// Test ID 7: expected: pass, numeric
+        MeetingNameShouldPass.add("'''''''");// Test ID 47: expected: pass, strange character
+        MeetingNameShouldPass.add(" test1");// Test ID 48: expected: pass, mixed 
+        MeetingNameShouldPass.add("test");//  Test ID 49:expected: pass, nominal
+        MeetingNameShouldPass.add("1");// Test ID 50: expected: pass, numeric
 
 
-        MeetingDescriptionShouldFail.add("    "); // Test ID 1: expected: fail, whitespace 
-        MeetingDescriptionShouldFail.add("");// Test ID 2: expected: fail, empty string
-        MeetingDescriptionShouldFail.add(null);// Test ID 3: expected: fail, nothing
+        MeetingDescriptionShouldFail.add("    "); // Test ID 51: expected: fail, whitespace 
+        MeetingDescriptionShouldFail.add("");// Test ID 52: expected: fail, empty string
+        MeetingDescriptionShouldFail.add(null);// Test ID 53: expected: fail, nothing
 
 
-        MeetingDescriptionShouldPass.add("'''''''");// Test ID 4: expected: pass, strange character
-        MeetingDescriptionShouldPass.add(" test1");// Test ID 5: expected: pass, mixed 
-        MeetingDescriptionShouldPass.add("test");//  Test ID 6:expected: pass, nominal
-        MeetingDescriptionShouldPass.add("1");// Test ID 7: expected: pass, numeric
+        MeetingDescriptionShouldPass.add("'''''''");// Test ID 54: expected: pass, strange character
+        MeetingDescriptionShouldPass.add(" test1");// Test ID 55: expected: pass, mixed 
+        MeetingDescriptionShouldPass.add("test");//  Test ID 56:expected: pass, nominal
+        MeetingDescriptionShouldPass.add("1");// Test ID 57: expected: pass, numeric
 
 
 
