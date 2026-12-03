@@ -8,8 +8,8 @@
 | 6 | user_name="james" meeting_id = 5| test nominal user_name with proper meeting id | accept | accept | y |
 | 7 | user_name= "1" meeting_id = 6| test integer user_name with proper meeting id | accept | accept | y |
 | 8 | user_name= "james" meeting_id = 2| test normal user_name with proper meeting id | accept | accept | y |
-| 9 | user_name= "james" meeting_id = 0| test integer user_name with invalid meeting id | accept | accept | y |
-| 10 | user_name= "james" meeting_id = -1| test integer user_name with negative meeting id | accept | accept | y |
-| 11 | user_name= "james" meeting_id = 5| test integer user_name with meeting id which does not refer to a meeting yet | accept | accept | y |
+| 9 | user_name= "james" meeting_id = 0| test integer user_name with invalid meeting id | post to error | post to error | y |
+| 10 | user_name= "james" meeting_id = -1| test integer user_name with negative meeting id | post to error | post to error | y |
+| 11 | user_name= "james" meeting_id = 5| test integer user_name with meeting id which does not refer to a meeting yet | post to error | post to error | y |
 
 
