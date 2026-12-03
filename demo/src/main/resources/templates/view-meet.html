@@ -14,118 +14,125 @@
     <form action="/" method="GET">
         <button type="submit">Back</button>
     </form>
-    <br> 
-    <h3> Create Availability: </h3>
-    <form action="view-meet" method="POST">
-
-        <div>
-            <label for="userId">Username</label>
-            <select id="userId" name="userId" required>
-                <option value="" disabled selected>Username</option>
-                <option th:each="user : ${users}"
-                        th:value="${user.GetUserId()}"
-                        th:text="${user.GetUserName()}">
-                </option>
-            </select>
-        </div>
-
-        <div>
-            <label for="weekDay">Choose a day:</label>
-            <select id="weekDay" name="weekDay" required>
-                <option value="" disabled selected>-- Select a day --</option>
-                <option value="Monday">Monday</option>
-                <option value="Tuesday">Tuesday</option>
-                <option value="Wednesday">Wednesday</option>
-                <option value="Thursday">Thursday</option>
-                <option value="Friday">Friday</option>
-                <option value="Saturday">Saturday</option>
-                <option value="Sunday">Sunday</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="startTime">Start Time:</label>
-            <input type="time" value="00:00" name="startTime" step="900" id="startTime" required>
-        </div>
-
-        <div>
-            <label for="endTime">End Time:</label>
-            <input type="time" value="00:00" name="endTime" step="900" id="endTime" required>
-        </div>
-
-        <div>
-            <input type="hidden" name="repeating" id="repeating" value="1" required>
-        </div>
-
-        <div>
-            <!-- <input type="number" name="meetingId" id="meetingId" required> -->
-            <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
-        </div>
-
-        <button type="submit" name="submit">Confirm New Availability</button>
-    </form>
-
+    <h1 th:text="'Meeting: ' + ${meet.GetMeetingName()}">Meeting: </h1>
+    <h2 th:text="'Description: ' + ${meet.GetMeetingDescription()}">Meeting Description: </h2>
+    <h2> Send the link of this meeting to anyone you'd like to join the meeting! </h2>
     <br>
 
-        <br> 
-    <h3> Create Booking: </h3>
-    <form action="view-meet" method="POST">
-
-        <div>
-            <label for="weekDay">Choose a day:</label>
-            <select id="weekDay" name="weekDay" required>
-                <option value="" disabled selected>-- Select a day --</option>
-                <option value="Monday">Monday</option>
-                <option value="Tuesday">Tuesday</option>
-                <option value="Wednesday">Wednesday</option>
-                <option value="Thursday">Thursday</option>
-                <option value="Friday">Friday</option>
-                <option value="Saturday">Saturday</option>
-                <option value="Sunday">Sunday</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="startTime">Start Time:</label>
-            <input type="time" value="00:00" name="startTime" step="900" id="startTime" required>
-        </div>
-
-        <div>
-            <label for="endTime">End Time:</label>
-            <input type="time" value="00:00" name="endTime" step="900" id="endTime" required>
-        </div>
-
-        <div>
-            <!-- <input type="number" name="meetingId" id="meetingId" required> -->
+    <div class="info-block">
+        <form action="view-meet" method="POST">
+            <h3> Not a User? Join the Meet here: </h3>
+            <input type="text" name="userName" id="userName" required>
             <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
-        </div>
+            <button type="submit" name="action" value="user"> Add to Meeting </button>
+        </form>
+    </div>
 
-        <button type="submit" name="action" value="book">Confirm New Booking</button>
-    </form>
+    <div class="info-block">
+        <h3> Create Availability: </h3>
+        <form action="view-meet" method="POST">
 
-    <form action="view-meet" method="POST">
-        <h3> Not a User? Join the Meet here: </h3>
-        <input type="text" name="userName" id="userName" required>
-        <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
-        <button type="submit" name="action" value="user"> Add to Meeting </button>
-    </form>
+            <div>
+                <label for="userId">Username</label>
+                <select id="userId" name="userId" required>
+                    <option value="" disabled selected>Username</option>
+                    <option th:each="user : ${users}"
+                            th:value="${user.GetUserId()}"
+                            th:text="${user.GetUserName()}">
+                    </option>
+                </select>
+            </div>
 
+            <div>
+                <label for="weekDay">Choose a day:</label>
+                <select id="weekDay" name="weekDay" required>
+                    <option value="" disabled selected>-- Select a day --</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+            </div>
 
+            <div>
+                <label for="startTime">Start Time:</label>
+                <input type="time" value="00:00" name="startTime" step="900" id="startTime" required>
+            </div>
 
-    <form action="view-meet" method="POST">
-        <h3> Remove a User here: </h3>
-        <div>
-            <label for="user_id">Username</label>
-            <select id="user_id" name="user_id" required>
-                <option value="" disabled selected>Username</option>
-                <option th:each="user : ${users}"
-                        th:value="${user.GetUserId()}"
-                        th:text="${user.GetUserName()}">
-                </option>
-            </select>
-        </div>
-        <button type="submit" name="action" value="kickuser"> Remove From Meeting </button>
-    </form>
+            <div>
+                <label for="endTime">End Time:</label>
+                <input type="time" value="00:00" name="endTime" step="900" id="endTime" required>
+            </div>
+
+            <div>
+                <input type="hidden" name="repeating" id="repeating" value="1" required>
+            </div>
+
+            <div>
+                <!-- <input type="number" name="meetingId" id="meetingId" required> -->
+                <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
+            </div>
+
+            <button type="submit" name="submit">Confirm New Availability</button>
+        </form>
+    </div>
+
+    <div class="info-block">
+        <h3> Create Booking: </h3>
+        <form action="view-meet" method="POST">
+
+            <div>
+                <label for="weekDay">Choose a day:</label>
+                <select id="weekDay" name="weekDay" required>
+                    <option value="" disabled selected>-- Select a day --</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="startTime">Start Time:</label>
+                <input type="time" value="00:00" name="startTime" step="900" id="startTime" required>
+            </div>
+
+            <div>
+                <label for="endTime">End Time:</label>
+                <input type="time" value="00:00" name="endTime" step="900" id="endTime" required>
+            </div>
+
+            <div>
+                <!-- <input type="number" name="meetingId" id="meetingId" required> -->
+                <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
+            </div>
+
+            <button type="submit" name="action" value="book">Confirm New Booking</button>
+        </form>
+    </div>
+
+    <div class="info-block">
+        <form action="view-meet" method="POST">
+            <h3> Remove a User here: </h3>
+            <div>
+                <label for="user_id">Username</label>
+                <select id="user_id" name="user_id" required>
+                    <option value="" disabled selected>Username</option>
+                    <option th:each="user : ${users}"
+                            th:value="${user.GetUserId()}"
+                            th:text="${user.GetUserName()}">
+                    </option>
+                </select>
+            </div>
+            <button type="submit" name="action" value="kickuser"> Remove From Meeting </button>
+        </form>
+    </div>
 
 
     <p> -View Meet test- </p>
@@ -155,11 +162,13 @@
             </tr>
         </tbody>
     </table>
+    <!--
     <p> ----------------------------------------- </p>
     <p> -Admin User Test- </p>
     <p th:text="'Meeting Admin Id: ' + ${au.GetAdminUserId}">Admin: </p>
     <p th:text="'Meeting Admin: ' + ${au.GetUserName}">Admin: </p>
     <p> ----------------------------------------- </p>
+    -->
     <p> -Booking Test- </p>
         <table>
         <thead>
@@ -185,7 +194,7 @@
         </tbody>
     </table>
     <p> ----------------------------------------- </p>
-    <p> -Availability Test- </p>
+    <h2> -Current Availabilities- </h2>
     <div class="info-block" th:each="user : ${users}">
     <h3 th:text="${user.GetUserName()}"></h3>
     <table>
