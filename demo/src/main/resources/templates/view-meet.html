@@ -70,6 +70,21 @@
         <button type="submit" name="action" value="user"> Add to Meeting </button>
     </form>
 
+    <form action="view-meet" method="POST">
+        <h3> Remove a User here: </h3>
+        <div>
+            <label for="user_id">Username</label>
+            <select id="user_id" name="user_id" required>
+                <option value="" disabled selected>Username</option>
+                <option th:each="user : ${users}"
+                        th:value="${user.GetUserId()}"
+                        th:text="${user.GetUserName()}">
+                </option>
+            </select>
+        </div>
+        <button type="submit" name="action" value="kickuser"> Remove From Meeting </button>
+    </form>
+
 
     <p> -View Meet test- </p>
     <p> ----------------------------------------- </p>
