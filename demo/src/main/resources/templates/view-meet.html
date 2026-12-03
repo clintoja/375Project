@@ -43,12 +43,12 @@
 
         <div>
             <label for="startTime">Start Time:</label>
-            <input type="time" name="startTime" step="900" id="startTime" required>
+            <input type="time" value="00:00" name="startTime" step="900" id="startTime" required>
         </div>
 
         <div>
             <label for="endTime">End Time:</label>
-            <input type="time" name="endTime" step="900" id="endTime" required>
+            <input type="time" value="00:00" name="endTime" step="900" id="endTime" required>
         </div>
 
         <div>
@@ -63,12 +63,52 @@
         <button type="submit" name="submit">Confirm New Availability</button>
     </form>
 
+    <br>
+
+        <br> 
+    <h3> Create Booking: </h3>
+    <form action="view-meet" method="POST">
+
+        <div>
+            <label for="weekDay">Choose a day:</label>
+            <select id="weekDay" name="weekDay" required>
+                <option value="" disabled selected>-- Select a day --</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="startTime">Start Time:</label>
+            <input type="time" value="00:00" name="startTime" step="900" id="startTime" required>
+        </div>
+
+        <div>
+            <label for="endTime">End Time:</label>
+            <input type="time" value="00:00" name="endTime" step="900" id="endTime" required>
+        </div>
+
+        <div>
+            <!-- <input type="number" name="meetingId" id="meetingId" required> -->
+            <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
+        </div>
+
+        <button type="submit" name="action" value="book">Confirm New Booking</button>
+    </form>
+
     <form action="view-meet" method="POST">
         <h3> Not a User? Join the Meet here: </h3>
         <input type="text" name="userName" id="userName" required>
         <input type="hidden" name="meetingId" id="meetingId" th:value="${param.meet_id}" required> 
         <button type="submit" name="action" value="user"> Add to Meeting </button>
     </form>
+
+
 
     <form action="view-meet" method="POST">
         <h3> Remove a User here: </h3>
