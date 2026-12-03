@@ -23,10 +23,21 @@
 | 21 | AddBooking |  startTime = "10:00", endTime = "10:00", meet_id =8 |  startTime = endTime with valid meet_id |  post to error | post to error | y |
 | 22 | AddBooking |  startTime = "10:01", endTime = "10:15", meet_id =9 |  startTime not in increment of 15 min, valid endTime with valid meet_id |  post to error | post to error | y |
 | 23 | AddBooking |  startTime = "10:00", endTime = "10:16", meet_id =10 |  endTime not in increment of 15 min, valid startTime with valid meet_id |  post to error | post to error | y |
-| 24 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 2|  valid endTime valid startTime with valid meet_id |   post to error | post to error | y |
-| 25 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 0|  valid endTime valid startTime with valid meet_id |   post to error | post to error | y |
+| 24 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 2|  valid endTime valid startTime with valid meet_id |   accept | accept | y |
+| 25 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 0|  valid endTime valid startTime with invalid meet_id |   post to error | post to error | y |
 | 26 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id -1|  valid endTime valid startTime with negative meet_id |   post to error | post to error | y |
 | 27 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 5|  valid endTime valid startTime with meet_id that does not refer to a meeting yet |   post to error | post to error | y |
-
+| 28 | AddAvailability |  startTime = "00:30", endTime = "01:00", meet_id =3 | valid time with valid user_id | accept | accept | y |
+| 29 | AddAvailability |  startTime = null, endTime = null, meet_id =4 | null times with valid user_id |  post to error | post to error | y |
+| 30 | AddAvailability |  startTime = null, endTime = "01:00", meet_id =5 | null startTime with valid user_id and valid endTime |  post to error | post to error | y |
+| 31 | AddAvailability |  startTime = "00:30", endTime = null, meet_id =6 | null endTime with valid meet_id and valid startTime |  post to error | post to error | y |
+| 32 | AddAvailability |  startTime = "10:00", endTime = "01:00", meet_id =7 |  startTime > endTime with valid user_id |  post to error | post to error | y |
+| 33 | AddAvailability |  startTime = "10:00", endTime = "10:00", meet_id =8 |  startTime = endTime with valid user_id |  post to error | post to error | y |
+| 34 | AddAvailability |  startTime = "10:01", endTime = "10:15", meet_id =9 |  startTime not in increment of 15 min, valid endTime with valid user_id |  post to error | post to error | y |
+| 35 | AddAvailability |  startTime = "10:00", endTime = "10:16", meet_id =10 |  endTime not in increment of 15 min, valid startTime with valid user_id |  post to error | post to error | y |
+| 36 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 2|  valid endTime valid startTime with valid user_id |  accept | accept | y |
+| 37 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 0|  valid endTime valid startTime with invalid user_id |   post to error | post to error | y |
+| 38 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id -1|  valid endTime valid startTime with negative user_id |   post to error | post to error | y |
+| 39 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 5|  valid endTime valid startTime with user_id that does not refer to a user yet |   post to error | post to error | y |
 
 
