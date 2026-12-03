@@ -8,3 +8,7 @@ These results can be see in .md files within the repository.
 **Business Rules** 
 
 The following inputs are given to various functions: 
+
+**Equivalence Test Requirements** 
+
+user_id -> 
