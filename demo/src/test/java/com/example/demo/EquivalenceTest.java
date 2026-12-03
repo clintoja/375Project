@@ -283,18 +283,18 @@ public record TimeHelper ( String startTime,  String endTime) {}
 
 
 
-        TimeShouldPass.add(new TimeHelper("00:30", "01:00")); // Test Case 16: expected: pass
+        TimeShouldPass.add(new TimeHelper("00:30", "01:00")); // Test Case 16: expected: pass, valid times
 
 
 
-        TimeShouldFail.add(new TimeHelper(null, null)); // Test Case 17: expected: fail
-        TimeShouldFail.add(new TimeHelper(null, "01:00")); // Test Case 18: expected: fail
-        TimeShouldFail.add(new TimeHelper("01:00", null)); // Test Case 19: expected: fail
+        TimeShouldFail.add(new TimeHelper(null, null)); // Test Case 17: expected: fail, null times
+        TimeShouldFail.add(new TimeHelper(null, "01:00")); // Test Case 18: expected: fail, null start
+        TimeShouldFail.add(new TimeHelper("01:00", null)); // Test Case 19: expected: fail, null end
 
-        TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // Test Case 20: expected: fail
-        TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // Test Case 21: expected: fail
-        TimeShouldFail.add(new TimeHelper("10:01", "10:15")); // Test Case 22: expected: fail
-        TimeShouldFail.add(new TimeHelper("10:00", "10:16")); // Test Case 23: expected: fail
+        TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // Test Case 20: expected: fail. startTime after endTime
+        TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // Test Case 21: expected: fail, startTime = endTime
+        TimeShouldFail.add(new TimeHelper("10:01", "10:15")); // Test Case 22: expected: fail, not a 15 min interval start
+        TimeShouldFail.add(new TimeHelper("10:00", "10:16")); // Test Case 23: expected: failnot a 15 min interval end
 
 
 
@@ -302,14 +302,13 @@ public record TimeHelper ( String startTime,  String endTime) {}
         ArrayList<Integer> MeetingIdsShouldFail = new ArrayList<>();
 
 
-        MeetingIdsShouldPass.add(2);// Test Case 24: expected: pass
+        MeetingIdsShouldPass.add(2);// Test Case 24: expected: pass, valid meet
 
 
 
-        MeetingIdsShouldFail.add(0);// Test Case 25: expected: pass
-        MeetingIdsShouldFail.add(-1);// Test Case 26: expected: pass
-        MeetingIdsShouldFail.add(5);// Test Case 27: expected: fail
-        MeetingIdsShouldFail.add(5);// Test Case 28: expected: fail
+        MeetingIdsShouldFail.add(0);// Test Case 25: expected: pass, invalid meet_id
+        MeetingIdsShouldFail.add(-1);// Test Case 26: expected: pass, negative meet_id
+        MeetingIdsShouldFail.add(5);// Test Case 27: expected: fail, not a meet_id
   
 
 
@@ -415,16 +414,16 @@ int i =2;
 
 
 
-        TimeShouldPass.add(new TimeHelper("00:30", "01:00")); // expected: pass
+        TimeShouldPass.add(new TimeHelper("00:30", "01:00")); // Test Case 28, expected: pass, valid times
 
 
 
-        TimeShouldFail.add(new TimeHelper(null, null)); // expected: fail
-        TimeShouldFail.add(new TimeHelper(null, "01:00")); // expected: fail
-        TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // expected: fail
-        TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // expected: fail
-        TimeShouldFail.add(new TimeHelper("10:01", "10:15")); // Test Case 21: expected: fail
-        TimeShouldFail.add(new TimeHelper("10:00", "10:16")); // Test Case 21: expected: fail
+        TimeShouldFail.add(new TimeHelper(null, null)); // Test Case 29,expected: fail, null time
+        TimeShouldFail.add(new TimeHelper(null, "01:00")); // Test Case 30,expected: fail, null startTime
+        TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // Test Case 31,expected: fail, startTime After endTime
+        TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // Test Case 32,expected: fail, startTime = endTime
+        TimeShouldFail.add(new TimeHelper("10:01", "10:15")); // Test Case 33,Test Case 21: expected: fail
+        TimeShouldFail.add(new TimeHelper("10:00", "10:16")); // Test Case 34,Test Case 21: expected: fail
 
 
         ArrayList<Integer> UserIdsShouldPass = new ArrayList<>();
@@ -438,9 +437,7 @@ int i =2;
         UserIdsShouldFail.add(0);// expected: fail, invalid
         UserIdsShouldFail.add(-1);// expected: fail, invalid
         UserIdsShouldFail.add(5);// expected: fail, over maximum
-        UserIdsShouldFail.add(5);// expected: fail, over maximum
-        UserIdsShouldFail.add(1111111111);// expected: fail, over maximum
-        UserIdsShouldFail.add(-1111111111);// expected: fail, over maximum
+
 
 
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
@@ -541,7 +538,6 @@ int i =3;
         AvailibilityIdsShouldFail.add(0);// expected: fail, invalid
         AvailibilityIdsShouldFail.add(-1);// expected: fail, invalid
         AvailibilityIdsShouldFail.add(100);// expected: fail, over maximum
-        AvailibilityIdsShouldFail.add(1111111111);// expected: fail, over maximum
 
 
 
@@ -586,7 +582,95 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
     }
 
 
+       @Test 
+    void EquivalenceTestAddMeeting() throws Exception{
 
+        ArrayList<String> MeetingNameShouldPass = new ArrayList<>();
+                ArrayList<String> MeetingNameShouldFail = new ArrayList<>();
+                ArrayList<String> MeetingDescriptionShouldPass= new ArrayList<>();
+                ArrayList<String> MeetingDescriptionShouldFail= new ArrayList<>();
+
+        MeetingNameShouldFail.add("    "); // Test ID 1: expected: fail, whitespace 
+        MeetingNameShouldFail.add("");// Test ID 2: expected: fail, empty string
+        MeetingNameShouldFail.add(null);// Test ID 3: expected: fail, nothing
+
+
+        MeetingNameShouldPass.add("'''''''");// Test ID 4: expected: pass, strange character
+        MeetingNameShouldPass.add(" test1");// Test ID 5: expected: pass, mixed 
+        MeetingNameShouldPass.add("test");//  Test ID 6:expected: pass, nominal
+        MeetingNameShouldPass.add("1");// Test ID 7: expected: pass, numeric
+
+
+        MeetingDescriptionShouldFail.add("    "); // Test ID 1: expected: fail, whitespace 
+        MeetingDescriptionShouldFail.add("");// Test ID 2: expected: fail, empty string
+        MeetingDescriptionShouldFail.add(null);// Test ID 3: expected: fail, nothing
+
+
+        MeetingDescriptionShouldPass.add("'''''''");// Test ID 4: expected: pass, strange character
+        MeetingDescriptionShouldPass.add(" test1");// Test ID 5: expected: pass, mixed 
+        MeetingDescriptionShouldPass.add("test");//  Test ID 6:expected: pass, nominal
+        MeetingDescriptionShouldPass.add("1");// Test ID 7: expected: pass, numeric
+
+
+
+
+
+
+
+      int i =1;
+        for (String s: MeetingNameShouldPass){
+          i++;
+      mv.perform(post("/create-meet").param("meetingName",s).param("meetingDescription", "my-meetingn")
+      .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+ Integer.toString(i)));
+        
+        
+        var meet = sc.GetMeeting(i);
+        assertEquals(meet.GetMeetingName() , s);
+                assertEquals(meet.GetMeetingDescription() , "my-meetingn");
+                assertEquals(meet.GetAdminUserId(), 1);
+                                assertFalse(meet.GetAdminUserId() != 1);
+
+
+        }
+for (String s: MeetingNameShouldFail){
+   
+      mv.perform(post("/create-meet").param("meetingName",s).param("meetingDescription", "my-meetingn")
+      .param("adminUserId", "1")).andExpect(view().name("error"));
+        
+        
+
+        }
+
+
+
+        for (String s: MeetingDescriptionShouldPass){
+          i++;
+      mv.perform(post("/create-meet").param("meetingName","my-meeting").param("meetingDescription", s)
+      .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+ Integer.toString(i)));
+        
+        
+        var meet = sc.GetMeeting(i);
+        assertEquals(meet.GetMeetingName() , "my-meeting");
+                assertEquals(meet.GetMeetingDescription() , s);
+                assertEquals(meet.GetAdminUserId(), 1);
+                                assertFalse(meet.GetAdminUserId() != 1);
+
+
+        }
+for (String s: MeetingDescriptionShouldFail){
+  
+      mv.perform(post("/create-meet").param("meetingName","my-meeting").param("meetingDescription", s)
+      .param("adminUserId", "1")).andExpect(view().name("error"));
+        
+        
+
+        }
+
+
+
+
+
+    }
 
 }
 

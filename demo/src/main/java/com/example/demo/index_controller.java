@@ -194,7 +194,7 @@ return "error";
             model.addAttribute("error", "End time may not be before start Time");
 return  "error";
         } else {
-            if ((ava.GetEndTime().toString().charAt(4) != '0' && ava.GetEndTime().toString().charAt(4) != '5') ||(ava.GetStartTime().toString().charAt(4) != '0' && ava.GetStartTime().toString().charAt(4) != '5')){
+            if ((ava.GetEndTime().getMinute() % 15 != 0) ||(ava.GetStartTime().getMinute() % 15 != 0)){
             model.addAttribute("error", "End time and start time must be an increment of 15 min");
             return "error";
             } else {
@@ -271,7 +271,7 @@ return "error";
             model.addAttribute("error", "End time may not be before start Time");
             return "error";
         } else {
-            if ((bok.GetEndTime().toString().charAt(4) != '0' && bok.GetEndTime().toString().charAt(4) != '5') ||(bok.GetStartTime().toString().charAt(4) != '0' && bok.GetStartTime().toString().charAt(4) != '5')){
+            if ((bok.GetEndTime().getMinute() % 15 != 0) ||(bok.GetStartTime().getMinute() % 15 != 0)){
             model.addAttribute("error", "End time and start time must be an increment of 15 min");
             return "error";
             } else {
