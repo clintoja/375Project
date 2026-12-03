@@ -39,5 +39,9 @@
 | 37 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 0|  valid endTime valid startTime with invalid user_id |   post to error | post to error | y |
 | 38 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id -1|  valid endTime valid startTime with negative user_id |   post to error | post to error | y |
 | 39 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 5|  valid endTime valid startTime with user_id that does not refer to a user yet |   post to error | post to error | y |
+| 40 | KickUser |  availability_id = 4 | valid user_id | accept | accept | y |
+| 41 | KickUser |  availability_id = 0 | invalid availability_id |  post to error | post to error | y |
+| 42 | KickUser |  availability_id = -1 | negative availability_id |  post to error | post to error | y |
+| 43 | KickUser |  availability_id = 10 |  availability_id does not refer to availability |  post to error | post to error | y |
 
 
