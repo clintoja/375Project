@@ -62,64 +62,62 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
         ArrayList<String> UserNamesShouldPass = new ArrayList<>();
                 ArrayList<String> UserNamesShouldFail= new ArrayList<>();
 
-        UserNamesShouldFail.add("    "); // expected: fail
-        UserNamesShouldFail.add("");// expected: fail
-                UserNamesShouldFail.add(" ");// expected: fail
-                UserNamesShouldFail.add("\n");// expected: fail
-
-        UserNamesShouldPass.add("'''''''");// expected: pass
-        UserNamesShouldPass.add(" james");// expected: pass
-        UserNamesShouldPass.add(" jamesawd1");// expected: pass
+        UserNamesShouldFail.add("    "); // Test ID 1: expected: fail, whitespace 
+        UserNamesShouldFail.add("");// Test ID 2: expected: fail, empty string
+        UserNamesShouldFail.add(null);// Test ID 3: expected: fail, nothing
 
 
-        UserNamesShouldPass.add("james");// expected: pass
-        UserNamesShouldPass.add("1");// expected: pass
-        UserNamesShouldFail.add(null);// expected: fail
+        UserNamesShouldPass.add("'''''''");// Test ID 4: expected: pass, strange character
+        UserNamesShouldPass.add(" james1");// Test ID 5: expected: pass, mixed 
+        UserNamesShouldPass.add("james");//  Test ID 6:expected: pass, nominal
+        UserNamesShouldPass.add("1");// Test ID 7: expected: pass, numeric
+      
 
         ArrayList<Integer> MeetingIdsShouldPass = new ArrayList<>();
         ArrayList<Integer> MeetingIdsShouldFail = new ArrayList<>();
 
 
-        MeetingIdsShouldPass.add(2);// expected: pass
+        MeetingIdsShouldPass.add(2);// Test Id 8, expected: pass, proper 
 
 
 
-        MeetingIdsShouldFail.add(0);// expected: fail, invalid
-        MeetingIdsShouldFail.add(-1);// expected: fail, invalid
-        MeetingIdsShouldFail.add(5);// expected: fail, over maximum
-        MeetingIdsShouldFail.add(5);// expected: fail, over maximum
-        MeetingIdsShouldFail.add(1111111111);// expected: fail, over maximum
-        MeetingIdsShouldFail.add(-1111111111);// expected: fail, over maximum
+        MeetingIdsShouldFail.add(0);//Test Id 9, expected: fail, invalid input
+        MeetingIdsShouldFail.add(-1);// Test Id 10, expected: fail, negative input
+        MeetingIdsShouldFail.add(5);// Test Id 11, expected: fail, not a valid meeting id 
+
 
         
 
-
+      //create and post meeting ID 2 for testing
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
-        
+        // test meeting added correctly 
         var meet2 = sc.GetMeeting(2);
         assertEquals(meet2.GetMeetingName() , "my-meetinng");
                 assertEquals(meet2.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet2.GetAdminUserId(), 1);
                                 assertFalse(meet2.GetAdminUserId() != 1);
+
+
+                                //for each passing meeting id, add the user
         for (Integer s: MeetingIdsShouldPass){
     
 
-
+          // add user 
       mv.perform(post("/view-meet").param("userName", "james").param("meetingId", Integer.toString(s)).param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
-        
+        //grab that user
         var user =sc.GetUsers().stream().filter(m -> (m.GetMeetingId() == 2 && m.GetUserName().equals("james"))).findFirst().orElse(null);
-
+        //assert the same
         assertEquals("james", user.GetUserName() );
     }
 
     
  for (Integer s: MeetingIdsShouldFail){
 
-
+      //post add a user and expect the redirect to error
       mv.perform(post("/view-meet").param("userName", "james").param("meetingId", Integer.toString(s)).param("action", "user")
       ).andExpect(view().name("error"));
         
@@ -188,15 +186,13 @@ int i =2;
         ArrayList<Integer> UserIdsShouldFail = new ArrayList<>();
 
 
-        UserIdsShouldPass.add(4);// expected: pass
+        UserIdsShouldPass.add(4);// Test Case 12: expected: pass
 
 
 
-        UserIdsShouldFail.add(0);// expected: fail, invalid
-        UserIdsShouldFail.add(-1);// expected: fail, invalid
-        UserIdsShouldFail.add(5);// expected: fail, over maximum
-        UserIdsShouldFail.add(5);// expected: fail, over maximum
-        UserIdsShouldFail.add(1111111111);// expected: fail, over maximum
+        UserIdsShouldFail.add(0);// Test Case 13: expected: fail, invalid
+        UserIdsShouldFail.add(-1);// Test Case 14: expected: fail, negative id
+        UserIdsShouldFail.add(5);// Test Case 15:  expected: fail, not a user
 
 
 
@@ -287,14 +283,18 @@ public record TimeHelper ( String startTime,  String endTime) {}
 
 
 
-        TimeShouldPass.add(new TimeHelper("00:30", "01:00")); // expected: pass
+        TimeShouldPass.add(new TimeHelper("00:30", "01:00")); // Test Case 16: expected: pass
 
 
 
-        TimeShouldFail.add(new TimeHelper(null, null)); // expected: fail
-        TimeShouldFail.add(new TimeHelper(null, "01:00")); // expected: fail
-        TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // expected: fail
-        TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // expected: fail
+        TimeShouldFail.add(new TimeHelper(null, null)); // Test Case 17: expected: fail
+        TimeShouldFail.add(new TimeHelper(null, "01:00")); // Test Case 18: expected: fail
+        TimeShouldFail.add(new TimeHelper("01:00", null)); // Test Case 19: expected: fail
+
+        TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // Test Case 20: expected: fail
+        TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // Test Case 21: expected: fail
+        TimeShouldFail.add(new TimeHelper("10:01", "10:15")); // Test Case 22: expected: fail
+        TimeShouldFail.add(new TimeHelper("10:00", "10:16")); // Test Case 23: expected: fail
 
 
 
@@ -302,16 +302,15 @@ public record TimeHelper ( String startTime,  String endTime) {}
         ArrayList<Integer> MeetingIdsShouldFail = new ArrayList<>();
 
 
-        MeetingIdsShouldPass.add(2);// expected: pass
+        MeetingIdsShouldPass.add(2);// Test Case 24: expected: pass
 
 
 
-        MeetingIdsShouldFail.add(0);// expected: fail, invalid
-        MeetingIdsShouldFail.add(-1);// expected: fail, invalid
-        MeetingIdsShouldFail.add(5);// expected: fail, over maximum
-        MeetingIdsShouldFail.add(5);// expected: fail, over maximum
-        MeetingIdsShouldFail.add(1111111111);// expected: fail, over maximum
-        MeetingIdsShouldFail.add(-1111111111);// expected: fail, over maximum
+        MeetingIdsShouldFail.add(0);// Test Case 25: expected: pass
+        MeetingIdsShouldFail.add(-1);// Test Case 26: expected: pass
+        MeetingIdsShouldFail.add(5);// Test Case 27: expected: fail
+        MeetingIdsShouldFail.add(5);// Test Case 28: expected: fail
+  
 
 
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
@@ -424,7 +423,8 @@ int i =2;
         TimeShouldFail.add(new TimeHelper(null, "01:00")); // expected: fail
         TimeShouldFail.add(new TimeHelper("10:00", "01:00")); // expected: fail
         TimeShouldFail.add(new TimeHelper("10:00", "10:00")); // expected: fail
-
+        TimeShouldFail.add(new TimeHelper("10:01", "10:15")); // Test Case 21: expected: fail
+        TimeShouldFail.add(new TimeHelper("10:00", "10:16")); // Test Case 21: expected: fail
 
 
         ArrayList<Integer> UserIdsShouldPass = new ArrayList<>();

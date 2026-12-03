@@ -194,7 +194,13 @@ return "error";
             model.addAttribute("error", "End time may not be before start Time");
 return  "error";
         } else {
-mdr.CreateAvailability(ava);
+            if ((ava.GetEndTime().toString().charAt(4) != '0' && ava.GetEndTime().toString().charAt(4) != '5') ||(ava.GetStartTime().toString().charAt(4) != '0' && ava.GetStartTime().toString().charAt(4) != '5')){
+            model.addAttribute("error", "End time and start time must be an increment of 15 min");
+            return "error";
+            } else {
+                    mdr.CreateAvailability(ava);
+
+            }
         }
          }
 
@@ -265,9 +271,14 @@ return "error";
             model.addAttribute("error", "End time may not be before start Time");
             return "error";
         } else {
+            if ((bok.GetEndTime().toString().charAt(4) != '0' && bok.GetEndTime().toString().charAt(4) != '5') ||(bok.GetStartTime().toString().charAt(4) != '0' && bok.GetStartTime().toString().charAt(4) != '5')){
+            model.addAttribute("error", "End time and start time must be an increment of 15 min");
+            return "error";
+            } else {
+                    mdr.CreateBooking(bok);
 
+            }
 
-    mdr.CreateBooking(bok);
         }
     }
     return "redirect:/view-meet?meet_id="+bok.GetMeetingId();
