@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"></html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,5 +10,10 @@
 
 <body>
     Index test
+    <form action="view-meet" method="GET">
+    <h3> Select a meeting id </h3>
+    <input type="number" min="0" step="1" name="meet_id"> 
+    <button type="submit">Navigate to Meeting</button>
+    </form>
 </body>
 </html>
