@@ -170,7 +170,7 @@ public class site_context {
 
         try {
             Connection connection;
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db");
+            connection = OpenConnection();
 
             String delAv = ("delete from availability where user_id = ? ");
 
@@ -196,7 +196,7 @@ public class site_context {
 
         try {
             Connection connection;
-            connection = DriverManager.getConnection("jdbc:sqlite:schedule.db");
+            connection = OpenConnection();
 
             String delAv = ("delete from availability where availability_id = ?;");
 

@@ -17,12 +17,24 @@ public class meeting_data_repository {
         this(new site_context());
     }
 
+
+ 
+    
     // Tests pass a site_context backed by a temporary SQLite database.
     meeting_data_repository(site_context sc) {
         this.sc = sc;
     }
+    public void setSiteContext(site_context sc) {
+        this.sc = sc;
+    }
 
     public site_context getSiteContext() {
+        return sc;
+    }
+
+    public site_context getTestSiteContext(site_context sc) {
+
+        this.sc = sc;
         return sc;
     }
 

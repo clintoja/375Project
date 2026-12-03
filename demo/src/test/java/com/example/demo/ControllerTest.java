@@ -25,21 +25,25 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-
+import org.junit.jupiter.api.io.TempDir;
+import java.nio.file.Path;
 public class ControllerTest {
 
 MockMvc mv;
 index_controller ic;
 meeting_data_repository mdr;
 site_context sc;
+    @TempDir
+    Path tempDir;
     @BeforeEach 
     void init(){
-ic = new index_controller();
-mdr = ic.getMdr();
-sc = mdr.getSiteContext();
-sc.PurgeDB();
 
+mdr = new meeting_data_repository(sc =new site_context("jdbc:sqlite:" + tempDir.resolve("schedule.db")));
+
+
+ic = new index_controller(mdr);
+
+sc.PurgeDB();
 sc.AddSampleData();
 
 this.mv = MockMvcBuilders.standaloneSetup(ic).build();

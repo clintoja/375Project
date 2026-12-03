@@ -15,10 +15,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class index_controller {
     
 
+meeting_data_repository mdr;
+index_controller() {
+    mdr = new meeting_data_repository();
 
-    
-meeting_data_repository mdr = new meeting_data_repository();
+}
+index_controller(meeting_data_repository mdr) {this.mdr = mdr;}
+
 public meeting_data_repository getMdr() {return mdr;}
+public void setMdr(meeting_data_repository mdr) {this.mdr = mdr;}
+
 @GetMapping("/create-meet")
 public String create_meet(Model model) {
     return "create-meet";
