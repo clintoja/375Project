@@ -41,6 +41,8 @@ public String index(Model model) {
     
 }
 
+
+
 @GetMapping("view-meet")
 public String view_meet(@RequestParam String meet_id, Model model) {
 
@@ -342,6 +344,34 @@ return "error";
     }
     mdr.DeleteAvailability(Integer.parseInt(availabilityId));
    return "redirect:/view-meet?meet_id="+usersMeetingId;   
+}
+
+
+@PostMapping("")
+public String index(String meet_id, Model model) {
+
+
+if (meet_id == null || meet_id.isBlank()){
+
+            model.addAttribute("error", "No such meeting");
+            return "error";
+        }
+           try     {if (Integer.parseInt(meet_id) <= 0){
+
+            model.addAttribute("error", "No such meeting");
+            return "error";
+        }} catch (NumberFormatException e){
+                    model.addAttribute("error", "Incorrect meet_id format");
+            return "error";
+        }
+    if (mdr.GetMeetingFromMeetId(Integer.parseInt(meet_id) )!= null){
+    } else {
+
+            model.addAttribute("error", "No such meeting");
+            return "error";
+    }
+        return "redirect:/view-meet?meet_id="+meet_id;   
+
 }
 
 
