@@ -34,7 +34,7 @@ public String create_meet(Model model) {
 
     
 }
-@GetMapping("")
+@GetMapping("/")
 public String index(Model model) {
     return "index";
 
