@@ -1,5 +1,8 @@
 package com.example.demo;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
 import org.springframework.stereotype.Controller;
@@ -187,7 +190,7 @@ return "error";
             model.addAttribute("error", "End time or start time may not be null");
             return  "error";
          } else {
-        if (ava.GetEndTime().isBefore(ava.GetStartTime())){
+        if (ava.GetEndTime().isBefore(ava.GetStartTime()) || ava.GetEndTime().equals(ava.GetStartTime())){
             model.addAttribute("error", "End time may not be before start Time");
 return  "error";
         } else {
@@ -234,6 +237,11 @@ System.out.print(user.GetUserName());
 
 @PostMapping(path = "view-meet", params = "action=book")
 public String view_meet(@ModelAttribute booking bok,Model model) {
+
+
+
+
+
             if (bok == null){
   model.addAttribute("error", "Null book");
         return "error";
@@ -249,15 +257,15 @@ return "error";
 
 
 
-
-    if (bok.GetEndTime() == null || bok.GetStartTime() == null){
-            model.addAttribute("error", "End time or start time may not be null");
+    if (bok.GetEndTime() == null || bok.GetStartTime() == null ){
+            model.addAttribute("error", "End time or start time may not be null or in wrong format");
             return "error";
     } else {
-        if (bok.GetEndTime().isBefore(bok.GetStartTime())){
+        if (bok.GetEndTime().isBefore(bok.GetStartTime()) || bok.GetEndTime().equals(bok.GetStartTime())){
             model.addAttribute("error", "End time may not be before start Time");
             return "error";
         } else {
+
 
     mdr.CreateBooking(bok);
         }
