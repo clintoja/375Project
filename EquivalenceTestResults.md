@@ -39,9 +39,25 @@
 | 37 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 0|  valid endTime valid startTime with invalid user_id |   post to error | post to error | y |
 | 38 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id -1|  valid endTime valid startTime with negative user_id |   post to error | post to error | y |
 | 39 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 5|  valid endTime valid startTime with user_id that does not refer to a user yet |   post to error | post to error | y |
-| 40 | KickUser |  availability_id = 4 | valid user_id | accept | accept | y |
-| 41 | KickUser |  availability_id = 0 | invalid availability_id |  post to error | post to error | y |
-| 42 | KickUser |  availability_id = -1 | negative availability_id |  post to error | post to error | y |
-| 43 | KickUser |  availability_id = 10 |  availability_id does not refer to availability |  post to error | post to error | y |
+| 40 | KickAvailability |  availability_id = 4 | valid availability_id | accept | accept | y |
+| 41 | KickAvailability |  availability_id = 0 | invalid availability_id |  post to error | post to error | y |
+| 42 | KickAvailability |  availability_id = -1 | negative availability_id |  post to error | post to error | y |
+| 43 | KickAvailability |  availability_id = 10 |  availability_id does not refer to availability |  post to error | post to error | y |
+| 44 | AddMeeting |  meeting_name = "    ", meeting_description = "my-meetingn" |  whitespace for meeting_name, valid string for meeting_description  |  post to error | post to error | y |
+| 45 | AddMeeting |  meeting_name = "", meeting_description = "my-meetingn" |  emptystring for meeting_name, valid string for meeting_description  |  post to error | post to error | y |
+| 46 | AddMeeting |  meeting_name = null, meeting_description = "my-meetingn" |  null for meeting_name, valid string for meeting_description  |  post to error | post to error | y |
+| 47 | AddMeeting |  meeting_name = "'''''''", meeting_description = "my-meetingn" |  strange character string for meeting_name, valid string for meeting_description  |  accept | accept | y |
+| 48 | AddMeeting |  meeting_name =  " test1", meeting_description = "my-meetingn" |  mixed character string for meeting_name, valid string for meeting_description  |  accept | accept | y |
+| 49 | AddMeeting |  meeting_name =  "test", meeting_description = "my-meetingn" |  nominal  string for meeting_name, valid string for meeting_description  |  accept | accept | y |
+| 50 | AddMeeting |  meeting_name =  "1", meeting_description = "my-meetingn" |  numeric  string for meeting_name, valid string for meeting_description  |  accept | accept | y |
+| 51 | AddMeeting |  meeting_description = "    ", meeting_name = "my-meeting" |  whitespace for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
+| 52 | AddMeeting |  meeting_description = "", meeting_name = "my-meeting" |  emptystring for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
+| 53 | AddMeeting |  meeting_description = null, meeting_name = "my-meeting" |  null for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
+| 54 | AddMeeting |  meeting_description = "'''''''", meeting_name = "my-meeting" |  strange character string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+| 55 | AddMeeting |  meeting_description =  " test1", meeting_name = "my-meeting" |  mixed character string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+| 56 | AddMeeting |  meeting_description =  "test", meeting_name = "my-meeting" |  nominal  string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+| 57 | AddMeeting |  meeting_description =  "1", meeting_name = "my-meeting" |  numeric  string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+
+
 
 
