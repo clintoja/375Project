@@ -99,7 +99,7 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
 
 
       mv.perform(post("/view-meet").param("userName", "james4").param("meetingId", "2").param("action", "user")
-      ).andExpect(redirectedUrl("/view-meet"));
+      ).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
         
      
@@ -117,7 +117,7 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
 void TestCreateBook() throws Exception{
 
       mv.perform(post("/view-meet").param("meetingId", "1").param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
-      .param("action", "book")).andExpect(redirectedUrl("/view-meet"));
+      .param("action", "book")).andExpect(redirectedUrl("/view-meet?meet_id=1"));
         
         
         var book =sc.GetBookings().stream().filter(m -> (m.GetMeetingId() == 1 && m.GetStartTime().toString().equals("00:30"))).findFirst().orElse(null);
@@ -132,7 +132,7 @@ void TestCreateBook() throws Exception{
 void DeleteUserTest() throws Exception {
 
 mv.perform(post("/view-meet").param("user_id", "2").param("action", "kickuser")
-    ).andExpect(redirectedUrl("/view-meet"));
+    ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
 
 
 

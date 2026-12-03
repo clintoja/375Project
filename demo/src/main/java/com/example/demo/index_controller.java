@@ -40,6 +40,21 @@ public String index(Model model) {
 
 @GetMapping("view-meet")
 public String view_meet(@RequestParam String meet_id, Model model) {
+
+        if (meet_id == null || meet_id.isBlank()){
+
+            model.addAttribute("error", "No such meeting");
+            return "error";
+        }
+           try     {if (Integer.parseInt(meet_id) <= 0){
+
+            model.addAttribute("error", "No such meeting");
+            return "error";
+        }} catch (NumberFormatException e){
+                    model.addAttribute("error", "Incorrect meet_id format");
+            return "error";
+        }
+    if (mdr.GetMeetingFromMeetId(Integer.parseInt(meet_id) )!= null){
     meeting meet = mdr.GetMeetingFromMeetId(Integer.parseInt(meet_id));
     ArrayList<availability> availabilities = new ArrayList<>();
     ArrayList<user> users = mdr.GetUsersFromMeeting(Integer.parseInt(meet_id));
@@ -59,7 +74,11 @@ public String view_meet(@RequestParam String meet_id, Model model) {
     if (books.size() > 0){
         model.addAttribute("books", books);
     }
+} else {
+                model.addAttribute("error", "No such meeting");
+                return "error";
 
+}
     return "view-meet";
 
     
@@ -67,6 +86,23 @@ public String view_meet(@RequestParam String meet_id, Model model) {
 
 @GetMapping("edit-meet")
 public String edit_meet(@RequestParam String meet_id, Model model) {
+
+
+        if (meet_id == null || meet_id.isBlank()){
+
+            model.addAttribute("error", "No such meeting");
+            return "error";
+        }
+        try {if (Integer.parseInt(meet_id) <= 0){
+
+            model.addAttribute("error", "No such meeting");
+            return "error";
+        }} catch (NumberFormatException e){
+                    model.addAttribute("error", "Incorrect meet_id format");
+            return "error";
+        }
+
+        if (mdr.GetMeetingFromMeetId(Integer.parseInt(meet_id) )!= null){
         meeting meet = mdr.GetMeetingFromMeetId(Integer.parseInt(meet_id));
 
     ArrayList<user> users = mdr.GetUsersFromMeeting(Integer.parseInt(meet_id));
@@ -76,13 +112,15 @@ public String edit_meet(@RequestParam String meet_id, Model model) {
     model.addAttribute("meet", meet);
     model.addAttribute("users", users);
 
+        } else {
+                model.addAttribute("error", "No such meeting");
+return "error";
+}
 
-    return "edit-meet";
+    return "redirect:/error-meet?meet_id=" + meet_id;
 
     
 }
-
-
 
 
 
@@ -94,13 +132,23 @@ public String edit_meet(@RequestParam String meet_id, Model model) {
 
 
 @PostMapping("create-meet")
-public String createMeeting( @ModelAttribute   meeting meet) {
+public String createMeeting( @ModelAttribute   meeting meet, Model model) {
     
-
-
-
+    if (meet == null){
+         model.addAttribute("error", "No such meeting");
+        return "error";
+    }
+    if (meet.GetMeetingName() == null || meet.GetMeetingName().isBlank()){
+        model.addAttribute("error", "Name may not be null");
+        return "error";
+    }
+        if (meet.GetMeetingDescription() == null || meet.GetMeetingDescription().isBlank()){
+        model.addAttribute("error", "Description may not be null");
+        return "error";
+    }
+        meet.setAdminUserId(1);
      return "redirect:/view-meet?meet_id="+mdr.CreateMeeting(meet.GetMeetingName(), meet.GetMeetingDescription(),meet.GetAdminUserId()); 
-    //return "redirect:/view-meet";
+    //return 
    
 }
 
@@ -108,52 +156,170 @@ public String createMeeting( @ModelAttribute   meeting meet) {
 
 
 @PostMapping(path = "view-meet", params = "userId")
-public String view_meet(@ModelAttribute availability model) {
+public String view_meet(@ModelAttribute availability ava, Model model) {
+
+    if (ava == null){
+ model.addAttribute("error", "Null availability");
+        return "error";
+
+    }
+if (ava.GetUserId() <= 0){
+model.addAttribute("error", "Null availability user");
+return "error";
+}
+    if (ava.GetUserId() <= 0 || mdr.GetUsers().stream().filter(x -> x.GetUserId() == ava.GetUserId()).findFirst().orElse(null) == null){
+model.addAttribute("error", "Null user");
+return "error";
+    }
+
     ArrayList<user> users = mdr.GetUsers();
     int usersMeetingId = 0;
     for (user u: users){
-        if (u.GetUserId() == model.GetUserId()) {
+        if (u.GetUserId() == ava.GetUserId()) {
             usersMeetingId = u.GetMeetingId();
         }
     }
     if (usersMeetingId != 0) {
-        mdr.CreateAvailability(model);
+
+
+
+         if (ava.GetEndTime() == null || ava.GetStartTime() == null){
+            model.addAttribute("error", "End time or start time may not be null");
+            return  "error";
+         } else {
+        if (ava.GetEndTime().isBefore(ava.GetStartTime())){
+            model.addAttribute("error", "End time may not be before start Time");
+return  "error";
+        } else {
+mdr.CreateAvailability(ava);
+        }
+         }
+
+        
+    } else {
+        return "error";
     }
    return "redirect:/view-meet?meet_id="+usersMeetingId;
 }
 
 @PostMapping(path = "view-meet", params = "action=user")
-public String view_meet(@ModelAttribute user model) {
-System.out.print(model.GetUserName());
-    int newUserId = mdr.CreateUser(model);
-    int usersMeetingId = model.GetMeetingId();
+public String view_meet(@ModelAttribute user user, Model model) {
+
+        if (user == null){
+  model.addAttribute("error", "Null user");
+        return "error";
+
+    }
+    if (user.GetUserName() == null || user.GetUserName().isBlank()){
+
+         model.addAttribute("error", "No user");
+         return "error";
+    }
+
+if (user.GetMeetingId() <= 0){
+model.addAttribute("error", "Null user meeting");
+return "error";
+}
+    if (user.GetMeetingId() <= 0 || mdr.GetMeetings().stream().filter(x -> x.GetMeetingId() == user.GetMeetingId()).findFirst().orElse(null) == null){
+model.addAttribute("error", "Null meeting");
+return "error";
+    }
+
+System.out.print(user.GetUserName());
+    int newUserId = mdr.CreateUser(user);
+    int usersMeetingId = user.GetMeetingId();
     return "redirect:/view-meet?meet_id="+usersMeetingId;
     
 }
 
 @PostMapping(path = "view-meet", params = "action=book")
-public String view_meet(@ModelAttribute booking model) {
-    mdr.CreateBooking(model);
-    return "redirect:/view-meet";
+public String view_meet(@ModelAttribute booking bok,Model model) {
+            if (bok == null){
+  model.addAttribute("error", "Null book");
+        return "error";
+            }
+if (bok.GetMeetingId() <= 0){
+model.addAttribute("error", "Null booking meeting");
+return "error";
+}
+    if (bok.GetMeetingId() <= 0 || mdr.GetMeetings().stream().filter(x -> x.GetMeetingId() == bok.GetMeetingId()).findFirst().orElse(null) == null){
+model.addAttribute("error", "Null meeting");
+return "error";
+    }
+
+
+
+
+    if (bok.GetEndTime() == null || bok.GetStartTime() == null){
+            model.addAttribute("error", "End time or start time may not be null");
+            return "error";
+    } else {
+        if (bok.GetEndTime().isBefore(bok.GetStartTime())){
+            model.addAttribute("error", "End time may not be before start Time");
+            return "error";
+        } else {
+
+    mdr.CreateBooking(bok);
+        }
+    }
+    return "redirect:/view-meet?meet_id="+bok.GetMeetingId();
 }
 @PostMapping(path = "view-meet", params = "action=kickuser")
-public String view_meet(int user_id) {
+public String view_meet(int user_id, Model model) {
+
+
+
+   
+    if (user_id <= 0 || mdr.GetUsers().stream().filter(x -> x.GetUserId() == user_id).findFirst().orElse(null) == null){
+model.addAttribute("error", "Null user");
+return "error";
+    }
+    int id = mdr.GetUsers().stream().filter(x -> x.GetUserId() == user_id).findFirst().orElse(null).GetMeetingId() ;
     mdr.KickUser(user_id);
         System.out.print("kick " + user_id);
 
-    return "redirect:/view-meet";
+    return "redirect:/view-meet?meet_id=" + id;
     
 }
 
 @PostMapping(path = "view-meet", params = "action=kickavailability")
-public String view_meet_del_av(@RequestParam String availabilityId, String userId) {
+public String view_meet_del_av(@RequestParam String availabilityId, String userId, Model model) {
 
+
+                if (availabilityId == null){
+  model.addAttribute("error", "Null availability");
+        return "error";
+            }
+
+
+
+               try { if (Integer.parseInt(availabilityId) <= 0 || mdr.GetAvailability().stream().filter(x -> x.GetAvailabilityId() == Integer.parseInt(availabilityId)).findFirst().orElse(null) == null){
+model.addAttribute("error", "Null availability");
+return "error";
+    } }catch (NumberFormatException e){
+
+        model.addAttribute("error", "availibty id non numeric");
+        return "error";
+    }
+       try {   if (Integer.parseInt(userId) <= 0 || mdr.GetUsers().stream().filter(x -> x.GetUserId() == Integer.parseInt(userId)).findFirst().orElse(null) == null){
+model.addAttribute("error", "Null user");
+return "error";
+    }}catch (NumberFormatException e){
+
+        model.addAttribute("error", "user id non numeric");
+        return "error";
+    }
     ArrayList<user> users = mdr.GetUsers();
     int usersMeetingId = 0;
     for (user u: users){
         if (u.GetUserId() == Integer.parseInt(userId)) {
             usersMeetingId = u.GetMeetingId();
         }
+    }
+
+    if (usersMeetingId <= 0){
+        model.addAttribute("error", "no user found");
+        return "error";
     }
     mdr.DeleteAvailability(Integer.parseInt(availabilityId));
    return "redirect:/view-meet?meet_id="+usersMeetingId;   
