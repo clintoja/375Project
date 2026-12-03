@@ -1,7 +1,6 @@
 | Test ID | Params             |          Purpose    | Expected Outcome | Actual Outcome | Pass | 
 | -- | --------------------- | ----------------- | ----------------- | -------------- | ---- |
 |* | for AddUser Function | *| *| * | * |
-
 | 1 | user_name= "    ", meeting_id = 7| test whitespace user_name with proper meeting id | post to error | post to error | y |
 | 2 | user_name= "" meeting_id = 8 | test empty string user_name with proper meeting id | post to error | post to error | y |
 | 3 | user_name= null meeting_id = 9| test null user_name with proper meeting id | post to error | post to error | y |
