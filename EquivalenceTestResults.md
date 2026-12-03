@@ -26,7 +26,7 @@
 | 24 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 2|  valid endTime valid startTime with valid meet_id |   post to error | post to error | y |
 | 25 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 0|  valid endTime valid startTime with valid meet_id |   post to error | post to error | y |
 | 26 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id -1|  valid endTime valid startTime with negative meet_id |   post to error | post to error | y |
-| 27 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 5|  valid endTime valid startTime with meet_id that does not refer to meet_id |   post to error | post to error | y |
+| 27 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 5|  valid endTime valid startTime with meet_id that does not refer to a meeting yet |   post to error | post to error | y |
 
 
 
