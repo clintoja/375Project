@@ -54,31 +54,41 @@ for description: <100 character description, >100 character description, mixed c
 
 user_id -> [1, infinity) where user_id refers to a user in the database
 
-(startTime,endTime) -> a time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0
+(startTime,endTime) -> a time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0, startTime != null, endTime != null
 
-Thus we will consider: user_id =0, user_id =-1, user_id not in database, and nominal username in database.
+Thus we will consider:
+
+For startTime and endTime, we will consider times where they are equals i.e 10:00, 10:00, null times (00:30,null), (null,01:00), (null,null), time where endTime is before start Time (10:00,01:00), nominal time (00:30,01:00), and times where they are not on 15 minute intervals (10:01,10:15), (10:00,10:16). These are representatives of their group.
+ 
+For user_id =0, user_id =-1, user_id not in database, and nominal username in database.
+
 
 **RemoveAvailability:** 
 
 availability_id -> [1, infinity) where availability_id refers to a user in the database
 
 
-Thus we will consider: user_id =0, user_id =-1, user_id not in database, and nominal user_id in database.
+Thus we will consider: availability_id =0, availability_id =-1, availability_id not in database, and nominal availability_id in database.
 
 **AddBooking:** 
 
 meet_id -> [1, infinity) where user_id refers to a user in the database
 
-(startTime,endTime) -> time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0
+(startTime,endTime) -> time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0 startTime != null, endTime != null
 
 
 Thus we will consider: meet_id =0, meet_id =-1, meet_id not in database, and nominal meet_id in database.
+
+For startTime and endTime, we will consider times where they are equals i.e 10:00, 10:00, null times (00:30,null), (null,01:00), (null,null), time where endTime is before start Time (10:00,01:00), nominal time (00:30,01:00), and times where they are not on 15 minute intervals (10:01,10:15), (10:00,10:16). These are representatives of their group.
 
 **RemoveBooking:**
 
 booking_id -> [1, infinity) where booking_id refers to a user in the database
 
-Test case are written in EquivalenceTestResults.md
+
+Thus we will consider: book_id =0, book_id =-1, book_id not in database, and nominal book_id in database.
+
+Test case with these groups we are considering are written in EquivalenceTestResults.md
 
 
 
