@@ -67,3 +67,6 @@ Test case are written in EquivalenceTestResults.md
 <img width="1372" height="1075" alt="transistionsawdawd" src="https://github.com/user-attachments/assets/233ef276-ce07-4fbd-bf2a-579f178def69" />
 
 Test Requirements: Cover all valid states and transitions in one MockMvc test, and some invalid transistions. 
+See state transistion chart in StateTransistionTesting.md, and see TestCases in StateTestCases.md
+In StateTestCases.md, steps were followed in one MockMvc instance and sequentially.
+
