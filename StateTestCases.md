@@ -15,7 +15,7 @@
 |13 | view-meet  | meeting id exists, user exists | availability to remove selected | remove-availability |remove-availability | y |
 |14 | remove-availability  | meeting id exists, user exists | return | view-meet  |view-meet  | y |
 |15 | view-meet | meeting id exists, user exists | Create a meeting (invalid) | view-meet  | view-meet  | y |
-|15 | view-meet | meeting id exists, user exists | bad request, remains in view-meet | view-meet  | view-meet  | y |
+|16 | view-meet | meeting id exists, user exists | bad request, remains in view-meet | view-meet  | view-meet  | y |
 
 
 
