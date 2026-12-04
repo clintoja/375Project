@@ -108,7 +108,7 @@ public class EquivalenceTest {
         for (Integer s: MeetingIdsShouldPass){
     
 
-          // add user 
+          // add user with s meeting id
       mv.perform(post("/view-meet").param("userName", "james").param("meetingId", Integer.toString(s)).param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
@@ -121,7 +121,7 @@ public class EquivalenceTest {
     
  for (Integer s: MeetingIdsShouldFail){
 
-      //post add a user and expect the redirect to error
+      //post add a user with s meeting id and expect the redirect to error
       mv.perform(post("/view-meet").param("userName", "james").param("meetingId", Integer.toString(s)).param("action", "user")
       ).andExpect(view().name("error"));
         
@@ -175,7 +175,7 @@ public class EquivalenceTest {
                 assertEquals(meet.GetAdminUserId(), 1);
                                 assertFalse(meet.GetAdminUserId() != 1);
 
-      //create a user, and expect that the returned view is error
+      //create a user with name s, and expect that the returned view is error
       mv.perform(post("/view-meet").param("userName", s).param("meetingId", Integer.toString(i)).param("action", "user")
       ).andExpect(view().name("error"));
         
@@ -226,7 +226,7 @@ public class EquivalenceTest {
         var user =sc.GetUsers().stream().filter(m -> (m.GetMeetingId() == meets && m.GetUserName().equals("james"))).findFirst().orElse(null);
         //assert the name is the same for the user we made
         assertEquals("james", user.GetUserName() );
-      ///kick the user, and expect to be redirected, meaning the kick was succesful
+      ///kick the user with s user id, and expect to be redirected, meaning the kick was succesful
     mv.perform(post("/view-meet").param("user_id", Integer.toString(s)).param("action", "kickuser")
     ).andExpect(redirectedUrl("/view-meet?meet_id="+i));
 
@@ -261,7 +261,7 @@ public class EquivalenceTest {
         var user =sc.GetUsers().stream().filter(m -> (m.GetMeetingId() == meets && m.GetUserName().equals("james"))).findFirst().orElse(null);
       //assert the name matches for the one we created
         assertEquals("james", user.GetUserName() );
-      //kick a user, and expect that the returned view is error
+      //kick a user with user id s, and expect that the returned view is error
     mv.perform(post("/view-meet").param("user_id", Integer.toString(s)).param("action", "kickuser")
     ).andExpect(view().name("error"));
 
@@ -320,7 +320,7 @@ public record TimeHelper ( String startTime,  String endTime) {}
         MeetingIdsShouldFail.add(5);// Test Case 27: expected: fail, not a meet_id
   
 
-
+      //create meeting 
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
@@ -334,7 +334,7 @@ public record TimeHelper ( String startTime,  String endTime) {}
         for (Integer s: MeetingIdsShouldPass){
     
 
-
+          //create a booking with meetingid s
       mv.perform(post("/view-meet").param("meetingId", Integer.toString(s)).param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
       .param("action", "book")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
@@ -347,7 +347,7 @@ public record TimeHelper ( String startTime,  String endTime) {}
  for (Integer s: MeetingIdsShouldFail){
 
 
-      //expect an error from creating a booking for this meeting for booking with that meeting id
+      //expect an error from creating a booking for this meeting with that meeting id s
       mv.perform(post("/view-meet").param("meetingId", Integer.toString(s)).param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
       .param("action", "book")).andExpect(view().name("error"));
         
@@ -376,6 +376,7 @@ int i =2;
                                 assertFalse(meet.GetAdminUserId() != 1);
 
           //create booking for meeting id i, with the times, expect redirect to view meet for meet i. 
+          //using timeHelper s start and end time
       mv.perform(post("/view-meet").param("meetingId", Integer.toString(i)).param("weekDay", "Tuesday").param("startTime", s.startTime()).param("endTime", s.endTime())
       .param("action", "book")).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         //get the booking with that meeting id i
@@ -400,6 +401,8 @@ int i =2;
                                 assertFalse(meet.GetAdminUserId() != 1);
 
       //create booking,, expect error view
+
+      //using timeHelper s start and end time
       mv.perform(post("/view-meet").param("meetingId", Integer.toString(i)).param("weekDay", "Tuesday").param("startTime", s.startTime()).param("endTime", s.endTime())
       .param("action", "book")).andExpect(view().name("error"));
 
@@ -506,6 +509,7 @@ int i =3;
 
 
       //add an availability for user i 
+      //using timeHelper s start and end time
       mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("weekDay", "Tuesday").param("startTime", s.startTime()).param("endTime", s.endTime())
       .param("repeating", "1")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
@@ -528,6 +532,7 @@ int i =3;
 
 
       //create availability, expect redirect to error
+      //using timeHelper s start and end time
       mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("weekDay", "Tuesday").param("startTime", s.startTime()).param("endTime", s.endTime())
       .param("repeating", "1")).andExpect(view().name("error"));
 
@@ -568,7 +573,7 @@ int i =3;
 
 
 
-//kick availability, expect redirect to view-meet for meeting 1
+//kick availability with s id, expect redirect to view-meet for meeting 1
 mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availabilityId", Integer.toString(s)).param("action", "kickavailability")
     ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
         
@@ -590,7 +595,7 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
 
 
 
-//kick an availability, assert it will go to error view
+//kick an availability with s id, assert it will go to error view
 mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availabilityId", Integer.toString(s)).param("action", "kickavailability")
     ).andExpect(view().name("error"));
     }
@@ -640,7 +645,7 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
       int i =1;
         for (String s: MeetingNameShouldPass){
           i++;
-      //create a meeting, expcred a redirect to view_meet id = i
+      //create a meeting with name s, expcred a redirect to view_meet id = i
       mv.perform(post("/create-meet").param("meetingName",s).param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+ Integer.toString(i)));
         
@@ -654,7 +659,7 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
 
         }
 for (String s: MeetingNameShouldFail){
-      //create a meeting, expcred a redirect to error 
+      //create a meeting with name s, expcred a redirect to error 
       mv.perform(post("/create-meet").param("meetingName",s).param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(view().name("error"));
         
@@ -666,7 +671,7 @@ for (String s: MeetingNameShouldFail){
 
         for (String s: MeetingDescriptionShouldPass){
           i++;
-      //create a meeting, expcred a redirect to view_meet id = i
+      //create a meeting with s meeting descriptuon, expcred a redirect to view_meet id = i
       mv.perform(post("/create-meet").param("meetingName","my-meeting").param("meetingDescription", s)
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+ Integer.toString(i)));
         
@@ -680,7 +685,7 @@ for (String s: MeetingNameShouldFail){
 
         }
 for (String s: MeetingDescriptionShouldFail){
-    //create a meeting, expcred a redirect to error 
+    //create a meeting with meeting description s, expcred a redirect to error 
       mv.perform(post("/create-meet").param("meetingName","my-meeting").param("meetingDescription", s)
       .param("adminUserId", "1")).andExpect(view().name("error"));
         
