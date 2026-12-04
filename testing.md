@@ -66,3 +66,4 @@ Test case are written in EquivalenceTestResults.md
 
 <img width="1372" height="1075" alt="transistions23" src="https://github.com/user-attachments/assets/01321f97-5fb3-4bc4-ad24-484e38bb7d8e" />
 
+Test Requirements: Cover all valid states and transitions in one MockMvc test, and some invalid transistions. 
