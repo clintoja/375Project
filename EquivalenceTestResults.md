@@ -57,6 +57,9 @@
 | 55 | AddMeeting |  meeting_description =  " test1", meeting_name = "my-meeting" |  mixed character string for meeting_description, valid string for meeting_name  |  accept | accept | y |
 | 56 | AddMeeting |  meeting_description =  "test", meeting_name = "my-meeting" |  nominal  string for meeting_description, valid string for meeting_name  |  accept | accept | y |
 | 57 | AddMeeting |  meeting_description =  "1", meeting_name = "my-meeting" |  numeric  string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+| 58 | AddMeeting |  meeting_description =  "111111111...", meeting_name = "my-meeting" |  valid string for meeting_description, numeric string with 250 characters g for meeting_name | post to error | post to error | y |
+| 59 | AddMeeting |  meeting_description =  "my-meeting", meeting_name = "111111111...." |  numeric string with 250 characters for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
+| 60 | AddUser |  user_name= "111111111...." meeting_id = 8 | numeric string with 250 characters user_name, with proper meeting id | post to error | post to error | y |
 
 
 
