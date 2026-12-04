@@ -161,4 +161,6 @@ public String createMeeting( @ModelAttribute   meeting meet, Model model) {
 }
 
 
-In PathTest.java, we implement paths: {1,2}, {1,3,5}, {1,3,4,7}, {1,3,4,6,9}, {1,3,4,6,7,8,11} {1,3,4,6,8,10} with all passing
+In PathTest.java, we implement prime paths: {1,2}, {1,3,5}, {1,3,4,7}, {1,3,4,6,9}, {1,3,4,6,7,8,11} {1,3,4,6,8,10} with all passing
+
+Results may be seen in PathTestCases.md, which covers all test in PathTest.java
