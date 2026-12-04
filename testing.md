@@ -76,3 +76,51 @@ See state transistion chart in StateTransistionTesting.md, and see TestCases in 
 
 In StateTestCases.md, steps were followed in one MockMvc instance and sequentially, in program it is StateTransistionTest.java
 
+# Path Testing
+
+<img width="1372" height="1075" alt="awdawd" src="https://github.com/user-attachments/assets/798f53d9-518b-40dd-a808-32b4b1640320" />
+
+For this function: 
+
+@PostMapping("create-meet")
+public String createMeeting( @ModelAttribute   meeting meet, Model model) {
+    
+    //if meet is null, return error view
+    if (meet == null){
+         model.addAttribute("error", "No such meeting");
+        return "error";
+    }
+    //if name is null or blank return error view
+    if (meet.GetMeetingName() == null || meet.GetMeetingName().isBlank()){
+        model.addAttribute("error", "Name may not be null");
+        return "error";
+    }
+    //if description is null or blank return error view
+        if (meet.GetMeetingDescription() == null || meet.GetMeetingDescription().isBlank()){
+        model.addAttribute("error", "Description may not be null");
+        return "error";
+    }
+    //if name is too long return error view
+    if (meet.GetMeetingName().length() > 100){
+
+
+                model.addAttribute("error", "Name may not exceed 59 characters");
+        return "error";
+
+    }
+
+    //if desc is null or blank return error view
+    if (meet.GetMeetingDescription().length() > 150){
+
+
+                model.addAttribute("error", "Name may not exceed 59 characters");
+        return "error";
+
+    }
+    //set admin user to 1
+        meet.setAdminUserId(1);
+        //return
+     return "redirect:/view-meet?meet_id="+mdr.CreateMeeting(meet.GetMeetingName(), meet.GetMeetingDescription(),meet.GetAdminUserId()); 
+    
+   
+}
