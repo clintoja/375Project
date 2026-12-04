@@ -55,7 +55,6 @@ meet_id -> [1, infinity) where user_id refers to a user in the database
 
 booking_id -> [1, infinity) where booking_id refers to a user in the database
 
-
-
+Test case are written in EquivalenceTestResults.md
 
 
