@@ -61,3 +61,8 @@ booking_id -> [1, infinity) where booking_id refers to a user in the database
 Test case are written in EquivalenceTestResults.md
 
 
+
+# State Transistion Test Requirements
+
+
+<img width="1372" height="1075" alt="transistions" src="https://github.com/user-attachments/assets/c0118c0d-db38-4e31-a8b4-2c75d358291b" />
