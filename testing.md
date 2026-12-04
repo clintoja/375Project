@@ -48,7 +48,7 @@ Thus, we will consider the following groups for testing.
 
 for name <100 character name, >100 character name, mixed character username, numeric user name, empty string name, whitespace name, nominal alphabetic name, null name
 
-for description: <100 character description, >100 character description, mixed character description, numeric user description, empty string description, whitespace description, nominal alphabetic username, null description
+for description: <150 character description, >150 character description, mixed character description, numeric user description, empty string description, whitespace description, nominal alphabetic username, null description
 
 **AddAvailability:**
 
