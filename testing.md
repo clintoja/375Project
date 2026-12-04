@@ -10,5 +10,51 @@ These results can be see in .md files within the repository.
 The following inputs are given to various functions: 
 
 **Equivalence Test Requirements** 
+We will consider weak robust, the industry standard for Equivalence testing. 
+This means we will consider the invalid values, with single fault assumption. 
 
-user_id -> 
+AddUser: 
+For adding a user to the database: 
+
+user_name is an element of all characters
+user_name != null and user_name.length < 59 and user_name != String.empty 
+
+meet_id -> [1, infinity) where user_id refers to a user in the database
+
+KickUser: 
+
+user_id -> [1, infinity) where user_id refers to a user in the database
+
+AddMeeting: 
+
+meeting_name is an element of all characters
+meeting_name != null and meeting_name.length < 100 and meeting_name != String.empty 
+
+
+meeting_description is an element of all characters
+meeting_description != null and meeting_name.length < 150 and meeting_name != String.empty 
+
+AddAvailability: 
+
+user_id -> [1, infinity) where user_id refers to a user in the database
+
+(startTime,endTime) -> a time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  
+
+RemoveAvailability: 
+
+availability_id -> [1, infinity) where availability_id refers to a user in the database
+
+AddBooking: 
+
+meet_id -> [1, infinity) where user_id refers to a user in the database
+
+(startTime,endTime) -> time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  
+
+RemoveBooking:
+
+booking_id -> [1, infinity) where booking_id refers to a user in the database
+
+
+
+
+
