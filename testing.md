@@ -17,7 +17,7 @@ This means we will consider the invalid values, with single fault assumption.
 *AddUser:*
 For adding a user to the database: 
 
-user_name is an element of all characters
+user_name is an element of all characters, [a,z], [0,9], [!,?]
 user_name != null and user_name.length < 59 and user_name != String.empty and user_name != " " 
 
 meet_id -> [1, infinity) where user_id refers to a user in the database
@@ -28,11 +28,11 @@ user_id -> [1, infinity) where user_id refers to a user in the database
 
 *AddMeeting:*
 
-meeting_name is an element of all characters
+meeting_name is an element of all characters, [a,z], [0,9], [!,?]
 meeting_name != null and meeting_name.length < 100 and meeting_name != String.empty and meeting_name != " " 
 
 
-meeting_description is an element of all characters
+meeting_description is an element of all characters, [a,z], [0,9], [!,?]
 meeting_description != null and meeting_descriptione.length < 150 and meeting_description != String.empty and meeting_description != " " 
 
 *AddAvailability:*
