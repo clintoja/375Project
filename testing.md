@@ -9,7 +9,7 @@ These results can be see in .md files within the repository.
 
 The following inputs are given to various functions: 
 
-**Equivalence Test Requirements** 
+***Equivalence Test Requirements*** 
 
 We will consider weak robust, the industry standard for Equivalence testing. 
 This means we will consider the invalid values, with single fault assumption. 
