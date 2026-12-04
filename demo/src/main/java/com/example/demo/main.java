@@ -8,7 +8,7 @@ import org.springframework.boot.jackson.autoconfigure.*;
 public class main {
     
 
-
+    //for starting app
     public static void main (String[] args){
 
 

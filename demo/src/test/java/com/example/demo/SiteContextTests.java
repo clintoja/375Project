@@ -23,19 +23,21 @@ public class SiteContextTests {
 
     @BeforeEach
     void Purge() {
+        //create new database
         sc = new site_context("jdbc:sqlite:" + tempDir.resolve("schedule.db"));
         sc.AddSampleData();
     }
-
+  
     @Test
     void getUsersFromMeetingId() {
+        //assert it gets users from database from a meeting id, and matches the name
         assertEquals(sc.GetUsers().stream().filter(m -> m.GetMeetingId() == 1).findFirst().orElse(null).GetUserName(), "james");
     }
 
     @Test
 
     void getAvailabilityFromUserId() {
-
+        //assert it gets availability from database from a userid, and matches the day
         assertEquals(sc.GetAvailability().stream().filter(m -> m.GetUserId() == 1).findFirst().orElse(null).GetWeekDay(), "Tuesday");
 
     }
@@ -43,64 +45,59 @@ public class SiteContextTests {
     @Test
 
     void getBookingFromMeeting() {
-
+        //assert it gets booking from database from a meeting, and matches the time
         assertEquals(sc.GetBookings().stream().filter(m -> m.GetMeetingId() == 1).findFirst().orElse(null).GetStartTime().toString(), "00:00");
 
     }
 
-    /* 
-    @Test
-   
-    void getSchedulerFromMeeting() {
 
-                        site_context sc = new site_context();
-
-        sc.AddSampleData();
-
-        assertEquals(sc.GetSchedulerFromMeeting(1).get(0).GetStartTime().getDayOfMonth(), 1);
-    }*/
     @Test
 
     void getMeeting() {
-
+        //assert it gets the meeting from database, and matches the name
         assertEquals(sc.GetMeeting(1).GetMeetingName(), "my meeting");
 
     }
 
     @Test
     void getBooking() {
-
+        //assert this gets bookings properly, by check size
         assertTrue(sc.GetBookings().size() >= 1);
+        //checks a specific booking meeting id ==1
         assertTrue(sc.GetBookings().stream().filter(x -> x.GetBookingId() == 1).findFirst().orElse(null).GetMeetingId() == 1);
 
     }
 
     @Test
     void GetMeetings() {
-
+        //assert this gets meetings properly, by check size
         assertTrue(sc.GetMeetings().size() >= 1);
+        //checks a specific meetings admin id ==1
         assertTrue(sc.GetMeetings().stream().filter(x -> x.GetMeetingId() == 1).findFirst().orElse(null).GetAdminUserId() == 1);
 
     }
 
     @Test
     void GetUsers() {
-
+        //assert this gets meetings properly, by check size
         assertTrue(sc.GetUsers().size() >= 1);
+        //checks a specific users admin id ==1
         assertTrue(sc.GetUsers().stream().filter(x -> x.GetUserId() == 1).findFirst().orElse(null).GetMeetingId() == 1);
-
+        //checks a specific users name == james
         assertTrue(sc.GetUsers().stream().filter(x -> x.GetUserId() == 1).findFirst().orElse(null).GetUserName().equals("james"));
 
     }
 
     @Test
     void GetAvailability() {
-
+         //assert this gets meetings properly, by check size
         assertTrue(sc.GetAvailability().size() >= 1);
+        //checks a specific availability user id ==1
         assertTrue(sc.GetAvailability().stream().filter(x -> x.GetAvailabilityId() == 1).findFirst().orElse(null).GetUserId() == 1);
 
     }
 
+    //unused
     @Test
     @Disabled("Test pending")
     void validateAdminUser() {

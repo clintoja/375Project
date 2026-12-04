@@ -33,21 +33,25 @@ MockMvc mv;
 index_controller ic;
 meeting_data_repository mdr;
 site_context sc;
+
+
+  //before each test rebuild database
     @TempDir
     Path tempDir;
     @BeforeEach 
     void init(){
+    //new mdr with test db
+    mdr = new meeting_data_repository(sc =new site_context("jdbc:sqlite:" + tempDir.resolve("schedule.db")));
 
-mdr = new meeting_data_repository(sc =new site_context("jdbc:sqlite:" + tempDir.resolve("schedule.db")));
 
-
-ic = new index_controller(mdr);
-
-sc.PurgeDB();
-sc.AddSampleData();
-InternalResourceViewResolver irvr = new InternalResourceViewResolver();
-irvr.setPrefix("/templates/");
-irvr.setPrefix(".html");
+    ic = new index_controller(mdr);
+      //purge and repopulate database
+    sc.PurgeDB();
+    sc.AddSampleData();
+    //uses this to build views correctly 
+    InternalResourceViewResolver irvr = new InternalResourceViewResolver();
+    irvr.setPrefix("/templates/");
+    irvr.setPrefix(".html");
 
 this.mv = MockMvcBuilders.standaloneSetup(ic).setViewResolvers(irvr).build();
     }

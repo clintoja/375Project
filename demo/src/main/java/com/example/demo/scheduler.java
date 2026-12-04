@@ -7,6 +7,10 @@ import java.time.ZonedDateTime;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/**
+ * ununused class
+ * scheduler
+ */
 public class scheduler {
     private int scheduler_id; 
     private LocalDateTime startTime;
@@ -14,7 +18,7 @@ public class scheduler {
     private int meeting_id;
 private int minutes;
 
-
+    //constructors
     scheduler() {}
 
     scheduler(int scheduler_id, LocalDateTime startTime, LocalDateTime endTime, int minutes, int meet_id ){
@@ -25,6 +29,7 @@ private int minutes;
         this.meeting_id = meet_id;
         this.minutes = minutes;
     }
+    //getters, setters
     public LocalDateTime GetStartTime() {
         return startTime;
     }

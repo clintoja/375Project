@@ -35,24 +35,27 @@ import java.util.ArrayList;
 public class EquivalenceTest {
     
 
-MockMvc mv;
-index_controller ic;
-meeting_data_repository mdr;
-site_context sc;
+    MockMvc mv;
+    index_controller ic;
+    meeting_data_repository mdr;
+    site_context sc;
+
+    //create a temp path
     @TempDir
     Path tempDir;
     @BeforeEach 
     void init(){
 
-mdr = new meeting_data_repository(sc =new site_context("jdbc:sqlite:" + tempDir.resolve("schedule.db")));
+      //creates new test database each time
+    mdr = new meeting_data_repository(sc =new site_context("jdbc:sqlite:" + tempDir.resolve("schedule.db")));
 
 
-ic = new index_controller(mdr);
-
-sc.PurgeDB();
-sc.AddSampleData();
-
-this.mv = MockMvcBuilders.standaloneSetup(ic).build();
+    ic = new index_controller(mdr);
+      //add sample data
+    sc.PurgeDB();
+    sc.AddSampleData();
+    //builds mockmvc
+    this.mv = MockMvcBuilders.standaloneSetup(ic).build();
     }
 
        @Test 
@@ -66,6 +69,7 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
         UserNamesShouldFail.add("");// Test ID 2: expected: fail, empty string
         UserNamesShouldFail.add(null);// Test ID 3: expected: fail, nothing
         UserNamesShouldFail.add("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");
+        //Test id 60, expected fail, too long
 
         UserNamesShouldPass.add("'''''''");// Test ID 4: expected: pass, strange character
         UserNamesShouldPass.add(" james1");// Test ID 5: expected: pass, mixed 
@@ -612,8 +616,10 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
         MeetingDescriptionShouldPass.add(" test1");// Test ID 55: expected: pass, mixed 
         MeetingDescriptionShouldPass.add("test");//  Test ID 56:expected: pass, nominal
         MeetingDescriptionShouldPass.add("1");// Test ID 57: expected: pass, numeric
-        MeetingDescriptionShouldFail.add("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");// Test ID 58: expected fail: too long
-        MeetingNameShouldFail.add("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");// Test ID 59: expected fail: too long
+        MeetingDescriptionShouldFail.add("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");
+        // Test ID 58: expected fail: too long
+        MeetingNameShouldFail.add("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");
+        // Test ID 59: expected fail: too long
 
 
 

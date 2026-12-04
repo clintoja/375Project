@@ -33,34 +33,42 @@ MockMvc mv;
 index_controller ic;
 meeting_data_repository mdr;
 site_context sc;
+
+
+    //before each test rebuild database
     @TempDir
     Path tempDir;
     @BeforeEach 
     void init(){
+      //new mdr with test db
+    mdr = new meeting_data_repository(sc =new site_context("jdbc:sqlite:" + tempDir.resolve("schedule.db")));
 
-mdr = new meeting_data_repository(sc =new site_context("jdbc:sqlite:" + tempDir.resolve("schedule.db")));
 
-
-ic = new index_controller(mdr);
-
-sc.PurgeDB();
-sc.AddSampleData();
-
-this.mv = MockMvcBuilders.standaloneSetup(ic).build();
+    ic = new index_controller(mdr);
+      //purge database then add new data
+    sc.PurgeDB();
+    sc.AddSampleData();
+      //build mockmvc
+    this.mv = MockMvcBuilders.standaloneSetup(ic).build();
     }
     
     
 
     
 
-
+    /**
+     * Tests a meeting creation on /create-meet using mockMVC posting
+     * @throws Exception
+     */
     @Test 
     void TestCreateMeetinng() throws Exception{
+      //create meeting
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
-        
+        //validate 
         var meet = sc.GetMeeting(2);
+        //assert all details matching
         assertEquals(meet.GetMeetingName() , "my-meetinng");
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet.GetAdminUserId(), 1);
@@ -71,40 +79,52 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
     }
 
 
+    /**
+     * Tests a availability creation on /view-meet using mockMVC posting
+     * @throws Exception
+     */
        @Test 
        
     void TestCreateAvailability() throws Exception{
 
 
-
+      //create availability on view-meet page
       mv.perform(post("/view-meet").param("userId", "1").param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
       .param("repeating", "1")).andExpect(redirectedUrl("/view-meet?meet_id=1"));
         
-        
-        var user = sc.GetAvailabilityFromUserId(1).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
-        assertEquals("00:45", user.GetEndTime().toString() );
+        //validate availabiltiy
+        var availabiltiy = sc.GetAvailabilityFromUserId(1).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
+        assertEquals("00:45", availabiltiy.GetEndTime().toString() );
     }
 
-       @Test 
+
+
+    /**
+     * Tests a user creation on /view-meet using mockMVC posting
+     * @throws Exception
+     */
+    @Test 
     void TestCreateUser() throws Exception{
+      //create a meeting
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
-        
+        //validate meeting
         var meet = sc.GetMeeting(2);
+        //assert all details matching
         assertEquals(meet.GetMeetingName() , "my-meetinng");
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet.GetAdminUserId(), 1);
                                 assertFalse(meet.GetAdminUserId() != 1);
 
-
+      //create a user on meeting 2
       mv.perform(post("/view-meet").param("userName", "james4").param("meetingId", "2").param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
         
-     
+        //validate user
         var user =sc.GetUsers().stream().filter(m -> m.GetMeetingId() == 2).findFirst().orElse(null);
-
+      //assert name matches
         assertEquals("james4", user.GetUserName() );
 
 
@@ -112,15 +132,20 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
 
     }
 
+    /**
+     * Tests a booking creation on /view-meet using mockMVC posting
+     * @throws Exception
+     */
+    @Test 
+    void TestCreateBook() throws Exception{
 
-@Test 
-void TestCreateBook() throws Exception{
-
+      //create a booking on view-meet
       mv.perform(post("/view-meet").param("meetingId", "1").param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
       .param("action", "book")).andExpect(redirectedUrl("/view-meet?meet_id=1"));
         
-        
+        //find the booking from the meeting id and starting time
         var book =sc.GetBookings().stream().filter(m -> (m.GetMeetingId() == 1 && m.GetStartTime().toString().equals("00:30"))).findFirst().orElse(null);
+        //assert end time matching
         assertEquals(book.GetEndTime().toString(), "00:45"  );
 
 
@@ -128,29 +153,37 @@ void TestCreateBook() throws Exception{
 
     }
 
-@Test 
-void DeleteUserTest() throws Exception {
 
-mv.perform(post("/view-meet").param("user_id", "2").param("action", "kickuser")
-    ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
+    /**
+     * Tests a deletion of user on /view-meet using mockMVC posting
+     * @throws Exception
+     */
+    @Test 
+    void DeleteUserTest() throws Exception {
+      //delete the user from view-meet with user_id 2
+      mv.perform(post("/view-meet").param("user_id", "2").param("action", "kickuser")
+      ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
 
 
-
+    //assert that if we try to pull user, it will go null
     assertEquals(null, sc.GetUsers().stream().filter(m -> m.GetUserId() == 2).findFirst().orElse(null));
         
 
 
-}
+    }
+    /**
+     * Tests a deletion of availability on /view-meet using mockMVC posting
+     * @throws Exception
+     */
+    @Test 
+    void DeleteAvailabilityTest() throws Exception {
+      //delete availability on view-meet with id 4
+      mv.perform(post("/view-meet").param("userId", "2").param("availabilityId", "4").param("action", "kickavailability")
+      ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
 
-@Test 
-void DeleteAvailabilityTest() throws Exception {
 
-mv.perform(post("/view-meet").param("userId", "2").param("availabilityId", "4").param("action", "kickavailability")
-    ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
-
-
-
-    assertEquals(null, sc.GetAvailability().stream().filter(m -> m.GetAvailabilityId() == 4).findFirst().orElse(null));
+      //assert that if we try to pull the availability with id 4, it will be null
+      assertEquals(null, sc.GetAvailability().stream().filter(m -> m.GetAvailabilityId() == 4).findFirst().orElse(null));
         
 
 

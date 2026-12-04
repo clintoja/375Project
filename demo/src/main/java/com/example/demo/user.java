@@ -6,9 +6,13 @@ import java.util.ArrayList;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/**
+ * stores a user
+ * user
+ */
 public class user {
 
-
+    //constructors
     user (int user, int meeting_id, String user_name ){
 
         
@@ -20,7 +24,7 @@ public class user {
     private String user_name;
     private int meeting_id;
     user() {}
-
+    //getters and setters
     public int GetUserId(){ return user_id; }
     public String GetUserName() {return user_name; }
     public int GetMeetingId() { return meeting_id; }

@@ -6,6 +6,11 @@ import java.time.ZonedDateTime;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * The class for storing a booking of a meeting
+ * booking
+ */
 public class booking {
     
     private int booking_id;
@@ -13,6 +18,7 @@ public class booking {
     private LocalTime startTime;
     private LocalTime endTime;
     private String weekDay;
+    //constructors
     booking() {}
 
     booking(int booking_id, int meeting_id, String weekDay, LocalTime starTime, LocalTime endTime){
@@ -24,6 +30,7 @@ public class booking {
         this.weekDay = weekDay;
     }
 
+    //getters and setter
     public int GetBookingId() { return booking_id; }
     public int GetMeetingId() { return meeting_id; }
     public LocalTime GetStartTime() { return startTime; }

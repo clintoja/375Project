@@ -8,6 +8,10 @@ import java.util.TimeZone;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/**
+ * The main class for storing a user's availability
+ * availability
+ */
 public class availability {
     private int availability_id;
     private int user_id;
@@ -16,7 +20,7 @@ public class availability {
     private String weekDay;
     private int repeating; 
     private TimeZone timeZone;
-    
+    //constructors
     availability(){}
     availability(int availability_id, int user_id, LocalTime startTime, LocalTime endTime, String weekDay, int repeating){
 
@@ -29,7 +33,7 @@ public class availability {
 
 
     }
-
+    //getters and setters
     public int GetAvailabilityId() { return availability_id; }
     public int GetUserId() { return user_id; }
     public LocalTime GetStartTime() { return startTime; }
