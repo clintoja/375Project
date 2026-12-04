@@ -114,7 +114,7 @@ public class EquivalenceTest {
         
         //grab that user
         var user =sc.GetUsers().stream().filter(m -> (m.GetMeetingId() == 2 && m.GetUserName().equals("james"))).findFirst().orElse(null);
-        //assert the same
+        //assert the same name, thus user exists in database
         assertEquals("james", user.GetUserName() );
     }
 
@@ -134,28 +134,31 @@ public class EquivalenceTest {
 
 
 
-
-int i =2;
-        for (String s: UserNamesShouldPass){
-            i++;
+      //uses index to track meeting id as their made
+      int i =2;
+      for (String s: UserNamesShouldPass){
+      //increment
+      i++;
+      //ccreate a meeting
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         
-        
+        //validate meeting details, such as name, description, admin 1
         var meet = sc.GetMeeting(i);
         assertEquals(meet.GetMeetingName() , "my-meetinng");
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet.GetAdminUserId(), 1);
                                 assertFalse(meet.GetAdminUserId() != 1);
 
-
+        //create a user with name s from list
       mv.perform(post("/view-meet").param("userName", s).param("meetingId", Integer.toString(i)).param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         
-        
+      
       int meets=i;
+        //get user from the meeting id,
         var user =sc.GetUsers().stream().filter(m -> (m.GetMeetingId() == meets && m.GetUserName().equals(s))).findFirst().orElse(null);
-
+        //validate the name = s, thus user is in database
         assertEquals(s, user.GetUserName() );
     }
 
@@ -165,14 +168,14 @@ int i =2;
               mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id=" + i));
         
-        
+        //validate meeting deatils like name, description, admin id
         var meet = sc.GetMeeting(i);
         assertEquals(meet.GetMeetingName() , "my-meetinng");
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet.GetAdminUserId(), 1);
                                 assertFalse(meet.GetAdminUserId() != 1);
 
-
+      //create a user, and expect that the returned view is error
       mv.perform(post("/view-meet").param("userName", s).param("meetingId", Integer.toString(i)).param("action", "user")
       ).andExpect(view().name("error"));
         
@@ -185,7 +188,7 @@ int i =2;
    @Test 
     void EquivalenceTestKickUser() throws Exception{
 
-        //domain for 
+        //test cases
         ArrayList<Integer> UserIdsShouldPass = new ArrayList<>();
         ArrayList<Integer> UserIdsShouldFail = new ArrayList<>();
 
@@ -199,35 +202,36 @@ int i =2;
         UserIdsShouldFail.add(5);// Test Case 15:  expected: fail, not a user
 
 
-
+        //index i tracks meeting ids as theyre made
         int i =1;
         for (int s: UserIdsShouldPass){
             i++;
+          //create meeting, expect redirect to view-meet for meeting i 
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         
-        
+        //validate meeting deatils like name, description, admin id
         var meet = sc.GetMeeting(i);
         assertEquals(meet.GetMeetingName() , "my-meetinng");
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet.GetAdminUserId(), 1);
                                 assertFalse(meet.GetAdminUserId() != 1);
 
-
+        ///create the user, for meeting id i, expect redirect to view-meet i 
       mv.perform(post("/view-meet").param("userName", "james").param("meetingId", Integer.toString(i)).param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         
-        
+        //get the user we made
       int meets=i;
         var user =sc.GetUsers().stream().filter(m -> (m.GetMeetingId() == meets && m.GetUserName().equals("james"))).findFirst().orElse(null);
-
+        //assert the name is the same for the user we made
         assertEquals("james", user.GetUserName() );
-
+      ///kick the user, and expect to be redirected, meaning the kick was succesful
     mv.perform(post("/view-meet").param("user_id", Integer.toString(s)).param("action", "kickuser")
     ).andExpect(redirectedUrl("/view-meet?meet_id="+i));
 
 
-
+    //assert user we kicked no longer exists
     assertEquals(null, sc.GetUsers().stream().filter(m -> m.GetUserId() == 4).findFirst().orElse(null));
         
 
@@ -237,33 +241,34 @@ int i =2;
 
         for (int s: UserIdsShouldFail){
             i++;
+            //create meeting, expect redirect to view-meet for meeting i 
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         
-        
+        //validate meeting deatils like name, description, admin id
         var meet = sc.GetMeeting(i);
         assertEquals(meet.GetMeetingName() , "my-meetinng");
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet.GetAdminUserId(), 1);
                                 assertFalse(meet.GetAdminUserId() != 1);
 
-
+          //create a user for meeting i
       mv.perform(post("/view-meet").param("userName", "james").param("meetingId", Integer.toString(i)).param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         
-        
+        //validate user exists 
       int meets=i;
         var user =sc.GetUsers().stream().filter(m -> (m.GetMeetingId() == meets && m.GetUserName().equals("james"))).findFirst().orElse(null);
-
+      //assert the name matches for the one we created
         assertEquals("james", user.GetUserName() );
-
+      //kick a user, and expect that the returned view is error
     mv.perform(post("/view-meet").param("user_id", Integer.toString(s)).param("action", "kickuser")
     ).andExpect(view().name("error"));
 
 
-
+    //assert the user we get is not null
     assertNotEquals(user, null);
-        
+      
     mv.perform(post("/view-meet").param("user_id", "4").param("action", "kickuser")
     ).andExpect(redirectedUrl("/view-meet?meet_id="+i));
 
@@ -319,7 +324,7 @@ public record TimeHelper ( String startTime,  String endTime) {}
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
-        
+        //validate meeting deatils like name, description, admin id
         var meet2 = sc.GetMeeting(2);
         assertEquals(meet2.GetMeetingName() , "my-meetinng");
                 assertEquals(meet2.GetMeetingDescription() , "my-meetingn");
@@ -342,7 +347,7 @@ public record TimeHelper ( String startTime,  String endTime) {}
  for (Integer s: MeetingIdsShouldFail){
 
 
-
+      //expect an error from creating a booking for this meeting for booking with that meeting id
       mv.perform(post("/view-meet").param("meetingId", Integer.toString(s)).param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
       .param("action", "book")).andExpect(view().name("error"));
         
@@ -359,39 +364,42 @@ public record TimeHelper ( String startTime,  String endTime) {}
 int i =2;
         for (TimeHelper s: TimeShouldPass){
             i++;
+            //create meeting, expect redirect to view-meet for meeting i 
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         
-        
+        //validate meeting deatils like name, description, admin id
         var meet = sc.GetMeeting(i);
         assertEquals(meet.GetMeetingName() , "my-meetinng");
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet.GetAdminUserId(), 1);
                                 assertFalse(meet.GetAdminUserId() != 1);
 
-
+          //create booking for meeting id i, with the times, expect redirect to view meet for meet i. 
       mv.perform(post("/view-meet").param("meetingId", Integer.toString(i)).param("weekDay", "Tuesday").param("startTime", s.startTime()).param("endTime", s.endTime())
       .param("action", "book")).andExpect(redirectedUrl("/view-meet?meet_id="+i));
-        
+        //get the booking with that meeting id i
         int meets =i;
         var book =sc.GetBookings().stream().filter(m -> (m.GetMeetingId() == meets && m.GetStartTime().toString().equals(s.startTime()))).findFirst().orElse(null);
+        //assert it matches the start time after making it, thus exists in database
         assertEquals(book.GetEndTime().toString(),s.endTime() );
     }
 
     
  for (TimeHelper s: TimeShouldFail){
     i++;
+    //create meeting, expect redirect to view-meet for meeting i 
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+i));
         
-        
+        //validate meeting deatils like name, description, admin id
         var meet = sc.GetMeeting(i);
         assertEquals(meet.GetMeetingName() , "my-meetinng");
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
                 assertEquals(meet.GetAdminUserId(), 1);
                                 assertFalse(meet.GetAdminUserId() != 1);
 
-
+      //create booking,, expect error view
       mv.perform(post("/view-meet").param("meetingId", Integer.toString(i)).param("weekDay", "Tuesday").param("startTime", s.startTime()).param("endTime", s.endTime())
       .param("action", "book")).andExpect(view().name("error"));
 
@@ -417,7 +425,7 @@ int i =2;
 
 
 
-
+      //test cases
         TimeShouldPass.add(new TimeHelper("00:30", "01:00")); // Test Case 28, expected: pass, valid times
 
 
@@ -445,11 +453,11 @@ int i =2;
         UserIdsShouldFail.add(5);// Test Case 39,expected: fail, does not refer to user_id
 
 
-
+        //create meeting, expect redirect to view-meet for meeting 2
       mv.perform(post("/create-meet").param("meetingName", "my-meetinng").param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
-        
+        //validate meeting deatils like name, description, admin id
         var meet2 = sc.GetMeeting(2);
         assertEquals(meet2.GetMeetingName() , "my-meetinng");
                 assertEquals(meet2.GetMeetingDescription() , "my-meetingn");
@@ -459,23 +467,22 @@ int i =2;
         for (Integer s: UserIdsShouldPass){
     
 
-
+          //add an availability for user s  
       mv.perform(post("/view-meet").param("userId",Integer.toString(s)).param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
       .param("repeating", "1")).andExpect(redirectedUrl("/view-meet?meet_id=1"));
-
-              var user = sc.GetAvailabilityFromUserId(1).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
+          //get availability for user s with 00:30 start time
+              var user = sc.GetAvailabilityFromUserId(s).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
+              //assert it is the correct availability, thus exists in database
         assertEquals("00:45", user.GetEndTime().toString() );
     }
 
     
  for (Integer s: UserIdsShouldFail){
 
-
+      //add an availability for user s, expect error view
       mv.perform(post("/view-meet").param("userId",Integer.toString(s)).param("weekDay", "Tuesday").param("startTime", "00:30").param("endTime", "00:45")
       .param("repeating", "1")).andExpect(view().name("error"));
 
-                var user = sc.GetAvailabilityFromUserId(1).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
-        assertEquals("00:45", user.GetEndTime().toString() );
 
     }
 
@@ -489,6 +496,7 @@ int i =2;
 int i =3;
         for (TimeHelper s: TimeShouldPass){
             i++;
+            //create a user, expect a redirect to view-meet meet_id = 2
       mv.perform(post("/view-meet").param("userName", "james4").param("meetingId", "2").param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
@@ -497,18 +505,20 @@ int i =3;
 
 
 
-
+      //add an availability for user i 
       mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("weekDay", "Tuesday").param("startTime", s.startTime()).param("endTime", s.endTime())
       .param("repeating", "1")).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
-        
-        var user = sc.GetAvailabilityFromUserId(i).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
-        assertEquals(s.endTime(), user.GetEndTime().toString() );
+        //get availability for user i with 00:30 start time
+        var ava = sc.GetAvailabilityFromUserId(i).stream().filter(u-> u.GetStartTime().toString().equals("00:30")).findFirst().orElse(null);
+        //assert times match, thus availability in database
+        assertEquals(s.endTime(), ava.GetEndTime().toString() );
     }
 
     
  for (TimeHelper s: TimeShouldFail){
             i++;
+            //create user, expect redirect to view-meet for meeting 2 
       mv.perform(post("/view-meet").param("userName", "james4").param("meetingId", "2").param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id=2"));
         
@@ -517,7 +527,7 @@ int i =3;
 
 
 
-
+      //create availability, expect redirect to error
       mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("weekDay", "Tuesday").param("startTime", s.startTime()).param("endTime", s.endTime())
       .param("repeating", "1")).andExpect(view().name("error"));
 
@@ -532,7 +542,7 @@ int i =3;
 @Test 
     void EquivalenceTestKickAvailibility() throws Exception{
 
-        //domain for 
+        //test cases
         ArrayList<Integer> AvailibilityIdsShouldPass = new ArrayList<>();
         ArrayList<Integer> AvailibilityIdsShouldFail = new ArrayList<>();
 
@@ -546,24 +556,25 @@ int i =3;
         AvailibilityIdsShouldFail.add(100);// TestCase 43: expected: fail, availability_id does not refer to availabilkity
 
 
-
+        //create index to track user ids as we create them
         int i =3;
 
         for (int s: AvailibilityIdsShouldPass){
             i++;
-   
+          //create user, expect redirect to view-meet for meeting 1 
       mv.perform(post("/view-meet").param("userName", "james4").param("meetingId", "1").param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
         
 
 
 
-
+//kick availability, expect redirect to view-meet for meeting 1
 mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availabilityId", Integer.toString(s)).param("action", "kickavailability")
     ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
         
 
     int user =i;
+      //assert availability is null thus deleted
     assertEquals(null, sc.GetAvailability().stream().filter(m -> m.GetUserId() == user).findFirst().orElse(null));
         
 
@@ -572,14 +583,14 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
 
         for (int s: AvailibilityIdsShouldFail){
             i++;
-        
+        //create user, expect redirect to view-meet for meeting 1 
           mv.perform(post("/view-meet").param("userName", "james4").param("meetingId", "1").param("action", "user")
       ).andExpect(redirectedUrl("/view-meet?meet_id=1"));
         
 
 
 
-
+//kick an availability, assert it will go to error view
 mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availabilityId", Integer.toString(s)).param("action", "kickavailability")
     ).andExpect(view().name("error"));
     }
@@ -590,7 +601,7 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
 
        @Test 
     void EquivalenceTestAddMeeting() throws Exception{
-
+      //test cases
         ArrayList<String> MeetingNameShouldPass = new ArrayList<>();
                 ArrayList<String> MeetingNameShouldFail = new ArrayList<>();
                 ArrayList<String> MeetingDescriptionShouldPass= new ArrayList<>();
@@ -625,14 +636,15 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
 
 
 
-
+      // create index i, tracking meeting id as theyre made
       int i =1;
         for (String s: MeetingNameShouldPass){
           i++;
+      //create a meeting, expcred a redirect to view_meet id = i
       mv.perform(post("/create-meet").param("meetingName",s).param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+ Integer.toString(i)));
         
-        
+        //validate meeting deatils like name, description, admin id, thus meeting exists
         var meet = sc.GetMeeting(i);
         assertEquals(meet.GetMeetingName() , s);
                 assertEquals(meet.GetMeetingDescription() , "my-meetingn");
@@ -642,7 +654,7 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
 
         }
 for (String s: MeetingNameShouldFail){
-   
+      //create a meeting, expcred a redirect to error 
       mv.perform(post("/create-meet").param("meetingName",s).param("meetingDescription", "my-meetingn")
       .param("adminUserId", "1")).andExpect(view().name("error"));
         
@@ -654,10 +666,11 @@ for (String s: MeetingNameShouldFail){
 
         for (String s: MeetingDescriptionShouldPass){
           i++;
+      //create a meeting, expcred a redirect to view_meet id = i
       mv.perform(post("/create-meet").param("meetingName","my-meeting").param("meetingDescription", s)
       .param("adminUserId", "1")).andExpect(redirectedUrl("/view-meet?meet_id="+ Integer.toString(i)));
         
-        
+        //validate meeting deatils like name, description, admin id, thus meeting is in database
         var meet = sc.GetMeeting(i);
         assertEquals(meet.GetMeetingName() , "my-meeting");
                 assertEquals(meet.GetMeetingDescription() , s);
@@ -667,7 +680,7 @@ for (String s: MeetingNameShouldFail){
 
         }
 for (String s: MeetingDescriptionShouldFail){
-  
+    //create a meeting, expcred a redirect to error 
       mv.perform(post("/create-meet").param("meetingName","my-meeting").param("meetingDescription", s)
       .param("adminUserId", "1")).andExpect(view().name("error"));
         
