@@ -68,7 +68,7 @@ public class MeetingDataRepositoryTests {
 
     @Test
     void getAvailableTimesWithMissingAvailability() {
-        int userId = repository.CreateUser(new user(0, meetingId, "Alex"));
+        int userId = repository.CreateUser(new user(0, meetingId, "Peyton"));
         assertTrue(userId > 0);
 
         assertTrue(repository.GetAvailableTimes(meetingId).isEmpty());

@@ -76,3 +76,38 @@ See state transistion chart in StateTransistionTesting.md, and see TestCases in 
 
 In StateTestCases.md, steps were followed in one MockMvc instance and sequentially, in program it is StateTransistionTest.java
 
+# Boundary Value Analysis Test Requirements
+
+We use MockMvc with a temporary SQLite database to test values around the meeting ID and end time boundaries. The other inputs are kept valid.
+
+**ViewMeeting**
+
+For `meet_id`, test `-1`, `0`, and `1`. IDs `-1` and `0` return the error view. ID `1` opens the meeting from the sample data.
+
+**AddAvailability and AddBooking**
+
+Use `startTime = 10:00` for both tests. For the 15-minute rule, try `10:14`, `10:15`, and `10:16` as the end time. Only `10:15` is accepted.
+
+For the `startTime < endTime` rule, try `09:45`, `10:00`, and `10:15` as the end time. Only `10:15` is accepted.
+
+Accepted submissions redirect to the meeting and save a record. Rejected submissions return the error view and leave the record count unchanged.
+
+Test cases are written in [BoundaryValueTest.java](demo/src/test/java/com/example/demo/BoundaryValueTest.java).
+
+# Integration Test Requirements
+
+We test `index_controller`, `meeting_data_repository`, and `site_context` together using a temporary SQLite database.
+
+**Controller and database**
+
+Use MockMvc to create a meeting, add a participant, submit availability, and make a booking. Check that each request redirects to the correct meeting and that the submitted data is saved. When removing a participant or an availability entry, check that the record is deleted and the request redirects to the meeting.
+
+Test cases are written in [ControllerTest.java](demo/src/test/java/com/example/demo/ControllerTest.java).
+
+**Repository and database**
+
+Give two users availability of `09:00–11:00` and `09:15–09:45` on Monday and Thursday. Expect the shared available times `09:15–09:30` and `09:30–09:45` on both days.
+
+Book Thursday `09:30–09:45` and check that only that slot is removed from the available times. In a separate case, add a third user who has yet to submit availability and expect an empty list.
+
+Test cases are written in [MeetingDataRepositoryTests.java](demo/src/test/java/com/example/demo/MeetingDataRepositoryTests.java).

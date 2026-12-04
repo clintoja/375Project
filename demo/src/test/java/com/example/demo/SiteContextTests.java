@@ -146,11 +146,6 @@ public class SiteContextTests {
     }
 
     @Test
-    @Disabled("CreateScheduler is commented out")
-    void createScheduler() {
-    }
-
-    @Test
     void createAvailability() {
         int availabilityId = sc.CreateAvailability(new availability(0, 1,
                 java.time.LocalTime.parse("14:00"), java.time.LocalTime.parse("15:00"), "Friday", 0));
