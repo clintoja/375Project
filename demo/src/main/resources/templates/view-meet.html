@@ -81,6 +81,27 @@
     </div>
 
     <div class="info-block">
+        <h3>Common Available Times</h3>
+        <p th:if="${#lists.isEmpty(availableTimes)}">No common available times.</p>
+        <table th:unless="${#lists.isEmpty(availableTimes)}">
+            <thead>
+                <tr>
+                    <th scope="col">Weekday</th>
+                    <th scope="col">Start Time</th>
+                    <th scope="col">End Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="slot : ${availableTimes}">
+                    <td th:text="${#strings.capitalize(#strings.toLowerCase(slot.day().name()))}"></td>
+                    <td th:text="${slot.start()}"></td>
+                    <td th:text="${slot.end()}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-block">
         <h3> Create Booking: </h3>
         <form action="view-meet" method="POST">
 

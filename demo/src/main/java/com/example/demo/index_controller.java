@@ -1,17 +1,13 @@
 package com.example.demo;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
  
 
 @Controller 
@@ -68,7 +64,7 @@ public String view_meet(@RequestParam String meet_id, Model model) {
     for (user u: users){
         availabilities.addAll(mdr.GetAvailabilityFromUserId(u.GetUserId()));
     }
-    //model.addAttribute(mdr.GetAvailableTimes(Integer.parseInt(meet_id)));
+    model.addAttribute("availableTimes", mdr.GetAvailableTimes(meet.GetMeetingId()));
     model.addAttribute("availabilities", availabilities);
     model.addAttribute("au", au) ;
     model.addAttribute("meet", meet);

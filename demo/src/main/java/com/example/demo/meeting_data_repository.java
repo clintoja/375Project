@@ -1,15 +1,15 @@
 package com.example.demo;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class meeting_data_repository {
 
-    private static final int SLOT_MINUTES = 30;
-    private static final int DAYS_TO_SEARCH = 7;
+    private static final int INTERVAL_MINUTES = 15;
+
+    public record WeeklySlot(DayOfWeek day, LocalTime start, LocalTime end) {}
 
     site_context sc;
 
@@ -17,13 +17,11 @@ public class meeting_data_repository {
         this(new site_context());
     }
 
-
- 
-    
     // Tests pass a site_context backed by a temporary SQLite database.
     meeting_data_repository(site_context sc) {
         this.sc = sc;
     }
+
     public void setSiteContext(site_context sc) {
         this.sc = sc;
     }
@@ -60,14 +58,15 @@ public class meeting_data_repository {
     }
 
     /**
-     * Finds upcoming half-hour slots when every participant is available.
-     * Weekday entries are applied once within the seven-day search window.
+     * Finds unbooked 15-minute slots when every participant is available in a
+     * typical week.
      *
      * @param meet_id the meeting to check
-     * @return available slot start times in chronological order
+     * @return available slots from Monday through Sunday, ordered by start time
+     * within each day
      */
-    ArrayList<LocalDateTime> GetAvailableTimes(int meet_id) {
-        ArrayList<LocalDateTime> times = new ArrayList<>();
+    ArrayList<WeeklySlot> GetAvailableTimes(int meet_id) {
+        ArrayList<WeeklySlot> times = new ArrayList<>();
         List<user> participants = GetUsersFromMeeting(meet_id);
         if (participants.isEmpty()) {
             return times;
@@ -83,18 +82,11 @@ public class meeting_data_repository {
         }
 
         List<booking> bookings = GetBookingFromMeeting(meet_id);
-        LocalDateTime now = LocalDateTime.now();
-        LocalDate today = now.toLocalDate();
-        for (int day = 0; day < DAYS_TO_SEARCH; day++) {
-            LocalDate date = today.plusDays(day);
-            String weekday = date.getDayOfWeek().name();
-            for (int minute = 0; minute < 24 * 60; minute += SLOT_MINUTES) {
+        for (DayOfWeek day : DayOfWeek.values()) {
+            String weekday = day.name();
+            for (int minute = 0; minute < 24 * 60; minute += INTERVAL_MINUTES) {
                 LocalTime start = LocalTime.MIDNIGHT.plusMinutes(minute);
-                LocalTime end = start.plusMinutes(SLOT_MINUTES);
-                LocalDateTime candidate = date.atTime(start);
-                if (candidate.isBefore(now)) {
-                    continue;
-                }
+                LocalTime end = start.plusMinutes(INTERVAL_MINUTES);
 
                 // A midnight end belongs to the following day. The stored windows
                 // use same-day start and end times.
@@ -113,7 +105,7 @@ public class meeting_data_repository {
                         && book.GetStartTime() != null && book.GetEndTime() != null
                         && start.isBefore(book.GetEndTime()) && end.isAfter(book.GetStartTime()));
                 if (everyoneAvailable && !alreadyBooked) {
-                    times.add(candidate);
+                    times.add(new WeeklySlot(day, start, end));
                 }
             }
         }
@@ -134,7 +126,6 @@ public class meeting_data_repository {
     //scheduler GetLatestScheduler(int meeting_id){
     //    return  sc.GetSchedulerFromMeeting( meeting_id).stream().max(Comparator.comparing(scheduler::GetStartTime)).orElse(null);
     //}
-
     //create functions are limited and will need work depending on how we do front end
     int CreateBooking(booking book) {
 
