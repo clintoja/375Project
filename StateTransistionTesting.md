@@ -1,5 +1,5 @@
 | Current State | Preconditions | Event/Trigger             |          NextState    |  | Pass | 
-| ------ | ----- | ------|          -----    ---- | ---|
+|--------|-------| ------|-------------- |----|
 | Index | none | select create-meet | create-meet | y | 
 | Index | meeting id exists | enter meeting id| view-meet | y | 
 | create-meet | none | press back button | index | y | 
