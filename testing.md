@@ -25,9 +25,13 @@ user_name != null and user_name.length < 59 and user_name != String.empty and us
 
 meet_id -> [1, infinity) where user_id refers to a user in the database
 
+Thus, we will consider the following groups for testing. <59 character username, >59 character user name, mixed character username, numeric user name, empty string username, whitespace username, nominal alphabetic username, null username
+
 **KickUser:**
 
 user_id -> [1, infinity) where user_id refers to a user in the database
+
+Thus we will consider: user_id =0, user_id =-1, user_id not in database, and nominal user_id in database.
 
 **AddMeeting:**
 
@@ -40,21 +44,35 @@ meeting_description is an element of all characters, [a,z], [0,9], [!,?]
 
 meeting_description != null and meeting_descriptione.length < 150 and meeting_description != String.empty and meeting_description != " " 
 
+Thus, we will consider the following groups for testing. 
+
+for name <100 character name, >100 character name, mixed character username, numeric user name, empty string name, whitespace name, nominal alphabetic name, null name
+
+for description: <100 character description, >100 character description, mixed character description, numeric user description, empty string description, whitespace description, nominal alphabetic username, null description
+
 **AddAvailability:**
 
 user_id -> [1, infinity) where user_id refers to a user in the database
 
 (startTime,endTime) -> a time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0
 
+Thus we will consider: user_id =0, user_id =-1, user_id not in database, and nominal username in database.
+
 **RemoveAvailability:** 
 
 availability_id -> [1, infinity) where availability_id refers to a user in the database
+
+
+Thus we will consider: user_id =0, user_id =-1, user_id not in database, and nominal user_id in database.
 
 **AddBooking:** 
 
 meet_id -> [1, infinity) where user_id refers to a user in the database
 
 (startTime,endTime) -> time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0
+
+
+Thus we will consider: meet_id =0, meet_id =-1, meet_id not in database, and nominal meet_id in database.
 
 **RemoveBooking:**
 
