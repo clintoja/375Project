@@ -18,7 +18,7 @@ This means we will consider the invalid values, with single fault assumption.
 For adding a user to the database: 
 
 user_name is an element of all characters
-user_name != null and user_name.length < 59 and user_name != String.empty 
+user_name != null and user_name.length < 59 and user_name != String.empty and user_name != " " 
 
 meet_id -> [1, infinity) where user_id refers to a user in the database
 
@@ -29,17 +29,17 @@ user_id -> [1, infinity) where user_id refers to a user in the database
 *AddMeeting:*
 
 meeting_name is an element of all characters
-meeting_name != null and meeting_name.length < 100 and meeting_name != String.empty 
+meeting_name != null and meeting_name.length < 100 and meeting_name != String.empty and meeting_name != " " 
 
 
 meeting_description is an element of all characters
-meeting_description != null and meeting_name.length < 150 and meeting_name != String.empty 
+meeting_description != null and meeting_descriptione.length < 150 and meeting_description != String.empty and meeting_description != " " 
 
 *AddAvailability:*
 
 user_id -> [1, infinity) where user_id refers to a user in the database
 
-(startTime,endTime) -> a time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  
+(startTime,endTime) -> a time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0
 
 *RemoveAvailability:* 
 
@@ -49,7 +49,7 @@ availability_id -> [1, infinity) where availability_id refers to a user in the d
 
 meet_id -> [1, infinity) where user_id refers to a user in the database
 
-(startTime,endTime) -> time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  
+(startTime,endTime) -> time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0
 
 *RemoveBooking:*
 
