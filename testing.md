@@ -11,6 +11,8 @@ The following inputs are given to various functions:
 
 # Equivalence Test Requirements
 
+by james
+
 We will consider weak robust, the industry standard for Equivalence testing. 
 This means we will consider the invalid values, with single fault assumption. 
 
@@ -63,6 +65,8 @@ Test case are written in EquivalenceTestResults.md
 
 
 # State Transistion Test Requirements
+
+by james
 
 <img width="1372" height="1075" alt="transistionsawdawd" src="https://github.com/user-attachments/assets/233ef276-ce07-4fbd-bf2a-579f178def69" />
 
