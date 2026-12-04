@@ -65,7 +65,7 @@ this.mv = MockMvcBuilders.standaloneSetup(ic).build();
         UserNamesShouldFail.add("    "); // Test ID 1: expected: fail, whitespace 
         UserNamesShouldFail.add("");// Test ID 2: expected: fail, empty string
         UserNamesShouldFail.add(null);// Test ID 3: expected: fail, nothing
-
+        UserNamesShouldFail.add("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");
 
         UserNamesShouldPass.add("'''''''");// Test ID 4: expected: pass, strange character
         UserNamesShouldPass.add(" james1");// Test ID 5: expected: pass, mixed 
@@ -612,7 +612,8 @@ mv.perform(post("/view-meet").param("userId", Integer.toString(i)).param("availa
         MeetingDescriptionShouldPass.add(" test1");// Test ID 55: expected: pass, mixed 
         MeetingDescriptionShouldPass.add("test");//  Test ID 56:expected: pass, nominal
         MeetingDescriptionShouldPass.add("1");// Test ID 57: expected: pass, numeric
-
+        MeetingDescriptionShouldFail.add("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");// Test ID 58: expected fail: too long
+        MeetingNameShouldFail.add("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111");// Test ID 59: expected fail: too long
 
 
 

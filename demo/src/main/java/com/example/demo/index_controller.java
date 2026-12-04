@@ -10,26 +10,50 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
  
 
+
+/**
+ * 
+ * 
+ * This controller is the class containing all of the controllers for our project
+ */
 @Controller 
 public class index_controller {
     
-
+//class member meeting data repository contains all of our means to store and retrieve data
 meeting_data_repository mdr;
+
+//basic controller
 index_controller() {
     mdr = new meeting_data_repository();
 
 }
+//controller with meeting data repo
 index_controller(meeting_data_repository mdr) {this.mdr = mdr;}
 
+//getters and setters for controller
 public meeting_data_repository getMdr() {return mdr;}
 public void setMdr(meeting_data_repository mdr) {this.mdr = mdr;}
 
+
+
+
+
+/**
+ * 
+ * basic mapping returns the create-meet.html view
+ * 
+ */
 @GetMapping("/create-meet")
 public String create_meet(Model model) {
     return "create-meet";
 
     
 }
+/**
+ * 
+ * basic mapping returns the index.html view
+ * 
+ */
 @GetMapping("/")
 public String index(Model model) {
     return "index";
@@ -38,15 +62,23 @@ public String index(Model model) {
 }
 
 
-
+/**
+ * 
+ * returns the view.html view, contains logic for validating meet_id
+ * 
+ */
 @GetMapping("view-meet")
 public String view_meet(@RequestParam String meet_id, Model model) {
 
+
+        //if null or blank, return error view
         if (meet_id == null || meet_id.isBlank()){
 
             model.addAttribute("error", "No such meeting");
             return "error";
         }
+
+        //if parsing int returns an excpetion or negative, reject and return error view
            try     {if (Integer.parseInt(meet_id) <= 0){
 
             model.addAttribute("error", "No such meeting");
@@ -55,31 +87,38 @@ public String view_meet(@RequestParam String meet_id, Model model) {
                     model.addAttribute("error", "Incorrect meet_id format");
             return "error";
         }
+
+
+        //if it returns a meeting from mdr, then process info
     if (mdr.GetMeetingFromMeetId(Integer.parseInt(meet_id) )!= null){
+
+    //first get  models from mdr, all meeting info like meeting, users, availabilities, admin user
     meeting meet = mdr.GetMeetingFromMeetId(Integer.parseInt(meet_id));
     ArrayList<availability> availabilities = new ArrayList<>();
     ArrayList<user> users = mdr.GetUsersFromMeeting(Integer.parseInt(meet_id));
     admin_user au = mdr.GetAdminUserFromMeetingId(Integer.parseInt(meet_id));
     System.out.print(meet.GetMeetingName());
+    //for all users add their availabilities 
     for (user u: users){
         availabilities.addAll(mdr.GetAvailabilityFromUserId(u.GetUserId()));
     }
-    model.addAttribute("availableTimes", mdr.GetAvailableTimes(meet.GetMeetingId()));
+
+      model.addAttribute("availableTimes", mdr.GetAvailableTimes(meet.GetMeetingId()));
     model.addAttribute("availabilities", availabilities);
     model.addAttribute("au", au) ;
     model.addAttribute("meet", meet);
     model.addAttribute("users", users);
 
-
+    //add bookings as well
     ArrayList<booking> books = mdr.GetBookingFromMeeting(Integer.parseInt(meet_id));
     if (books.size() > 0){
         model.addAttribute("books", books);
     }
-} else {
+    } else {
                 model.addAttribute("error", "No such meeting");
                 return "error";
 
-}
+    }
     return "view-meet";
 
     
@@ -146,6 +185,23 @@ public String createMeeting( @ModelAttribute   meeting meet, Model model) {
         if (meet.GetMeetingDescription() == null || meet.GetMeetingDescription().isBlank()){
         model.addAttribute("error", "Description may not be null");
         return "error";
+    }
+
+    if (meet.GetMeetingName().length() > 100){
+
+
+                model.addAttribute("error", "Name may not exceed 59 characters");
+        return "error";
+
+    }
+
+    
+    if (meet.GetMeetingDescription().length() > 150){
+
+
+                model.addAttribute("error", "Name may not exceed 59 characters");
+        return "error";
+
     }
         meet.setAdminUserId(1);
      return "redirect:/view-meet?meet_id="+mdr.CreateMeeting(meet.GetMeetingName(), meet.GetMeetingDescription(),meet.GetAdminUserId()); 
@@ -230,6 +286,13 @@ return "error";
     if (user.GetMeetingId() <= 0 || mdr.GetMeetings().stream().filter(x -> x.GetMeetingId() == user.GetMeetingId()).findFirst().orElse(null) == null){
 model.addAttribute("error", "Null meeting");
 return "error";
+    }
+       if (user.GetUserName().length() > 59){
+
+
+                model.addAttribute("error", "Name may not exceed 59 characters");
+        return "error";
+
     }
 
 System.out.print(user.GetUserName());

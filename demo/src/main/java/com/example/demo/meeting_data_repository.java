@@ -25,33 +25,51 @@ public class meeting_data_repository {
     public void setSiteContext(site_context sc) {
         this.sc = sc;
     }
-
+    //getter for sitecontext
     public site_context getSiteContext() {
         return sc;
     }
-
+//getter for test sitecontext
     public site_context getTestSiteContext(site_context sc) {
 
         this.sc = sc;
         return sc;
     }
 
+
+    /**
+     * Gets users from meeting id
+     * @param meeting_id
+     * @return
+     */
     ArrayList<user> GetUsersFromMeeting(int meeting_id) {
 
         return sc.GetUsersFromMeetingId(meeting_id);
 
     }
-
+    /**
+     * Returns meeting from meetid
+     * @param meet_id
+     * @return
+     */
     meeting GetMeetingFromMeetId(int meet_id) {
 
         return sc.GetMeeting(meet_id);
     }
-
+    /**
+     * Gets admin user from meetingid
+     * @param meet_id
+     * @return
+     */
     admin_user GetAdminUserFromMeetingId(int meet_id) {
 
         return sc.GetAdminUserFromMeetingId(meet_id);
     }
-
+    /**
+     * Get availabiltiy array list from userid
+     * @param user_id
+     * @return
+     */
     ArrayList<availability> GetAvailabilityFromUserId(int user_id) {
 
         return sc.GetAvailabilityFromUserId(user_id);
@@ -126,19 +144,39 @@ public class meeting_data_repository {
     //scheduler GetLatestScheduler(int meeting_id){
     //    return  sc.GetSchedulerFromMeeting( meeting_id).stream().max(Comparator.comparing(scheduler::GetStartTime)).orElse(null);
     //}
-    //create functions are limited and will need work depending on how we do front end
+
+
+
+    /**
+     * creates a booking, returns it id, or 0 for failure 
+     * @param book
+     * @return
+     */
     int CreateBooking(booking book) {
 
         return sc.CreateBooking(book);
 
     }
-
+/**
+ * 
+ * 
+ * creates a meeting, returns its id or 0 for failure
+ * @param meeting_name
+ * @param meeting_description
+ * @param admin_user_id
+ * @return
+ */
     int CreateMeeting(String meeting_name, String meeting_description, int admin_user_id) {
 
         return sc.CreateMeeting(new meeting(sc.GetNewMeetingId(), admin_user_id, meeting_name, meeting_description));
 
     }
-
+/**
+ * creates a admin user, returns its id or 0 for failure
+ * @param user_name
+ * @param password
+ * @return
+ */
     int CreateAdminUser(String user_name, String password) {
 
         return sc.CreateAdminUser(user_name, password);
@@ -151,48 +189,85 @@ public class meeting_data_repository {
         return sc.CreateScheduler( meeting_id);
     }
      */
+
+
+    /**
+     * creates a availability, returns its id or 0 for failure
+     * @param availability
+     * @return
+     */
     int CreateAvailability(availability availability) {
         return sc.CreateAvailability(availability);
     }
 
+    /**
+     * creates a user, returns its id or 0 for failure
+     * @param u
+     * @return
+     */
     int CreateUser(user u) {
         return sc.CreateUser(u);
 
     }
-
+    /**
+     * old function unused
+     * @param au
+     * @return
+     */
     int ValidateAdminUser(admin_user au) {
 
         return sc.ValidateAdminUser(au);
     }
-
+    /**
+     * returns an array list of all the meetings
+     * @return
+     */
     ArrayList<meeting> GetMeetings() {
 
         return sc.GetMeetings();
     }
-
+/**
+ * 
+ * removes a user from their id
+ * @param user_id
+ * @return
+ */
     int KickUser(int user_id) {
 
         return sc.DeleteUser(user_id);
 
     }
-
+/**
+ * returns an array list of all the user
+ * @return
+ */
     ArrayList<user> GetUsers() {
         return sc.GetUsers();
     }
-
+/**
+ * returns an array list of all the availabiliy
+ * @return
+ */
     ArrayList<availability> GetAvailability() {
 
         return sc.GetAvailability();
     }
-
+/**
+ * returns an array list of all the bookings
+ * @return
+ */
     ArrayList<booking> GetBookings() {
 
         return sc.GetBookings();
     }
+    /**
+     * removes an availabilty from their id
+     * @param ava_id
+     * @return
+     */
+    int DeleteAvailability(int ava_id) {
 
-    int DeleteAvailability(int user_id) {
-
-        return sc.DeleteAvailability(user_id);
+        return sc.DeleteAvailability(ava_id);
 
     }
 }

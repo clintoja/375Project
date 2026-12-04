@@ -36,7 +36,12 @@ public class site_context {
     private Connection OpenConnection() throws SQLException {
         return DriverManager.getConnection(databaseUrl);
     }
-
+    /***
+     * 
+     * 
+     * 
+     * creates database if not exists
+     */
     private void CreateDB() {
         try {
             Connection connection;
@@ -58,15 +63,21 @@ public class site_context {
         }
 
     }
-
+    /**
+     * 
+     * 
+     * Adds sample data to database
+     */
     public void AddSampleData() {
 
         try {
+            //open the connection 
+
             Connection connection;
             connection = OpenConnection();
-
+            //CREATE STATMENT
             Statement create_tables_state = connection.createStatement();
-
+            //execute sample data quiery for all data types constituting one sample meeting with all extras
             create_tables_state.execute("insert into admin_user VALUES(1, 'admin', 'admin' ); " + "\r\n");
             create_tables_state.execute("insert into meeting VALUES(1, 'my meeting', 'wdawdawdawd', 1); " + "\r\n");
             create_tables_state.execute("insert into user VALUES(1, 1, 'james'); " + "\r\n");
@@ -79,7 +90,7 @@ public class site_context {
             create_tables_state.execute("insert into availability VALUES(5, '00:00', '02:00', 'Tuesday', 3, 1); " + "\r\n");
             create_tables_state.execute("insert into availability VALUES(6, '00:00', '02:00', 'Wednesday', 3, 1 ); " + "\r\n");
             create_tables_state.execute("insert into booking VALUES(1, 1, 'Tuesday', '00:00', '02:00'); " + "\r\n");
-
+            //close connection to database
             connection.close();
 
         } catch (SQLException s) {
@@ -89,14 +100,21 @@ public class site_context {
 
     }
 
+
+    /***
+     * 
+     * Purges database
+     * 
+     */
     public void PurgeDB() {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement
             Statement create_tables_state = connection.createStatement();
-
+            //deletes all rows from tables
             create_tables_state.execute("delete from booking;" + "\r\n");
             create_tables_state.execute("delete from meeting; " + "\r\n");
             create_tables_state.execute("delete from user; " + "\r\n");
@@ -111,23 +129,35 @@ public class site_context {
         }
 
     }
-
+    /**
+     * 
+     * Returns arraylist of users from meeting ID
+     * 
+     * @param meeting_id
+     * @return
+     */
     public ArrayList<user> GetUsersFromMeetingId(int meeting_id) {
 
         try {
+            //open the connection 
+
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, result set
             Statement user_model_statement = connection.createStatement();
             ResultSet users_from_meetingid;
+            //execute query
             users_from_meetingid = user_model_statement.executeQuery("select * from user where meeting_id = " + meeting_id + ";");
+            //create list of users, and 
             ArrayList<user> tmp = new ArrayList<>();
+            //populate it with a new user, for each of the rows returned, and populate each user with info from database
             while (users_from_meetingid.next()) {
                 user u = new user(users_from_meetingid.getInt("user_id"), users_from_meetingid.getInt("meeting_id"), users_from_meetingid.getString("user_name"));
 
                 tmp.add(u);
 
             }
+            //close connection to database
             users_from_meetingid.close();
             connection.close();
             return tmp;
@@ -138,23 +168,31 @@ public class site_context {
         }
 
     }
-
+    /**
+     * Returns a list of users fgor use with java stream
+     * @return
+     */
     public ArrayList<user> GetUsers() {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, result set
             Statement user_model_statement = connection.createStatement();
             ResultSet users_from_meetingid;
+            //execute query getting user
             users_from_meetingid = user_model_statement.executeQuery("select * from user;");
+            //create list of users, and 
             ArrayList<user> tmp = new ArrayList<>();
+            //populate it with a new user, for each of the rows returned, and populate each user with info from database
             while (users_from_meetingid.next()) {
                 user u = new user(users_from_meetingid.getInt("user_id"), users_from_meetingid.getInt("meeting_id"), users_from_meetingid.getString("user_name"));
 
                 tmp.add(u);
 
             }
+            //close connection to database
             users_from_meetingid.close();
             connection.close();
             return tmp;
@@ -165,23 +203,30 @@ public class site_context {
         }
 
     }
-
+    /**
+     * Deletes a user from user id
+     * @param user_id
+     * @return
+     */
     public int DeleteUser(int user_id) {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, prepared statement
             String delAv = ("delete from availability where user_id = ? ");
 
             String delU = ("delete from user where user_id = ? ");
             PreparedStatement ava_model_statement = connection.prepareStatement(delAv);
 
             PreparedStatement user_model_statement = connection.prepareStatement(delU);
+            //execute updates with the proper index, sub in user_id for ? 
             ava_model_statement.setInt(1, user_id);
             ava_model_statement.executeUpdate();
             user_model_statement.setInt(1, user_id);
             user_model_statement.executeUpdate();
+            //close connection to database
             connection.close();
             return 1;
 
@@ -191,20 +236,25 @@ public class site_context {
         }
 
     }
-
+    /**
+     * Deletes an availabiltiy from id
+     * @param availability_id
+     * @return
+     */
     public int DeleteAvailability(int availability_id) {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, prepared statement
             String delAv = ("delete from availability where availability_id = ?;");
 
             PreparedStatement ava_model_statement = connection.prepareStatement(delAv);
-
+            //execute updates with the proper index, sub in ava_id for ? 
             ava_model_statement.setInt(1, availability_id);
             ava_model_statement.executeUpdate();
-
+            //close connection to database
             connection.close();
 
             return 1;
@@ -214,17 +264,24 @@ public class site_context {
         }
 
     }
-
+    /**
+     * Gets an arraylist of availability from user_id
+     * @param user_id
+     * @return
+     */
     public ArrayList<availability> GetAvailabilityFromUserId(int user_id) {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, result set
             Statement user_model_statement = connection.createStatement();
             ResultSet availability_from_userid;
             availability_from_userid = user_model_statement.executeQuery("select * from availability where user_id = " + user_id + ";");
+            //create a list of availabiltiy models
             ArrayList<availability> tmp = new ArrayList<>();
+            //populate it with a new availability, for each of the rows returned, and populate each availability with info from database
             while (availability_from_userid.next()) {
 
                 LocalTime start, end;
@@ -237,7 +294,7 @@ public class site_context {
                 tmp.add(a);
 
             }
-
+            //close connection to database
             availability_from_userid.close();
             connection.close();
             return tmp;
@@ -248,17 +305,23 @@ public class site_context {
         }
 
     }
-
+    /**
+     * Returns an arraylist of availabilities
+     * @return
+     */
     public ArrayList<availability> GetAvailability() {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, result set
             Statement user_model_statement = connection.createStatement();
             ResultSet availability_from_userid;
             availability_from_userid = user_model_statement.executeQuery("select * from availability;");
+            //create a list of availabiltiy models
             ArrayList<availability> tmp = new ArrayList<>();
+            //populate it with a new availability, for each of the rows returned, and populate each availability with info from database
             while (availability_from_userid.next()) {
 
                 LocalTime start, end;
@@ -271,7 +334,7 @@ public class site_context {
                 tmp.add(a);
 
             }
-
+            //close connection to database
             availability_from_userid.close();
             connection.close();
             return tmp;
@@ -282,17 +345,26 @@ public class site_context {
         }
 
     }
-
+    /**
+     * 
+     * 
+     * Returns an array list of bookings from a meeting id
+     * @param meeting_id
+     * @return
+     */
     public ArrayList<booking> GetBookingFromMeeting(int meeting_id) {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, result set
             Statement user_model_statement = connection.createStatement();
             ResultSet booking_from_meeting;
             booking_from_meeting = user_model_statement.executeQuery("select * from booking where meeting_id = " + meeting_id + ";");
+            //create a list of booking models
             ArrayList<booking> tmp = new ArrayList<>();
+            //populate it with a new booking, for each of the rows returned, and populate each booking with info from database
             while (booking_from_meeting.next()) {
 
                 LocalTime start, end;
@@ -305,7 +377,7 @@ public class site_context {
                 tmp.add(a);
 
             }
-
+            //close connection to database
             booking_from_meeting.close();
             connection.close();
             return tmp;
@@ -316,17 +388,23 @@ public class site_context {
         }
 
     }
-
+    /**
+     *  Returns an arraylist of bookings 
+     * @return
+     */
     public ArrayList<booking> GetBookings() {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, result set
             Statement user_model_statement = connection.createStatement();
             ResultSet booking_from_meeting;
             booking_from_meeting = user_model_statement.executeQuery("select * from booking;");
+            //create a list of booking models
             ArrayList<booking> tmp = new ArrayList<>();
+            //populate it with a new booking, for each of the rows returned, and populate each booking with info from database
             while (booking_from_meeting.next()) {
 
                 LocalTime start, end;
@@ -339,7 +417,7 @@ public class site_context {
                 tmp.add(a);
 
             }
-
+            //close connection to database
             booking_from_meeting.close();
             connection.close();
             return tmp;
@@ -350,17 +428,23 @@ public class site_context {
         }
 
     }
-
+    /**
+     *  Returns an array list of meetings
+     * @return
+     */
     ArrayList<meeting> GetMeetings() {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, result set
             Statement user_model_statement = connection.createStatement();
             ResultSet meetings;
             meetings = user_model_statement.executeQuery("select * from meeting;");
+            //create a list of meetings
             ArrayList<meeting> tmp = new ArrayList<>();
+            //populate it with a new meeting, for each of the rows returned, and populate each meeting with info from database
             while (meetings.next()) {
 
                 meeting a = new meeting(meetings.getInt("meeting_id"), meetings.getInt("admin_user_id"), meetings.getString("meeting_name"), meetings.getString("meeting_description"));
@@ -368,7 +452,7 @@ public class site_context {
                 tmp.add(a);
 
             }
-
+            //close connection to database
             meetings.close();
             connection.close();
             return tmp;
@@ -423,13 +507,14 @@ public class site_context {
     public meeting GetMeeting(int meeting_id) {
 
         try {
+            //open the connection 
             Connection connection;
             connection = OpenConnection();
-
+            //create statement, result set
             Statement user_model_statement = connection.createStatement();
             ResultSet meeting_from_meeting_id;
             meeting_from_meeting_id = user_model_statement.executeQuery("select * from meeting where meeting_id = " + meeting_id + ";");
-
+            //populate it with a new meeting, for each of the rows returned, and populate each meeting with info from database
             if (meeting_from_meeting_id.next()) {
                 meeting tmp = new meeting(meeting_from_meeting_id.getInt("meeting_id"), meeting_from_meeting_id.getInt("admin_user_id"), meeting_from_meeting_id.getString("meeting_name"), meeting_from_meeting_id.getString("meeting_description"));
                 connection.close();
@@ -437,6 +522,7 @@ public class site_context {
                 return tmp;
             }
 
+            //close connection to database
             meeting_from_meeting_id.close();
             connection.close();
 
