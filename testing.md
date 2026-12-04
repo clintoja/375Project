@@ -1,20 +1,20 @@
-**Overview** 
+# Overview
 
 For this project, we will complete the following: 
 Boundary Value Analysis, Equivalence class testing, Decision Table, State Transition Testing,, Decision Table Testing, Use Case Testing.
 As well, Integration testing, Path Testing, Data Flow, testing will be considered for a subset of the application. 
 These results can be see in .md files within the repository. 
 
-**Business Rules** 
+# Business Rules
 
 The following inputs are given to various functions: 
 
-***Equivalence Test Requirements*** 
+# Equivalence Test Requirements
 
 We will consider weak robust, the industry standard for Equivalence testing. 
 This means we will consider the invalid values, with single fault assumption. 
 
-*AddUser:*
+**AddUser:**
 For adding a user to the database: 
 
 user_name is an element of all characters, [a,z], [0,9], [!,?]
@@ -23,11 +23,11 @@ user_name != null and user_name.length < 59 and user_name != String.empty and us
 
 meet_id -> [1, infinity) where user_id refers to a user in the database
 
-*KickUser:*
+**KickUser:**
 
 user_id -> [1, infinity) where user_id refers to a user in the database
 
-*AddMeeting:*
+**AddMeeting:**
 
 meeting_name is an element of all characters, [a,z], [0,9], [!,?]
 
@@ -38,23 +38,23 @@ meeting_description is an element of all characters, [a,z], [0,9], [!,?]
 
 meeting_description != null and meeting_descriptione.length < 150 and meeting_description != String.empty and meeting_description != " " 
 
-*AddAvailability:*
+**AddAvailability:**
 
 user_id -> [1, infinity) where user_id refers to a user in the database
 
 (startTime,endTime) -> a time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0
 
-*RemoveAvailability:* 
+**RemoveAvailability:** 
 
 availability_id -> [1, infinity) where availability_id refers to a user in the database
 
-*AddBooking:* 
+**AddBooking:** 
 
 meet_id -> [1, infinity) where user_id refers to a user in the database
 
 (startTime,endTime) -> time ( ["00:00", "23:59"] , ["00:00", "23:59"] ), startTime < endTime,  startTime != endTime,  startTime.minutes % 15 == 0, endTime.minutes % 15 == 0
 
-*RemoveBooking:*
+**RemoveBooking:**
 
 booking_id -> [1, infinity) where booking_id refers to a user in the database
 
