@@ -9,6 +9,11 @@
 | view-meet | meeting id exists |  submit availability form | add availability | y | 
 | view-meet | meeting id exists, availability exists |   availability  remove selected | remove availability | y | 
 | view-meet | meeting id exists, user exists |   user  remove select | remove user | y | 
+| remove user  | meeting id exists | return | view-meet  | y | 
+| add user | meeting id exists | return | view-meet  | y | 
+| add booking | meeting id exists | return | view-meet  | y | 
+| add availability | meeting id exists | return | view-meet  | y | 
+| remove availability  | meeting id exists | return | view-meet  | y | 
 
 
 
