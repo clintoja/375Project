@@ -64,4 +64,5 @@ Test case are written in EquivalenceTestResults.md
 
 # State Transistion Test Requirements
 
-<img width="1372" height="1075" alt="transistions23" src="https://github.com/user-attachments/assets/b2ca453a-c8bc-4986-956c-14e97ded566e" />
+<img width="1372" height="1075" alt="transistions23" src="https://github.com/user-attachments/assets/01321f97-5fb3-4bc4-ad24-484e38bb7d8e" />
+
