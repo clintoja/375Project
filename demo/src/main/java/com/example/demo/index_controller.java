@@ -97,7 +97,9 @@ public String view_meet(@RequestParam String meet_id, Model model) {
     ArrayList<availability> availabilities = new ArrayList<>();
     ArrayList<user> users = mdr.GetUsersFromMeeting(Integer.parseInt(meet_id));
     admin_user au = mdr.GetAdminUserFromMeetingId(Integer.parseInt(meet_id));
-    System.out.print(meet.GetMeetingName());
+
+    //System.out.print(meet.GetMeetingName());
+
     //for all users add their availabilities 
     for (user u: users){
         availabilities.addAll(mdr.GetAvailabilityFromUserId(u.GetUserId()));
@@ -346,7 +348,8 @@ return "error";
     }
 
     //create user amd redirect to view-meet
-System.out.print(user.GetUserName());
+
+    //System.out.print(user.GetUserName());
     int newUserId = mdr.CreateUser(user);
     int usersMeetingId = user.GetMeetingId();
     return "redirect:/view-meet?meet_id="+usersMeetingId;
@@ -431,7 +434,7 @@ return "error";
     int id = mdr.GetUsers().stream().filter(x -> x.GetUserId() == user_id).findFirst().orElse(null).GetMeetingId() ;
     //kick user
     mdr.KickUser(user_id);
-        System.out.print("kick " + user_id);
+        //System.out.print("kick " + user_id);
     //return redirect to meeting id
     return "redirect:/view-meet?meet_id=" + id;
     

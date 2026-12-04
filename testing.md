@@ -162,6 +162,25 @@ Give two users availability of `09:00–11:00` and `09:15–09:45` on Monday and
 Book Thursday `09:30–09:45` and check that only that slot is removed from the available times. In a separate case, add a third user who has yet to submit availability and expect an empty list.
 
 Test cases are written in [MeetingDataRepositoryTests.java](demo/src/test/java/com/example/demo/MeetingDataRepositoryTests.java).
+
+# Decision Table Test Requirements
+
+We use 27 rules to test combinations of request types and validation conditions. In the [decision table](DecisionTable.csv), `T` and `F` mean true and false, `-` means the condition does not apply, and `X` marks an expected action.
+
+| Operation | Rules | Conditions tested |
+| --- | --- | --- |
+| Create a meeting | `R01`, `R09–R10` | Whether the meeting name and description are nonblank. |
+| Join a meeting | `R02`, `R11–R12` | Whether the meeting exists and the participant name is nonblank. |
+| Add availability | `R03`, `R13–R16`, `R25` | Whether the participant exists and both times are present, in order, and on 15-minute increments. |
+| Open a meeting | `R04`, `R23–R24` | Whether the meeting ID is numeric and identifies an existing meeting. |
+| Add a booking | `R05`, `R17–R20`, `R26` | Whether the meeting exists and both times are present, in order, and on 15-minute increments. |
+| Remove a participant | `R06`, `R08` | Whether the participant exists. |
+| Remove availability | `R07`, `R21–R22`, `R27` | Whether the availability entry and participant exist. |
+
+Each rule runs through MockMvc with a temporary SQLite database. The tests check the expected page, redirect, or error message and the relevant database changes. Rules `R25–R27` check which error is returned when two conditions fail.
+
+Test cases are written in [DecisionTableTest.java](demo/src/test/java/com/example/demo/DecisionTableTest.java).
+
 # Path Testing, Data Flow
 
 by james
@@ -230,5 +249,34 @@ Results shown here and also seen in PathTestCases.md, which covers all test in P
 |5 | 1,3,4,6,8,11 | name too long | post error page  | post error page  |y |
 |6 | 1,3,4,6,8,10 | valid name and description| redirect to view meet, meeting created  | redirect to view meet, meeting created  |y |
 
+## Use Case Test Requirements
 
+Run the main scenario and the extension in the browser, starting with a fresh meeting each time.
+
+**A** Actor (organizer or participant). **S** System.
+
+### Use Case #1 - Schedule a group meeting
+
+#### Main Success Scenario
+
+| Step | Description |
+| --- | --- |
+| 1 | **A** The organizer creates a meeting. |
+| 2 | **S** Opens the new meeting page. |
+| 3 | **A** The organizer shares the meeting link, and two participants join. |
+| 4 | **S** Shows both participants on the meeting page. |
+| 5 | **A** The first participant submits Monday availability from `09:00–11:00`. The second submits `09:15–09:45`. |
+| 6 | **S** Shows Monday slots `09:15–09:30` and `09:30–09:45` under Common Available Times. |
+| 7 | **A** The organizer books Monday `09:30–09:45` and reloads the page. |
+| 8 | **S** Shows the booking and only `09:15–09:30` under Common Available Times. |
+
+**Actual result** Pending. **Pass/Fail** Pending.
+
+#### Extensions
+
+| Step | Description |
+| --- | --- |
+| 6a (Use Case #2) | Only the first participant has submitted availability.<br>**S** Shows “No common available times.”<br>**A** The second participant submits Monday availability from `09:15–09:45`.<br>**S** Resumes at step 6 and shows both Monday slots. |
+
+**Actual result** Pending. **Pass/Fail** Pending.
 
