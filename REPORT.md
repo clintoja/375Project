@@ -118,7 +118,24 @@ is reliable.
    From a testing perspective, Design 3 provides a more structured and testable solution. The scheduling algorithm can be tested independently using predefined availability datasets to verify that it correctly identifies and ranks meeting times. Unit tests can be used to verify individual functions, such as availability updates, conflict detection, and recurring event calculations. Integration testing can verify that user accounts, groups, events, and the database interact correctly. Finally, usability testing can help determine whether users can easily create meetings, enter their availability, and understand the suggested meeting times.
 
 
-**Conclusion and Future Work** 
+**3.3.3 Test Suite - Test Results and Cases:**
+
+For our project, a list of testing strategies was prescribed by our professor, including: 
+
+-Equivalence Testing,
+-Boundary Value Analysis,
+-Integration Testing,
+-Test-Driven Development,
+-Use-Case Testing,
+-State Transition Testing,
+-Unit Testing,
+-Path testing & Data flow for one function,
+
+Where applicable, Junit was prescribed as the testing framework. In kind with this, for Boundary value analysis, equivalence testing, path testing, state transition testing, unit testing, and test driven development we used Junit to automate test execution. 
+
+
+
+**6 Conclusion and Future Work** 
 
 In conclusion, our team created a weekly scheduling web app that was then strongly tested with several different testing strategies, to create a robust web app. Many different testing strategies were employed to create a test suite for equivalence testing, user testing, integration testing, boundary value analysis, path testing, data flow analysis, and unit testing, which we used for test driven development. Over the course of applying these, several issues with accepting null input or unsafe values, were found and rectified. Particularly, weak robust equivalence testing exposed the majority of the issues in our controllers that would have allowed vulnerabilities. Even just developing the framework for the test suite, allowed us to consider incorrect input domains we had not yet considered. As well, test driven development is not something we had used much in the past, however utilizing it in this project was found to be very useful for properly adding to the repository, as well as ensuring with any addition the artifact does not regress to a broken or incorrect state. With each commit, we would often run all the JUnit tests before pushing. 
 
