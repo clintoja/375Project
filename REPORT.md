@@ -106,6 +106,9 @@ is reliable.
 
    From a testing perspective, Design 3 provides a more structured and testable solution. The scheduling algorithm can be tested independently using predefined availability datasets to verify that it correctly identifies and ranks meeting times. Unit tests can be used to verify individual functions, such as availability updates, conflict detection, and recurring event calculations. Integration testing can verify that user accounts, groups, events, and the database interact correctly. Finally, usability testing can help determine whether users can easily create meetings, enter their availability, and understand the suggested meeting times.
 
+**3.3.2 Environmental, Societal, Safety, and Economic Considerations:**
+
+
 
 **3.3.3 Test Suite - Test Results and Cases:**
 
@@ -128,7 +131,12 @@ For our project, a list of testing strategies was prescribed by our professor, i
 -Path testing & Data flow for one function,
 
 
-Where applicable, Junit was prescribed as the testing framework. In kind with this, for Boundary value analysis, equivalence testing, path testing, state transition testing, unit testing, and test driven development we used Junit to automate test execution. 
+Where applicable, Junit was prescribed as the testing framework. In kind with this, for Boundary value analysis, equivalence testing, path testing, state transition testing, unit testing, and test driven development we used Junit to automate test execution.
+
+**3.3.4 Limitations:**
+
+
+
 
 **4 Team Work**
 
