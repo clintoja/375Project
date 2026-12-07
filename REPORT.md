@@ -123,13 +123,21 @@ is reliable.
 For our project, a list of testing strategies was prescribed by our professor, including: 
 
 -Equivalence Testing,
+
 -Boundary Value Analysis,
+
 -Integration Testing,
+
 -Test-Driven Development,
+
 -Use-Case Testing,
+
 -State Transition Testing,
+
 -Unit Testing,
+
 -Path testing & Data flow for one function,
+
 
 Where applicable, Junit was prescribed as the testing framework. In kind with this, for Boundary value analysis, equivalence testing, path testing, state transition testing, unit testing, and test driven development we used Junit to automate test execution. 
 
