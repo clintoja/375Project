@@ -141,7 +141,11 @@ For our project, a list of testing strategies was prescribed by our professor, i
 
 Where applicable, Junit was prescribed as the testing framework. In kind with this, for Boundary value analysis, equivalence testing, path testing, state transition testing, unit testing, and test driven development we used Junit to automate test execution. 
 
+**5 Project Management** 
 
+*Provide a Gantt chart showing the progress of your work here. Mention all the tasks along with their predecessors. Provide the slack time of each task and identify the critical path.*
+
+<img width="1598" height="679" alt="Screenshot from 2026-12-07 14-43-02" src="https://github.com/user-attachments/assets/643a1b10-d4d4-41b0-a19e-36268beb787d" />
 
 **6 Conclusion and Future Work** 
 
