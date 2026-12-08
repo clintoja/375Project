@@ -3,6 +3,9 @@
 *The design is for Group Leader, a meeting planning website designed to facilitate easier planning for weekly meetings. It is a low commitment method, requiring no personal information, as we find that requiring such would wind up being more of a hassle than it should be. As part of the design, we decided that the site should act as Group Leader, and as such the design is largely decentralized. In other words, all users should have the same permissions in a given meeting. 
 Later in this document we will go over details such as how we got to this point, why we decided to make this project, and how we created it.*
 
+**Presentation**
+
+https://www.youtube.com/watch?v=tlRaYz50u5E
 
 
 **2.1 Problem Statement**
