@@ -112,6 +112,13 @@ is reliable.
 
 **3.3.2 Environmental, Societal, Safety, and Economic Considerations:**
 
+**Environmental** - The application and its SQLite database can run on the same machine. For the prototype, this lets us use existing hardware without keeping a separate database server running.
+
+**Societal** - Group members can enter their availability on their own time, which reduces the back-and-forth needed to plan a meeting. The app shows common times so the group can make a decision without comparing each schedule by hand. The group still decides how to handle conflicts when some members have less flexibility.
+
+**Safety** - Participants can join with a name and enter their available times without providing an email address or a reason for being unavailable. Names and weekly availability are visible on the shared meeting page, so forwarding a link beyond the group can expose information about someone's routine.
+
+**Economic** - Running the prototype locally avoids paying for a separate database host. If we made the site available to groups outside the project, we would also need to account for hosting, backups, and the time required to maintain it.
 
 
 **3.3.3 Test Suite - Test Results and Cases:**
@@ -137,7 +144,15 @@ For our project, a list of testing strategies was prescribed by our professor, i
 
 Where applicable, Junit was prescribed as the testing framework. In kind with this, for Boundary value analysis, equivalence testing, path testing, state transition testing, unit testing, and test driven development we used Junit to automate test execution.
 
+
 **3.3.4 Limitations:**
+The app only suggests times when everyone is available. If there is no common time, the group has to decide on an alternative themselves, even if a time works for most members. The page also displays "No common available times" if someone has joined the meeting but has yet to submit availability. Availability and bookings use 15-minute increments, which limits how precisely users can enter their schedules. The suggestions are listed in 15-minute slots, so the group has to check consecutive slots by hand for a longer meeting. The prototype saves availability separately for each meeting, so participants have to enter it again when they join a new one.
+
+The app stores availability and bookings by day of the week. This works for a typical week, but a participant cannot record a one-time conflict for a specific date. Groups in different time zones also have to agree on a time zone and convert their times before entering them.
+
+The interface supports the main scheduling tasks and is still at the prototype stage. Some testing labels and internal IDs are visible on the meeting page. Clearer labels and a more consistent layout would help new users find where to enter their availability and view suggested times.
+
+The prototype also has limited access controls. If the site were hosted publicly, people who can open a meeting page could make changes to that meeting without signing in.
 
 
 
