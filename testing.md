@@ -24,7 +24,7 @@ For adding a user to the database:
 
 - `user_name` is an element of all characters, [a,z], [0,9], [!,?]
 - `user_name != null and user_name.length < 59 and user_name != String.empty and user_name != " "`
-- `meet_id -> [1, infinity)` where `user_id` refers to a user in the database
+- `meet_id -> [1, infinity)` where `meet_id` refers to a meet in the database
 
 Thus, we will consider the following groups for testing. `<59` character username, `>59` character user name, mixed character username, numeric user name, empty string username, whitespace username, nominal alphabetic username, null username
 
@@ -72,13 +72,6 @@ Thus we will consider: meet_id =0, meet_id =-1, meet_id not in database, and nom
 
 For startTime and endTime, we will consider times where they are equals i.e 10:00, 10:00, null times (00:30,null), (null,01:00), (null,null), time where endTime is before start Time (10:00,01:00), nominal time (00:30,01:00), and times where they are not on 15 minute intervals (10:01,10:15), (10:00,10:16). These are representatives of their group.
 
-### RemoveBooking:
-
-- `booking_id -> [1, infinity)` where `booking_id` refers to a user in the database
-
-Thus we will consider: book_id =0, book_id =-1, book_id not in database, and nominal book_id in database.
-
-Test case with these groups we are considering are written in [EquivalenceTestResults.md](EquivalenceTestResults.md)
 
 ## State Transistion Test Requirements
 
