@@ -241,7 +241,7 @@ Equivalence Test Cases and Results
 | 59 | AddMeeting |  meeting_description =  "my-meeting", meeting_name = "111111111...." |  numeric string with 250 characters for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
 | 60 | AddUser |  user_name= "111111111...." meeting_id = 8 | numeric string with 250 characters user_name, with proper meeting id | post to error | post to error | y |
 
-Decision Table cases seen in .csv 
+Decision Table cases seen in DecisionTable.csv
 
 Use Case Test Case -> Result: passed
 
