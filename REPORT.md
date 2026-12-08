@@ -5,8 +5,9 @@ Later in this document we will go over details such as how we got to this point,
 
 **Presentation**
 
-<iframe src="https://www.youtube.com/watch?v=tlRaYz50u5E"></iframe>
+This link is here on youtube: 
 
+https://www.youtube.com/watch?v=tlRaYz50u5E
 
 **2.1 Problem Statement**
 
