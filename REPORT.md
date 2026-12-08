@@ -110,6 +110,14 @@ is reliable.
 
    From a testing perspective, Design 3 provides a more structured and testable solution. The scheduling algorithm can be tested independently using predefined availability datasets to verify that it correctly identifies and ranks meeting times. Unit tests can be used to verify individual functions, such as availability updates, conflict detection, and recurring event calculations. Integration testing can verify that user accounts, groups, events, and the database interact correctly. Finally, usability testing can help determine whether users can easily create meetings, enter their availability, and understand the suggested meeting times.
 
+**3.3.1 Components**
+
+We used Spring MVC to handle page requests and validate form submissions, and Thymeleaf to display forms, suggested times, and bookings. The Meeting Data Repository handles requests for meeting records and finds times when all participants are available. Site Context runs SQL queries to read and write those records in SQLite, which stores meetings, participants, availability, and bookings.
+<img width="2396" height="1928" alt="image" src="https://github.com/user-attachments/assets/0f976d12-a397-40cd-b485-f5d517916e32" />
+Fig. 1. Group Leader component diagram
+
+We tested the Thymeleaf views in the browser by creating a meeting, entering availability, and making a booking. For the Spring MVC controller, we used JUnit and MockMvc for boundary value, equivalence, and decision table testing, as well as path testing for meeting creation. State transition testing checked how the app handled the sequence of actions in a meeting. Integration tests checked that the Meeting Data Repository found common times and that Site Context saved and retrieved records in SQLite.
+
 **3.3.2 Environmental, Societal, Safety, and Economic Considerations:**
 
 **Environmental** - The application and its SQLite database can run on the same machine. For the prototype, this lets us use existing hardware without keeping a separate database server running.
