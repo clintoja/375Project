@@ -241,7 +241,7 @@ Equivalence Test Cases and Results
 | 59 | AddMeeting |  meeting_description =  "my-meeting", meeting_name = "111111111...." |  numeric string with 250 characters for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
 | 60 | AddUser |  user_name= "111111111...." meeting_id = 8 | numeric string with 250 characters user_name, with proper meeting id | post to error | post to error | y |
 
-Decision Table Cases -> Result Passed
+Decision Table Test:
 
 |Section|Condition or Action|R01|R02|R03|R04|R05|R06|R07|R08|R09|R10|R11|R12|R13|R14|R15|R16|R17|R18|R19|R20|R21|R22|R23|R24|R25|R26|R27|
 |------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
@@ -285,6 +285,19 @@ Decision Table Cases -> Result Passed
 |Action|A21 Show error view with 'Incorrect meet_id format'||||||||||||||||||||||||X|||
 
 
+Decision Table Test Cases -> Result: passed
+
+
+| Operation | Rules | Conditions tested |
+| --- | --- | --- |
+| Create a meeting | `R01`, `R09–R10` | Whether the meeting name and description are nonblank. |
+| Join a meeting | `R02`, `R11–R12` | Whether the meeting exists and the participant name is nonblank. |
+| Add availability | `R03`, `R13–R16`, `R25` | Whether the participant exists and both times are present, in order, and on 15-minute increments. |
+| Open a meeting | `R04`, `R23–R24` | Whether the meeting ID is numeric and identifies an existing meeting. |
+| Add a booking | `R05`, `R17–R20`, `R26` | Whether the meeting exists and both times are present, in order, and on 15-minute increments. |
+| Remove a participant | `R06`, `R08` | Whether the participant exists. |
+| Remove availability | `R07`, `R21–R22`, `R27` | Whether the availability entry and participant exist. |
+
 Use Case Test Case -> Result: passed
 
 
@@ -304,26 +317,6 @@ Extension for Use Case
 | Step | Description |
 | --- | --- |
 | 6a (Use Case #2) | Only the first participant has submitted availability.<br>**S** Shows “No common available times.”<br>**A** The second participant submits Monday availability from `09:15–09:45`.<br>**S** Resumes at step 6 and shows both Monday slots. |
-
-Decision Table Test Cases -> Result: passed
-
-
-| Operation | Rules | Conditions tested |
-| --- | --- | --- |
-| Create a meeting | `R01`, `R09–R10` | Whether the meeting name and description are nonblank. |
-| Join a meeting | `R02`, `R11–R12` | Whether the meeting exists and the participant name is nonblank. |
-| Add availability | `R03`, `R13–R16`, `R25` | Whether the participant exists and both times are present, in order, and on 15-minute increments. |
-| Open a meeting | `R04`, `R23–R24` | Whether the meeting ID is numeric and identifies an existing meeting. |
-| Add a booking | `R05`, `R17–R20`, `R26` | Whether the meeting exists and both times are present, in order, and on 15-minute increments. |
-| Remove a participant | `R06`, `R08` | Whether the participant exists. |
-| Remove availability | `R07`, `R21–R22`, `R27` | Whether the availability entry and participant exist. |
-
-
-
-
-
-
-
 
 **3.3.4 Limitations:**
 The app only suggests times when everyone is available. If there is no common time, the group has to decide on an alternative themselves, even if a time works for most members. The page also displays "No common available times" if someone has joined the meeting but has yet to submit availability. Availability and bookings use 15-minute increments, which limits how precisely users can enter their schedules. The suggestions are listed in 15-minute slots, so the group has to check consecutive slots by hand for a longer meeting. The prototype saves availability separately for each meeting, so participants have to enter it again when they join a new one.
