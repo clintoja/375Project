@@ -249,49 +249,6 @@ Equivalence Test Cases and Results
 | 59 | AddMeeting |  meeting_description =  "my-meeting", meeting_name = "111111111...." |  numeric string with 250 characters for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
 | 60 | AddUser |  user_name= "111111111...." meeting_id = 8 | numeric string with 250 characters user_name, with proper meeting id | post to error | post to error | y |
 
-Decision Table Test:
-
-|Section|Condition or Action|R01|R02|R03|R04|R05|R06|R07|R08|R09|R10|R11|R12|R13|R14|R15|R16|R17|R18|R19|R20|R21|R22|R23|R24|R25|R26|R27|
-|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
-|Condition|C01 Request is to create a meeting|T|F|F|F|F|F|F|F|T|T|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F
-|Condition|C02 Request is to join a meeting|F|T|F|F|F|F|F|F|F|F|T|T|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F
-|Condition|C03 Request is to add availability|F|F|T|F|F|F|F|F|F|F|F|F|T|T|T|T|F|F|F|F|F|F|F|F|T|F|F
-|Condition|C04 Request is to open a meeting|F|F|F|T|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|T|T|F|F|F
-|Condition|C05 Request is to add a booking|F|F|F|F|T|F|F|F|F|F|F|F|F|F|F|F|T|T|T|T|F|F|F|F|F|T|F
-|Condition|C06 Request is to remove a participant|F|F|F|F|F|T|F|T|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F|F
-|Condition|C07 Request is to remove availability|F|F|F|F|F|F|T|F|F|F|F|F|F|F|F|F|F|F|F|F|T|T|F|F|F|F|T
-|Condition|C08 Meeting name is nonblank|T|-|-|-|-|-|-|-|F|T|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-
-|Condition|C09 Meeting description is nonblank|T|-|-|-|-|-|-|-|T|F|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-
-|Condition|C10 Participant name is nonblank|-|T|-|-|-|-|-|-|-|-|F|T|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-
-|Condition|C11 Meeting ID is numeric when opening a meeting|-|-|-|T|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|T|F|-|-|-
-|Condition|C12 Meeting exists|-|T|-|T|T|-|-|-|-|-|T|F|-|-|-|-|F|T|T|T|-|-|F|-|-|F|-
-|Condition|C13 Participant exists|-|-|T|-|-|T|T|F|-|-|-|-|F|T|T|T|-|-|-|-|T|F|-|-|F|-|F
-|Condition|C14 Availability entry exists|-|-|-|-|-|-|T|-|-|-|-|-|-|-|-|-|-|-|-|-|F|T|-|-|-|-|F
-|Condition|C15 Both times are supplied|-|-|T|-|T|-|-|-|-|-|-|-|T|F|T|T|T|F|T|T|-|-|-|-|T|T|-
-|Condition|C16 End time is later than start time|-|-|T|-|T|-|-|-|-|-|-|-|T|-|F|T|T|-|F|T|-|-|-|-|F|F|-
-|Condition|C17 Both times are on 15-minute increments|-|-|T|-|T|-|-|-|-|-|-|-|T|-|T|F|T|-|T|F|-|-|-|-|T|T|-
-|Action|A01 Display the meeting page||||X|||||||||||||||||||||||
-|Action|A02 Redirect to the meeting page|X|X|X||X|X|X||||||||||||||||||||
-|Action|A03 Save the new meeting|X||||||||||||||||||||||||||
-|Action|A04 Add the participant to the meeting||X|||||||||||||||||||||||||
-|Action|A05 Save the availability entry|||X||||||||||||||||||||||||
-|Action|A06 Save the booking|||||X||||||||||||||||||||||
-|Action|A07 Remove the participant and their availability||||||X|||||||||||||||||||||
-|Action|A08 Remove the selected availability entry|||||||X||||||||||||||||||||
-|Action|A09 Leave stored records unchanged||||X||||X|X|X|X|X|X|X|X|X|X|X|X|X|X|X|X|X|X|X|X
-|Action|A10 Show error view with 'Null user'||||||||X|||||X|||||||||X|||X||
-|Action|A11 Show error view with 'Name may not be null'|||||||||X||||||||||||||||||
-|Action|A12 Show error view with 'Description may not be null'||||||||||X|||||||||||||||||
-|Action|A13 Show error view with 'No user'|||||||||||X||||||||||||||||
-|Action|A14 Show error view with 'Null meeting'||||||||||||X|||||X|||||||||X|
-|Action|A15 Show error view with 'End time or start time may not be null'||||||||||||||X|||||||||||||
-|Action|A16 Show error view with 'End time may not be before start Time'|||||||||||||||X||||X||||||||
-|Action|A17 Show error view with 'End time and start time must be an increment of 15 min'||||||||||||||||X||||X|||||||
-|Action|A18 Show error view with 'End time or start time may not be null or in wrong format'||||||||||||||||||X|||||||||
-|Action|A19 Show error view with 'Null availability'|||||||||||||||||||||X||||||X
-|Action|A20 Show error view with 'No such meeting'|||||||||||||||||||||||X||||
-|Action|A21 Show error view with 'Incorrect meet_id format'||||||||||||||||||||||||X|||
-
 
 Decision Table Test Cases -> Result: passed
 
