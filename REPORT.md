@@ -144,6 +144,144 @@ For our project, a list of testing strategies was prescribed by our professor, i
 
 Where applicable, Junit was prescribed as the testing framework. In kind with this, for Boundary value analysis, equivalence testing, path testing, state transition testing, unit testing, and test driven development we used Junit to automate test execution.
 
+State Transition Test Cases and Results
+
+|id | Current State | Preconditions | Event/Trigger| NextState  | ExpectNextState | Pass | 
+|---|--------|-------| ------|-------------- |----|---|
+|1|index |none|  enter meeting id |view-meet |view-meet | y |
+|2|view-meet | meeting id exists | press back button|index |index | y |
+|3|index  | meeting id exists | select create-meet |create-meet |create-meet | y |
+|4|create-meet   | meeting id exists | enter meeting description, enter meeting name | view meet | view meet | y |
+|5|view-meet   | meeting id exists | user form submitted | add-user |add-user | y |
+|6| add-user   | meeting id exists | return | view-meet |view-meet | y |
+|7| view-meet  | meeting id exists | booking form submitted | add-booking |add-booking | y |
+|8 | add-booking   | meeting id exists | return | view-meet |view-meet | y |
+|9| view-meet | meeting id exists, user exists | user to remove selected | remove user |remove user | y |
+|10| remove user | meeting id exists, user exists | return | view-meet |view-meet | y |
+|11| view-meet  | meeting id exists, user exists | availability form submitted | add-availability |add-availability | y |
+|12 | add-availability    | meeting id exists,user exists | return | view-meet |view-meet | y |
+|13 | view-meet  | meeting id exists, user exists | availability to remove selected | remove-availability |remove-availability | y |
+|14 | remove-availability  | meeting id exists, user exists | return | view-meet  |view-meet  | y |
+|15 | view-meet | meeting id exists, user exists | Create a meeting (invalid) | view-meet  | view-meet  | y |
+|16 | view-meet | meeting id exists, user exists | bad request, remains in view-meet | view-meet  | view-meet  | y |
+
+Path Testing Cases and Results
+
+|id | Path | Purpose | Expectation | Outcome  | Pass | 
+|---|--------|-------| ------|-------------- |----|
+|1 | 1,2 | null meeting | post error page  | post error page  |y |
+|2 | 1,3,5 | null name | post error page  | post error page  |y |
+|3 | 1,3,4,7 | null description| post error page  | post error page  |y |
+|4 | 1,3,4,6,9 | description too long | post error page  | post error page  |y |
+|5 | 1,3,4,6,8,11 | name too long | post error page  | post error page  |y |
+|6 | 1,3,4,6,8,10 | valid name and description| redirect to view meet, meeting created  | redirect to view meet, meeting created  |y |
+
+Equivalence Test Cases and Results 
+
+| Test ID | Function | Params             |          Purpose    | Expected Outcome | Actual Outcome | Pass | 
+| -- |--|--------------------- | ----------------- | ----------------- | -------------- | ---- |
+| 1 | AddUser | user_name= "    ", meeting_id = 7| test whitespace user_name with proper meeting id | post to error | post to error | y |
+| 2 | AddUser |  user_name= "" meeting_id = 8 | test empty string user_name with proper meeting id | post to error | post to error | y |
+| 3 | AddUser |  user_name= null meeting_id = 9| test null user_name with proper meeting id | post to error | post to error | y |
+| 4 | AddUser |  user_name= "'''''''" meeting_id = 3| test strange character user_name with proper meeting id | accept | accept | y |
+| 5| AddUser |  user_name=" james1" meeting_id = 4| test mixed character user_name with proper meeting id | accept | accept | y |
+| 6 | AddUser |  user_name="james" meeting_id = 5| test nominal user_name with proper meeting id | accept | accept | y |
+| 7 | AddUser |  user_name= "1" meeting_id = 6| test integer user_name with proper meeting id | accept | accept | y |
+| 8 | AddUser |  user_name= "james" meeting_id = 2| test normal user_name with proper meeting id | accept | accept | y |
+| 9 | AddUser |  user_name= "james" meeting_id = 0| test integer user_name with invalid meeting id | post to error | post to error | y |
+| 10 | AddUser |  user_name= "james" meeting_id = -1| test integer user_name with negative meeting id | post to error | post to error | y |
+| 11 | AddUser |  user_name= "james" meeting_id = 5| test integer user_name with meeting id which does not refer to a meeting yet | post to error | post to error | y |
+| 12 | KickUser |  user_id = 4 | valid user_id | accept | accept | y |
+| 13 | KickUser |  user_id = 0 | invalid user_id |  post to error | post to error | y |
+| 14 | KickUser |  user_id = -1 | negative user_id |  post to error | post to error | y |
+| 15 | KickUser |  user_id = 5 |  user_id does not refer to user |  post to error | post to error | y |
+| 16 | AddBooking |  startTime = "00:30", endTime = "01:00", meet_id =3 | valid time with valid meet_id | accept | accept | y |
+| 17 | AddBooking |  startTime = null, endTime = null, meet_id =4 | null times with valid meet_id |  post to error | post to error | y |
+| 18 | AddBooking |  startTime = null, endTime = "01:00", meet_id =5 | null startTime with valid meet_id and valid endTime |  post to error | post to error | y |
+| 19 | AddBooking |  startTime = "00:30", endTime = null, meet_id =6 | null endTime with valid meet_id and valid startTime |  post to error | post to error | y |
+| 20 | AddBooking |  startTime = "10:00", endTime = "01:00", meet_id =7 |  startTime > endTime with valid meet_id |  post to error | post to error | y |
+| 21 | AddBooking |  startTime = "10:00", endTime = "10:00", meet_id =8 |  startTime = endTime with valid meet_id |  post to error | post to error | y |
+| 22 | AddBooking |  startTime = "10:01", endTime = "10:15", meet_id =9 |  startTime not in increment of 15 min, valid endTime with valid meet_id |  post to error | post to error | y |
+| 23 | AddBooking |  startTime = "10:00", endTime = "10:16", meet_id =10 |  endTime not in increment of 15 min, valid startTime with valid meet_id |  post to error | post to error | y |
+| 24 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 2|  valid endTime valid startTime with valid meet_id |   accept | accept | y |
+| 25 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 0|  valid endTime valid startTime with invalid meet_id |   post to error | post to error | y |
+| 26 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id -1|  valid endTime valid startTime with negative meet_id |   post to error | post to error | y |
+| 27 | AddBooking |  startTime = "00:30", endTime = "00:45", meet_id 5|  valid endTime valid startTime with meet_id that does not refer to a meeting yet |   post to error | post to error | y |
+| 28 | AddAvailability |  startTime = "00:30", endTime = "01:00", meet_id =3 | valid time with valid user_id | accept | accept | y |
+| 29 | AddAvailability |  startTime = null, endTime = null, meet_id =4 | null times with valid user_id |  post to error | post to error | y |
+| 30 | AddAvailability |  startTime = null, endTime = "01:00", meet_id =5 | null startTime with valid user_id and valid endTime |  post to error | post to error | y |
+| 31 | AddAvailability |  startTime = "00:30", endTime = null, meet_id =6 | null endTime with valid meet_id and valid startTime |  post to error | post to error | y |
+| 32 | AddAvailability |  startTime = "10:00", endTime = "01:00", meet_id =7 |  startTime > endTime with valid user_id |  post to error | post to error | y |
+| 33 | AddAvailability |  startTime = "10:00", endTime = "10:00", meet_id =8 |  startTime = endTime with valid user_id |  post to error | post to error | y |
+| 34 | AddAvailability |  startTime = "10:01", endTime = "10:15", meet_id =9 |  startTime not in increment of 15 min, valid endTime with valid user_id |  post to error | post to error | y |
+| 35 | AddAvailability |  startTime = "10:00", endTime = "10:16", meet_id =10 |  endTime not in increment of 15 min, valid startTime with valid user_id |  post to error | post to error | y |
+| 36 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 2|  valid endTime valid startTime with valid user_id |  accept | accept | y |
+| 37 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 0|  valid endTime valid startTime with invalid user_id |   post to error | post to error | y |
+| 38 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id -1|  valid endTime valid startTime with negative user_id |   post to error | post to error | y |
+| 39 | AddAvailability |  startTime = "00:30", endTime = "00:45", meet_id 5|  valid endTime valid startTime with user_id that does not refer to a user yet |   post to error | post to error | y |
+| 40 | KickAvailability |  availability_id = 4 | valid availability_id | accept | accept | y |
+| 41 | KickAvailability |  availability_id = 0 | invalid availability_id |  post to error | post to error | y |
+| 42 | KickAvailability |  availability_id = -1 | negative availability_id |  post to error | post to error | y |
+| 43 | KickAvailability |  availability_id = 10 |  availability_id does not refer to availability |  post to error | post to error | y |
+| 44 | AddMeeting |  meeting_name = "    ", meeting_description = "my-meetingn" |  whitespace for meeting_name, valid string for meeting_description  |  post to error | post to error | y |
+| 45 | AddMeeting |  meeting_name = "", meeting_description = "my-meetingn" |  emptystring for meeting_name, valid string for meeting_description  |  post to error | post to error | y |
+| 46 | AddMeeting |  meeting_name = null, meeting_description = "my-meetingn" |  null for meeting_name, valid string for meeting_description  |  post to error | post to error | y |
+| 47 | AddMeeting |  meeting_name = "'''''''", meeting_description = "my-meetingn" |  strange character string for meeting_name, valid string for meeting_description  |  accept | accept | y |
+| 48 | AddMeeting |  meeting_name =  " test1", meeting_description = "my-meetingn" |  mixed character string for meeting_name, valid string for meeting_description  |  accept | accept | y |
+| 49 | AddMeeting |  meeting_name =  "test", meeting_description = "my-meetingn" |  nominal  string for meeting_name, valid string for meeting_description  |  accept | accept | y |
+| 50 | AddMeeting |  meeting_name =  "1", meeting_description = "my-meetingn" |  numeric  string for meeting_name, valid string for meeting_description  |  accept | accept | y |
+| 51 | AddMeeting |  meeting_description = "    ", meeting_name = "my-meeting" |  whitespace for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
+| 52 | AddMeeting |  meeting_description = "", meeting_name = "my-meeting" |  emptystring for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
+| 53 | AddMeeting |  meeting_description = null, meeting_name = "my-meeting" |  null for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
+| 54 | AddMeeting |  meeting_description = "'''''''", meeting_name = "my-meeting" |  strange character string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+| 55 | AddMeeting |  meeting_description =  " test1", meeting_name = "my-meeting" |  mixed character string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+| 56 | AddMeeting |  meeting_description =  "test", meeting_name = "my-meeting" |  nominal  string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+| 57 | AddMeeting |  meeting_description =  "1", meeting_name = "my-meeting" |  numeric  string for meeting_description, valid string for meeting_name  |  accept | accept | y |
+| 58 | AddMeeting |  meeting_description =  "111111111...", meeting_name = "my-meeting" |  valid string for meeting_description, numeric string with 250 characters g for meeting_name | post to error | post to error | y |
+| 59 | AddMeeting |  meeting_description =  "my-meeting", meeting_name = "111111111...." |  numeric string with 250 characters for meeting_description, valid string for meeting_name  |  post to error | post to error | y |
+| 60 | AddUser |  user_name= "111111111...." meeting_id = 8 | numeric string with 250 characters user_name, with proper meeting id | post to error | post to error | y |
+
+Decision Table cases seen in .csv 
+
+Use Case Test Case -> Result: passed
+
+
+| Step | Description |
+| --- | --- |
+| 1 | **A** The organizer creates a meeting. |
+| 2 | **S** Opens the new meeting page. |
+| 3 | **A** The organizer shares the meeting link, and two participants join. |
+| 4 | **S** Shows both participants on the meeting page. |
+| 5 | **A** The first participant submits Monday availability from `09:00–11:00`. The second submits `09:15–09:45`. |
+| 6 | **S** Shows Monday slots `09:15–09:30` and `09:30–09:45` under Common Available Times. |
+| 7 | **A** The organizer books Monday `09:30–09:45` and reloads the page. |
+| 8 | **S** Shows the booking and only `09:15–09:30` under Common Available Times. |
+
+Extension for Use Case
+
+| Step | Description |
+| --- | --- |
+| 6a (Use Case #2) | Only the first participant has submitted availability.<br>**S** Shows “No common available times.”<br>**A** The second participant submits Monday availability from `09:15–09:45`.<br>**S** Resumes at step 6 and shows both Monday slots. |
+
+Decision Table Test Cases -> Result: passed
+
+
+| Operation | Rules | Conditions tested |
+| --- | --- | --- |
+| Create a meeting | `R01`, `R09–R10` | Whether the meeting name and description are nonblank. |
+| Join a meeting | `R02`, `R11–R12` | Whether the meeting exists and the participant name is nonblank. |
+| Add availability | `R03`, `R13–R16`, `R25` | Whether the participant exists and both times are present, in order, and on 15-minute increments. |
+| Open a meeting | `R04`, `R23–R24` | Whether the meeting ID is numeric and identifies an existing meeting. |
+| Add a booking | `R05`, `R17–R20`, `R26` | Whether the meeting exists and both times are present, in order, and on 15-minute increments. |
+| Remove a participant | `R06`, `R08` | Whether the participant exists. |
+| Remove availability | `R07`, `R21–R22`, `R27` | Whether the availability entry and participant exist. |
+
+
+
+
+
+
+
 
 **3.3.4 Limitations:**
 The app only suggests times when everyone is available. If there is no common time, the group has to decide on an alternative themselves, even if a time works for most members. The page also displays "No common available times" if someone has joined the meeting but has yet to submit availability. Availability and bookings use 15-minute increments, which limits how precisely users can enter their schedules. The suggestions are listed in 15-minute slots, so the group has to check consecutive slots by hand for a longer meeting. The prototype saves availability separately for each meeting, so participants have to enter it again when they join a new one.
